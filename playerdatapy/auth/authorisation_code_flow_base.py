@@ -10,6 +10,9 @@ from .server import Server
 class AuthorisationCodeFlowBase(BaseAuthFlow):
     """Base class for OAuth2 authorization code flows with token management."""
 
+    pkce: Optional[str] = None
+    """PKCE code challenge method sent with the authorize request, or None to skip PKCE."""
+
     def __init__(
         self,
         client_id: str,
@@ -25,7 +28,9 @@ class AuthorisationCodeFlowBase(BaseAuthFlow):
     def authenticate(self, redirect_uri):
         print("Logging you into the GraphQL API")
 
-        self.oauth_session = OAuth2Session(self.client_id, redirect_uri=redirect_uri)
+        self.oauth_session = OAuth2Session(
+            self.client_id, redirect_uri=redirect_uri, pkce=self.pkce
+        )
 
         self.server.start()
 
