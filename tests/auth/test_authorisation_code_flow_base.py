@@ -4,7 +4,10 @@ import tempfile
 from unittest.mock import MagicMock, patch
 
 from pathlib import Path
+from typing import Literal, get_args, get_type_hints
+
 import pytest
+from requests_oauthlib import OAuth2Session
 
 from playerdatapy.auth.authorisation_code_flow_base import AuthorisationCodeFlowBase
 
@@ -69,7 +72,7 @@ class TestAuthorisationCodeFlowBase:
 
             # Verify OAuth2Session was created
             mock_session_class.assert_called_once_with(
-                "test_client", redirect_uri="http://localhost:8080/callback"
+                "test_client", redirect_uri="http://localhost:8080/callback", pkce=None
             )
 
             # Verify authorization URL was generated
@@ -131,6 +134,14 @@ class TestAuthorisationCodeFlowBase:
             mock_webbrowser.open.assert_called_once_with(authorization_url)
             mock_print.assert_called_once()
             assert authorization_url in mock_print.call_args[0][0]
+
+    def test_pkce_is_typed_as_the_methods_oauth2session_accepts(self):
+        """Test the pkce annotation only admits values OAuth2Session accepts."""
+        declared_methods = get_args(get_type_hints(AuthorisationCodeFlowBase)["pkce"])
+
+        assert declared_methods == (Literal["S256", "plain"], type(None))
+        for method in ("S256", "plain", None):
+            OAuth2Session("test_client", pkce=method)
 
     def test_fetch_token_not_implemented(self):
         """Test that _fetch_token raises NotImplementedError in base class."""
