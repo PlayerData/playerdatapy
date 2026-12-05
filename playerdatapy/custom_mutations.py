@@ -20,6 +20,7 @@ from .custom_fields import (
     AssignEdgePayloadFields,
     AuthenticateCameraPayloadFields,
     BulkApprovePayloadFields,
+    BulkGrantOrRevokeOrganisationRolePayloadFields,
     ClaimPersonPayloadFields,
     ClubMutationFields,
     CommitImportToExistingSessionPayloadFields,
@@ -31,8 +32,10 @@ from .custom_fields import (
     CreateCustomQuestionDefinitionPayloadFields,
     CreateDatasetPayloadFields,
     CreateDevicePagePayloadFields,
+    CreateDevicePagesPayloadFields,
     CreateDeviceSyncPayloadFields,
     CreateEdgeNamePayloadFields,
+    CreateEndpointPayloadFields,
     CreateFlexibleReportChartPayloadFields,
     CreateFlexibleReportPayloadFields,
     CreateFlexibleReportTemplatePayloadFields,
@@ -40,7 +43,6 @@ from .custom_fields import (
     CreateMatchEventPayloadFields,
     CreateMatchEventsPayloadFields,
     CreatePitchPayloadFields,
-    CreatePredictedSessionPayloadFields,
     CreateQuestionPayloadFields,
     CreateReportPayloadFields,
     CreateResponsePayloadFields,
@@ -61,6 +63,7 @@ from .custom_fields import (
     DeleteAccelzonesPayloadFields,
     DeleteCustomBaselineTargetsPayloadFields,
     DeleteDecelzonesPayloadFields,
+    DeleteEndpointPayloadFields,
     DeleteHeartRateBoundsPayloadFields,
     DeleteIMUAccelzonesPayloadFields,
     DeleteIMUDecelzonesPayloadFields,
@@ -120,6 +123,7 @@ from .custom_fields import (
     RevokeOrgAdminRolePayloadFields,
     RevokeRolePayloadFields,
     RotateLiveDataKeysPayloadFields,
+    RotateSecretPayloadFields,
     SetBenchedPlayersPayloadFields,
     SetCustomMaxMetricPayloadFields,
     SpeedzonesPayloadFields,
@@ -137,6 +141,7 @@ from .custom_fields import (
     UpdateCustomQuestionDefinitionPayloadFields,
     UpdateDatasetPayloadFields,
     UpdateDevicePayloadFields,
+    UpdateEndpointPayloadFields,
     UpdateFlexibleReportChartPayloadFields,
     UpdateFlexibleReportChartPositionPayloadFields,
     UpdateFlexibleReportPayloadFields,
@@ -185,6 +190,7 @@ from .enums import (
     RatingEnum,
     RawDataExportFormatEnum,
     RawDataExportTypeEnum,
+    RoleGrantActionEnum,
     StepEnum,
     StepStatusEnum,
     TargetTargetableTypeEnum,
@@ -211,10 +217,11 @@ from .input_types import (
     CoachContextAttributesInput,
     CreateCustomEventTypeAttributes,
     CreateDevicePageInput,
+    CreateDevicePagesInput,
     CreateDeviceSyncInput,
+    CreateEndpointAttributes,
     CreateFlexibleReportChartAttributes,
     CreateImportInput,
-    CreatePredictedSessionAttributes,
     CreateUnreadableDevicePagesInput,
     CustomBaselineTargetInput,
     CustomEventTypeAttributes,
@@ -255,6 +262,7 @@ from .input_types import (
     UpdateClubMemberAttributes,
     UpdateClubSettingsAttributes,
     UpdateDatasetAttributes,
+    UpdateEndpointAttributes,
     UpdateFlexibleReportAttributes,
     UpdateFlexibleReportChartAttributes,
     UpdateGatewayOwnershipAttributes,
@@ -831,6 +839,28 @@ class Mutation:
         )
 
     @classmethod
+    def bulk_grant_or_revoke_organisation_role(
+        cls,
+        action: RoleGrantActionEnum,
+        organisation_id: str,
+        role_name: AssignableRoleEnum,
+        source_ids: list[str],
+    ) -> BulkGrantOrRevokeOrganisationRolePayloadFields:
+        """Grants or revokes an organisation role for one or more people, in bulk"""
+        arguments: dict[str, dict[str, Any]] = {
+            "action": {"type": "RoleGrantActionEnum!", "value": action},
+            "organisationId": {"type": "ID!", "value": organisation_id},
+            "roleName": {"type": "AssignableRoleEnum!", "value": role_name},
+            "sourceIds": {"type": "[ID!]!", "value": source_ids},
+        }
+        cleared_arguments = {
+            key: value for key, value in arguments.items() if value["value"] is not None
+        }
+        return BulkGrantOrRevokeOrganisationRolePayloadFields(
+            field_name="bulkGrantOrRevokeOrganisationRole", arguments=cleared_arguments
+        )
+
+    @classmethod
     def claim_person(
         cls, attributes: ClaimPersonAttributes
     ) -> ClaimPersonPayloadFields:
@@ -907,10 +937,10 @@ class Mutation:
         cls,
         action: BulkActionEnum,
         actionable_type: BulkActionableTypeEnum,
+        organisation_id: str,
         source_ids: list[str],
         *,
         extra_params: Optional[Any] = None,
-        organisation_id: Optional[str] = None,
         target_club_ids: Optional[list[str]] = None,
     ) -> CreateBulkActionPayloadFields:
         """Bulk-action records of a given type (copy across clubs, future: archive, etc.)"""
@@ -921,7 +951,7 @@ class Mutation:
                 "value": actionable_type,
             },
             "extraParams": {"type": "JSON", "value": extra_params},
-            "organisationId": {"type": "ID", "value": organisation_id},
+            "organisationId": {"type": "ID!", "value": organisation_id},
             "sourceIds": {"type": "[ID!]!", "value": source_ids},
             "targetClubIds": {"type": "[ID!]", "value": target_club_ids},
         }
@@ -1065,6 +1095,21 @@ class Mutation:
         )
 
     @classmethod
+    def create_device_pages(
+        cls, input: CreateDevicePagesInput
+    ) -> CreateDevicePagesPayloadFields:
+        """Create Device::Pages from blobs uploaded via missingDevicePages, one result per page"""
+        arguments: dict[str, dict[str, Any]] = {
+            "input": {"type": "CreateDevicePagesInput!", "value": input}
+        }
+        cleared_arguments = {
+            key: value for key, value in arguments.items() if value["value"] is not None
+        }
+        return CreateDevicePagesPayloadFields(
+            field_name="createDevicePages", arguments=cleared_arguments
+        )
+
+    @classmethod
     def create_device_sync(
         cls, input: CreateDeviceSyncInput
     ) -> CreateDeviceSyncPayloadFields:
@@ -1198,24 +1243,6 @@ class Mutation:
         }
         return CreatePitchPayloadFields(
             field_name="createPitch", arguments=cleared_arguments
-        )
-
-    @classmethod
-    def create_predicted_session(
-        cls, attributes: CreatePredictedSessionAttributes
-    ) -> CreatePredictedSessionPayloadFields:
-        """Creates a predicted session"""
-        arguments: dict[str, dict[str, Any]] = {
-            "attributes": {
-                "type": "CreatePredictedSessionAttributes!",
-                "value": attributes,
-            }
-        }
-        cleared_arguments = {
-            key: value for key, value in arguments.items() if value["value"] is not None
-        }
-        return CreatePredictedSessionPayloadFields(
-            field_name="createPredictedSession", arguments=cleared_arguments
         )
 
     @classmethod
@@ -1491,6 +1518,21 @@ class Mutation:
         )
 
     @classmethod
+    def create_webhook_endpoint(
+        cls, attributes: CreateEndpointAttributes
+    ) -> CreateEndpointPayloadFields:
+        """Register a webhook endpoint. The secret is returned exactly once in the response."""
+        arguments: dict[str, dict[str, Any]] = {
+            "attributes": {"type": "CreateEndpointAttributes!", "value": attributes}
+        }
+        cleared_arguments = {
+            key: value for key, value in arguments.items() if value["value"] is not None
+        }
+        return CreateEndpointPayloadFields(
+            field_name="createWebhookEndpoint", arguments=cleared_arguments
+        )
+
+    @classmethod
     def delete_custom_baseline_targets(
         cls, ids: list[str]
     ) -> DeleteCustomBaselineTargetsPayloadFields:
@@ -1532,14 +1574,30 @@ class Mutation:
         )
 
     @classmethod
-    def delete_video_clip(cls, id: str) -> DeleteVideoClipPayloadFields:
+    def delete_video_clip(
+        cls, id: str, *, also_reject_events: Optional[bool] = None
+    ) -> DeleteVideoClipPayloadFields:
         """Deletes a video clip"""
-        arguments: dict[str, dict[str, Any]] = {"id": {"type": "ID!", "value": id}}
+        arguments: dict[str, dict[str, Any]] = {
+            "alsoRejectEvents": {"type": "Boolean", "value": also_reject_events},
+            "id": {"type": "ID!", "value": id},
+        }
         cleared_arguments = {
             key: value for key, value in arguments.items() if value["value"] is not None
         }
         return DeleteVideoClipPayloadFields(
             field_name="deleteVideoClip", arguments=cleared_arguments
+        )
+
+    @classmethod
+    def delete_webhook_endpoint(cls, id: str) -> DeleteEndpointPayloadFields:
+        """Delete a webhook endpoint. Cascades to its delivery history."""
+        arguments: dict[str, dict[str, Any]] = {"id": {"type": "ID!", "value": id}}
+        cleared_arguments = {
+            key: value for key, value in arguments.items() if value["value"] is not None
+        }
+        return DeleteEndpointPayloadFields(
+            field_name="deleteWebhookEndpoint", arguments=cleared_arguments
         )
 
     @classmethod
@@ -2191,6 +2249,17 @@ class Mutation:
         )
 
     @classmethod
+    def rotate_webhook_secret(cls, id: str) -> RotateSecretPayloadFields:
+        """Issue a new signing secret for a webhook endpoint"""
+        arguments: dict[str, dict[str, Any]] = {"id": {"type": "ID!", "value": id}}
+        cleared_arguments = {
+            key: value for key, value in arguments.items() if value["value"] is not None
+        }
+        return RotateSecretPayloadFields(
+            field_name="rotateWebhookSecret", arguments=cleared_arguments
+        )
+
+    @classmethod
     def set_benched_players(
         cls, match_session_participations: list[str], session_id: str
     ) -> SetBenchedPlayersPayloadFields:
@@ -2407,7 +2476,7 @@ class Mutation:
     def update_custom_event_type(
         cls, attributes: CustomEventTypeAttributes, id: str
     ) -> UpdateCustomEventTypePayloadFields:
-        """Updates the icon and colour of a custom event type"""
+        """Updates the name, icon and colour of a custom event type"""
         arguments: dict[str, dict[str, Any]] = {
             "attributes": {"type": "CustomEventTypeAttributes!", "value": attributes},
             "id": {"type": "ID!", "value": id},
@@ -2947,6 +3016,22 @@ class Mutation:
         }
         return UpdateVideoRecordingPayloadFields(
             field_name="updateVideoRecording", arguments=cleared_arguments
+        )
+
+    @classmethod
+    def update_webhook_endpoint(
+        cls, attributes: UpdateEndpointAttributes, id: str
+    ) -> UpdateEndpointPayloadFields:
+        """Update a webhook endpoint's URL, event types, or active flag"""
+        arguments: dict[str, dict[str, Any]] = {
+            "attributes": {"type": "UpdateEndpointAttributes!", "value": attributes},
+            "id": {"type": "ID!", "value": id},
+        }
+        cleared_arguments = {
+            key: value for key, value in arguments.items() if value["value"] is not None
+        }
+        return UpdateEndpointPayloadFields(
+            field_name="updateWebhookEndpoint", arguments=cleared_arguments
         )
 
     @classmethod

@@ -98,6 +98,8 @@ class AssignableRoleEnum(str, Enum):
 class BulkActionEnum(str, Enum):
     """Actions supported by createBulkAction"""
 
+    add = "add"
+    "Add records (e.g. add athletes to the groups in extraParams athlete_group_ids)"
     approve = "approve"
     "Approve records (e.g. promote pending members to athletes or staff)"
     archive = "archive"
@@ -110,6 +112,8 @@ class BulkActionEnum(str, Enum):
     "Grant a role to records (e.g. grant org_admin to people)"
     reject = "reject"
     "Reject records (e.g. remove pending members without approval)"
+    remove = "remove"
+    "Remove records (e.g. remove athletes from the groups in extraParams athlete_group_ids)"
     reset = "reset"
     "Reset records to default values"
     revoke = "revoke"
@@ -125,6 +129,8 @@ class BulkActionableTypeEnum(str, Enum):
     "Perform bulk action on athletes"
     AthleteGroup = "AthleteGroup"
     "Perform bulk action on athlete groups"
+    AthleteGroupMembership = "AthleteGroupMembership"
+    "Perform bulk action on athlete group memberships"
     Club = "Club"
     "Perform bulk action on clubs"
     ClubMetricZones = "ClubMetricZones"
@@ -212,6 +218,26 @@ class ChartTypeEnum(str, Enum):
     table = "table"
 
 
+class ClipGrouping(str, Enum):
+    """How the clip library puts clips into groups"""
+
+    DATE = "DATE"
+    "One group for each day, by each session's start date in its own time zone. The group key is the date, as YYYY-MM-DD"
+    EVENT = "EVENT"
+    "One group for each type of event during a clip that the requester may see. A\nclip shows in the group of each of its event types, so group counts can add up\nto more than the number of clips. The group key is the event type ID, or NONE\nfor clips with no event"
+    SESSION = "SESSION"
+    "One group for each session. The group key is the session ID"
+
+
+class ClipSort(str, Enum):
+    """The order of clips in the clip library: by session start time, then clip start time"""
+
+    LATEST = "LATEST"
+    "Newest session first, and the latest clip first in a session"
+    OLDEST = "OLDEST"
+    "Oldest session first, and the earliest clip first in a session"
+
+
 class ClipTeam(str, Enum):
     """The team associated with a clip"""
 
@@ -276,6 +302,7 @@ class CustomMaxMetricEnum(str, Enum):
 class DataTypeEnum(str, Enum):
     """A kind of data recorded during a session"""
 
+    BALL = "BALL"
     ECG = "ECG"
     GPS = "GPS"
     HR = "HR"
@@ -313,6 +340,14 @@ class DecryptionArea(str, Enum):
     EnableDFU = "EnableDFU"
     HeartrateAssociationService = "HeartrateAssociationService"
     MeshInit = "MeshInit"
+
+
+class DeliveryHealthEnum(str, Enum):
+    """Current delivery state of a webhook endpoint"""
+
+    degraded = "degraded"
+    healthy = "healthy"
+    paused = "paused"
 
 
 class DetectedMatchEventState(str, Enum):
@@ -403,6 +438,15 @@ class EdgeOwnerType(str, Enum):
     Person = "Person"
 
 
+class EventAthleteCountEnum(str, Enum):
+    """How many athletes an event of a given type takes"""
+
+    ANY = "ANY"
+    "The event takes any number of athletes, including none"
+    EXACTLY_ONE = "EXACTLY_ONE"
+    "The event takes exactly one athlete"
+
+
 class EventGroupEnum(str, Enum):
     """Display group a timeline event category belongs to"""
 
@@ -410,6 +454,8 @@ class EventGroupEnum(str, Enum):
     "Event type a club created"
     GAME = "GAME"
     "Discrete game event"
+    PHYSICAL = "PHYSICAL"
+    "Physical effort measured from an athlete's data"
     PLAY = "PLAY"
     "Phase of play"
 
@@ -417,15 +463,19 @@ class EventGroupEnum(str, Enum):
 class EventIconEnum(str, Enum):
     """Icon identifier used to represent a timeline event category"""
 
+    ACCELERATION = "ACCELERATION"
     ATTACKING = "ATTACKING"
     CONVERSION = "CONVERSION"
     CORNER = "CORNER"
+    DECELERATION = "DECELERATION"
     DEFENDING = "DEFENDING"
     DROP_KICK = "DROP_KICK"
     FOOTBALL = "FOOTBALL"
     FREE_HIT = "FREE_HIT"
     HOCKEY_GOAL = "HOCKEY_GOAL"
     LONG_CORNER = "LONG_CORNER"
+    NUMBER_OF_HIGH_INT_RUNS = "NUMBER_OF_HIGH_INT_RUNS"
+    NUMBER_OF_SPRINTS = "NUMBER_OF_SPRINTS"
     PENALTY = "PENALTY"
     PENALTY_KICK = "PENALTY_KICK"
     PENALTY_STROKE = "PENALTY_STROKE"
@@ -442,20 +492,24 @@ class EventIconEnum(str, Enum):
 class EventSlugEnum(str, Enum):
     """Stable semantic key identifying a timeline event category"""
 
+    ACCELERATION = "ACCELERATION"
     ATTACKING = "ATTACKING"
     CONVERSION = "CONVERSION"
     CORNER = "CORNER"
+    DECELERATION = "DECELERATION"
     DEFENDING = "DEFENDING"
     DROPKICK = "DROPKICK"
     FREEHIT = "FREEHIT"
     FREEKICK = "FREEKICK"
     GOAL = "GOAL"
     GREENCARD = "GREENCARD"
+    HIGHINTENSITYRUN = "HIGHINTENSITYRUN"
     LONGCORNER = "LONGCORNER"
     PENALTY = "PENALTY"
     PLAYERRETURN = "PLAYERRETURN"
     REDCARD = "REDCARD"
     SHORTCORNER = "SHORTCORNER"
+    SPRINT = "SPRINT"
     SUBOFF = "SUBOFF"
     SUBON = "SUBON"
     THROWIN = "THROWIN"
@@ -476,10 +530,10 @@ class FeatureNameEnum(str, Enum):
     "Enables the anonymisation of session data on data recording addition"
     app_theme_rework = "app_theme_rework"
     "Enables the theme selector for previewing new app theme(s)"
+    auto_clip_creation = "auto_clip_creation"
+    "Creates a video clip automatically for each detected match event whose event\ndefinition has :auto_clip: true (for example Goal). Runs after event detection\nfinishes for a session. Off by default."
     auto_gateway_assignment = "auto_gateway_assignment"
     "Enables processing of gateway assignments received from the gateway assignment pipeline"
-    auto_pitch_detection = "auto_pitch_detection"
-    "Enables auto pitch detection (deprecated)"
     ball_metrics = "ball_metrics"
     "Enables ball metrics"
     browser_report_gen = "browser_report_gen"
@@ -510,8 +564,6 @@ class FeatureNameEnum(str, Enum):
     "Enables custom survey questions"
     dashboard_rework = "dashboard_rework"
     "Enables the reworked answer-first dashboard"
-    data_recording_preprocessing = "data_recording_preprocessing"
-    "Enables the data recording preprocessing pipeline (transforms raw sensor data\nindependently of session-level analysis)"
     detect_events = "detect_events"
     "Gates the FetchDetectedEventsJobAsync analysis job. When disabled, the job is\nskipped and no detector-generated events are ingested."
     device_management_v2 = "device_management_v2"
@@ -544,6 +596,8 @@ class FeatureNameEnum(str, Enum):
     "Enables US / GB specific sports terms (e.g. match -> game)"
     match_session_parts_processing_v2 = "match_session_parts_processing_v2"
     "Enables new match session part processing"
+    nav_rework = "nav_rework"
+    "Enables the reworked primary navigation"
     notification_enhancements = "notification_enhancements"
     "Enables the reworked notifications modal"
     organisation_admin_panel = "organisation_admin_panel"
@@ -564,12 +618,16 @@ class FeatureNameEnum(str, Enum):
     "Enables detected sessions v2"
     session_creation_loop = "session_creation_loop"
     "Enables the AI powered session creation loop"
+    session_creation_rework = "session_creation_rework"
+    "Shows the reworked session creation flow in the app. Editing a session still\nuses the existing wizard."
     session_device_checks = "session_device_checks"
     "Shows the device battery checker page in a session"
     session_event_detection = "session_event_detection"
     "Exposes auto-generated session events (attacking / defending / transitional\nphases and other detector output) on the sessionEvents and matchEvents\nGraphQL fields. When disabled, those fields only return user-created events."
     session_group_filter = "session_group_filter"
     "Enables filtering session overview by athlete groups"
+    session_list_rework = "session_list_rework"
+    "Enables the reworked calendar-first sessions page"
     session_quick_actions = "session_quick_actions"
     "Enables quick actions on sessions"
     session_rework = "session_rework"
@@ -596,6 +654,8 @@ class FeatureNameEnum(str, Enum):
     "Enables the Team and Athlete pages"
     training_plan_import = "training_plan_import"
     "Enables coaches to upload PDF training plans that are parsed into sessions and segments"
+    training_sessions_with_pitch = "training_sessions_with_pitch"
+    "Lets training sessions keep a pitch without a camera, and shows the pitch step for\nevery training session and training session blueprint in the app."
     user_report_templates = "user_report_templates"
     "Enables saving and selecting user-created flexible report templates."
     video_library = "video_library"
@@ -713,6 +773,8 @@ class MatchEventProvenance(str, Enum):
     "Generated by the pipeline and implicitly accepted after the user modified its segment"
     generated_unreviewed = "generated_unreviewed"
     "Created automatically by the event detection pipeline and not yet reviewed"
+    measured = "measured"
+    "Measured from an athlete's data; read-only and never reviewed"
     rejected_generated = "rejected_generated"
     "Generated but rejected by a user as incorrect"
     user_created = "user_created"
@@ -780,6 +842,15 @@ class OrganisationPersonStatusEnum(str, Enum):
 class OwnerEnum(str, Enum):
     Club = "Club"
     Person = "Person"
+
+
+class PageRejectionEnum(str, Enum):
+    """Why an uploaded page was discarded after it was first confirmed; retrying it cannot succeed"""
+
+    OWNERSHIP_REJECTED = "OWNERSHIP_REJECTED"
+    "The page falls outside the device ownership it was uploaded for"
+    UNDECRYPTABLE = "UNDECRYPTABLE"
+    "The page could not be decrypted"
 
 
 class PathmapPathType(str, Enum):
@@ -899,6 +970,7 @@ class PreprocessingOutputFileTypeEnum(str, Enum):
     HEARTRATE = "HEARTRATE"
     IMU = "IMU"
     IMU_ACCELERATION = "IMU_ACCELERATION"
+    IMU_MOTION_ESTIMATE = "IMU_MOTION_ESTIMATE"
     UWB = "UWB"
 
 
@@ -1102,6 +1174,15 @@ class ResponderEnum(str, Enum):
     system = "system"
 
 
+class RoleGrantActionEnum(str, Enum):
+    """Actions supported by bulkGrantOrRevokeOrganisationRole"""
+
+    grant = "grant"
+    "Grant the role to each person"
+    revoke = "revoke"
+    "Revoke the role from each person"
+
+
 class SegmentTypeFilter(str, Enum):
     """The types of segment to filter a session's segments by"""
 
@@ -1223,6 +1304,19 @@ class SessionParticipationWarningCodes(str, Enum):
     "(DEPRECATED) The localisation process failed for the provided UWB data"
 
 
+class SessionStatusEnum(str, Enum):
+    """Where a session is between its plan and its data"""
+
+    LIVE = "LIVE"
+    "A live session that is in progress. It needs an end time"
+    NO_DATA = "NO_DATA"
+    "The session ended and has no EDGE, video or ball data. It needs an end time"
+    PROCESSING = "PROCESSING"
+    "The data of the session is in processing"
+    SCHEDULED = "SCHEDULED"
+    "The session starts in the future"
+
+
 class SessionTypeEnum(str, Enum):
     """Enum for session type"""
 
@@ -1291,6 +1385,7 @@ class SortField(str, Enum):
     avg_high_intensity_distance_m = "avg_high_intensity_distance_m"
     avg_high_intensity_events = "avg_high_intensity_events"
     avg_high_intensity_run_distance_m = "avg_high_intensity_run_distance_m"
+    avg_max_short_dwell_speed_kph = "avg_max_short_dwell_speed_kph"
     avg_max_speed_kph = "avg_max_speed_kph"
     avg_metres_per_minute = "avg_metres_per_minute"
     avg_raw_max_speed_kph = "avg_raw_max_speed_kph"
@@ -1300,6 +1395,7 @@ class SortField(str, Enum):
     avg_workload = "avg_workload"
     avg_workload_intensity = "avg_workload_intensity"
     avg_workload_volume = "avg_workload_volume"
+    max_max_short_dwell_speed_kph = "max_max_short_dwell_speed_kph"
     max_max_speed_kph = "max_max_speed_kph"
     max_metres_per_minute = "max_metres_per_minute"
     max_raw_max_speed_kph = "max_raw_max_speed_kph"

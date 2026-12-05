@@ -45,6 +45,12 @@ class AcuteChronicLoadBandGraphQLField(GraphQLField):
         return self
 
 
+class AcuteChronicLoadPendingAthleteGraphQLField(GraphQLField):
+    def alias(self, alias: str) -> "AcuteChronicLoadPendingAthleteGraphQLField":
+        self._alias = alias
+        return self
+
+
 class AddAthleteGroupPayloadGraphQLField(GraphQLField):
     def alias(self, alias: str) -> "AddAthleteGroupPayloadGraphQLField":
         self._alias = alias
@@ -171,6 +177,12 @@ class AthleteGraphQLField(GraphQLField):
 
 class AthleteGroupGraphQLField(GraphQLField):
     def alias(self, alias: str) -> "AthleteGroupGraphQLField":
+        self._alias = alias
+        return self
+
+
+class AthleteGroupMembershipsExtraParamsGraphQLField(GraphQLField):
+    def alias(self, alias: str) -> "AthleteGroupMembershipsExtraParamsGraphQLField":
         self._alias = alias
         return self
 
@@ -337,6 +349,14 @@ class BulkAthleteImportSubscriptionPayloadGraphQLField(GraphQLField):
         return self
 
 
+class BulkGrantOrRevokeOrganisationRolePayloadGraphQLField(GraphQLField):
+    def alias(
+        self, alias: str
+    ) -> "BulkGrantOrRevokeOrganisationRolePayloadGraphQLField":
+        self._alias = alias
+        return self
+
+
 class BulkOperationRowResultGraphQLField(GraphQLField):
     def alias(self, alias: str) -> "BulkOperationRowResultGraphQLField":
         self._alias = alias
@@ -393,6 +413,36 @@ class ChecklistGraphQLField(GraphQLField):
 
 class ClaimPersonPayloadGraphQLField(GraphQLField):
     def alias(self, alias: str) -> "ClaimPersonPayloadGraphQLField":
+        self._alias = alias
+        return self
+
+
+class ClipGroupGraphQLField(GraphQLField):
+    def alias(self, alias: str) -> "ClipGroupGraphQLField":
+        self._alias = alias
+        return self
+
+
+class ClipGroupPageGraphQLField(GraphQLField):
+    def alias(self, alias: str) -> "ClipGroupPageGraphQLField":
+        self._alias = alias
+        return self
+
+
+class ClipLibraryGraphQLField(GraphQLField):
+    def alias(self, alias: str) -> "ClipLibraryGraphQLField":
+        self._alias = alias
+        return self
+
+
+class ClipPageGraphQLField(GraphQLField):
+    def alias(self, alias: str) -> "ClipPageGraphQLField":
+        self._alias = alias
+        return self
+
+
+class ClipPermissionsGraphQLField(GraphQLField):
+    def alias(self, alias: str) -> "ClipPermissionsGraphQLField":
         self._alias = alias
         return self
 
@@ -541,6 +591,12 @@ class CreateDevicePagePayloadGraphQLField(GraphQLField):
         return self
 
 
+class CreateDevicePagesPayloadGraphQLField(GraphQLField):
+    def alias(self, alias: str) -> "CreateDevicePagesPayloadGraphQLField":
+        self._alias = alias
+        return self
+
+
 class CreateDeviceSyncPayloadGraphQLField(GraphQLField):
     def alias(self, alias: str) -> "CreateDeviceSyncPayloadGraphQLField":
         self._alias = alias
@@ -549,6 +605,12 @@ class CreateDeviceSyncPayloadGraphQLField(GraphQLField):
 
 class CreateEdgeNamePayloadGraphQLField(GraphQLField):
     def alias(self, alias: str) -> "CreateEdgeNamePayloadGraphQLField":
+        self._alias = alias
+        return self
+
+
+class CreateEndpointPayloadGraphQLField(GraphQLField):
+    def alias(self, alias: str) -> "CreateEndpointPayloadGraphQLField":
         self._alias = alias
         return self
 
@@ -591,12 +653,6 @@ class CreateMatchEventsPayloadGraphQLField(GraphQLField):
 
 class CreatePitchPayloadGraphQLField(GraphQLField):
     def alias(self, alias: str) -> "CreatePitchPayloadGraphQLField":
-        self._alias = alias
-        return self
-
-
-class CreatePredictedSessionPayloadGraphQLField(GraphQLField):
-    def alias(self, alias: str) -> "CreatePredictedSessionPayloadGraphQLField":
         self._alias = alias
         return self
 
@@ -705,6 +761,12 @@ class CreateVideoRecordingPayloadGraphQLField(GraphQLField):
         return self
 
 
+class CreatedPageResultGraphQLField(GraphQLField):
+    def alias(self, alias: str) -> "CreatedPageResultGraphQLField":
+        self._alias = alias
+        return self
+
+
 class CryptoCharacteristicMismatchGraphQLField(GraphQLField):
     def alias(self, alias: str) -> "CryptoCharacteristicMismatchGraphQLField":
         self._alias = alias
@@ -803,6 +865,12 @@ class DeleteCustomBaselineTargetsPayloadGraphQLField(GraphQLField):
 
 class DeleteDecelzonesPayloadGraphQLField(GraphQLField):
     def alias(self, alias: str) -> "DeleteDecelzonesPayloadGraphQLField":
+        self._alias = alias
+        return self
+
+
+class DeleteEndpointPayloadGraphQLField(GraphQLField):
+    def alias(self, alias: str) -> "DeleteEndpointPayloadGraphQLField":
         self._alias = alias
         return self
 
@@ -1069,8 +1137,20 @@ class EndEdgeOwnershipPayloadGraphQLField(GraphQLField):
         return self
 
 
+class EndpointGraphQLField(GraphQLField):
+    def alias(self, alias: str) -> "EndpointGraphQLField":
+        self._alias = alias
+        return self
+
+
 class EventGraphQLField(GraphQLField):
     def alias(self, alias: str) -> "EventGraphQLField":
+        self._alias = alias
+        return self
+
+
+class EventColourGraphQLField(GraphQLField):
+    def alias(self, alias: str) -> "EventColourGraphQLField":
         self._alias = alias
         return self
 
@@ -1533,6 +1613,12 @@ class PendingMemberCreatedSubscriptionPayloadGraphQLField(GraphQLField):
         return self
 
 
+class PeopleExtraParamsGraphQLField(GraphQLField):
+    def alias(self, alias: str) -> "PeopleExtraParamsGraphQLField":
+        self._alias = alias
+        return self
+
+
 class PeriodGraphQLField(GraphQLField):
     def alias(self, alias: str) -> "PeriodGraphQLField":
         self._alias = alias
@@ -1867,6 +1953,12 @@ class RootSubscriptionGraphQLField(GraphQLField):
 
 class RotateLiveDataKeysPayloadGraphQLField(GraphQLField):
     def alias(self, alias: str) -> "RotateLiveDataKeysPayloadGraphQLField":
+        self._alias = alias
+        return self
+
+
+class RotateSecretPayloadGraphQLField(GraphQLField):
+    def alias(self, alias: str) -> "RotateSecretPayloadGraphQLField":
         self._alias = alias
         return self
 
@@ -2445,6 +2537,12 @@ class UpdateDatasetPayloadGraphQLField(GraphQLField):
 
 class UpdateDevicePayloadGraphQLField(GraphQLField):
     def alias(self, alias: str) -> "UpdateDevicePayloadGraphQLField":
+        self._alias = alias
+        return self
+
+
+class UpdateEndpointPayloadGraphQLField(GraphQLField):
+    def alias(self, alias: str) -> "UpdateEndpointPayloadGraphQLField":
         self._alias = alias
         return self
 
