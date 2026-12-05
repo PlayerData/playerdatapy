@@ -14,12 +14,12 @@ from .enums import (
     DeviceSyncTypeEnum,
     EventIconEnum,
     FirmwareBoardName,
-    Intensity,
     MatchEventTeam,
     MatchSessionResult,
     OrderDirectionEnum,
     OwnerEnum,
     PendingMemberTypeEnum,
+    SessionStatusEnum,
     SessionTypeEnum,
     TaggableTypeEnum,
     TaggerTypeEnum,
@@ -64,7 +64,7 @@ class AthleteBaseFilter(BaseModel):
     identity_email_cont: Optional[str] = Field(alias="identityEmailCont", default=None)
     "Case-insensitive search on the linked person's login email"
     person_name_cont: Optional[str] = Field(alias="personNameCont", default=None)
-    "Case-insensitive search on athlete name (direct or linked person)"
+    "Case-insensitive search on athlete name, the person's own name first. Can\ndiffer from `search` on Club.athletes when the club renames an athlete"
     position_eq: Optional[str] = Field(alias="positionEq", default=None)
     "Exact match on athlete's default position"
 
@@ -76,6 +76,22 @@ class AthleteClippedTimesInput(BaseModel):
     "The ID of the athlete"
     clipped_time_periods: list["IntervalInput"] = Field(alias="clippedTimePeriods")
     "An array of intervals for this athlete"
+
+
+class AthleteClipsFilterInput(BaseModel):
+    """Filters for one athlete's clips. Different filters combine with AND, and the
+    values of one filter with OR. Leave out a filter, or give an empty list, to not filter on it"""
+
+    match_event_type_ids: Optional[list[str]] = Field(
+        alias="matchEventTypeIds", default=None
+    )
+    "Only clips with an event of one of these types during them, from the events\nthat the requester may see. Give NONE for clips with no such event"
+    session_type: Optional[SessionTypeEnum] = Field(alias="sessionType", default=None)
+    "Only clips from match sessions, or only clips from training sessions"
+    tag_definition_ids: Optional[list[str]] = Field(
+        alias="tagDefinitionIds", default=None
+    )
+    "Only clips with one of these tags"
 
 
 class AthleteDecelzoneAttributes(BaseModel):
@@ -303,14 +319,38 @@ class CameraHandshakeAttributes(BaseModel):
 class ClaimPersonAttributes(BaseModel):
     """Attributes for claiming a Person"""
 
-    accepted_eula: bool = Field(alias="acceptedEula")
+    accepted_eula: Optional[bool] = Field(alias="acceptedEula", default=None)
     "if Person has accepted eula"
     accepted_privacy_policy: bool = Field(alias="acceptedPrivacyPolicy")
     "if Person has accepted privacy policy"
+    accepted_terms_of_use: Optional[bool] = Field(
+        alias="acceptedTermsOfUse", default=None
+    )
+    "if Person has accepted terms of use"
     email: str
     "email for Person to claim"
     password: str
     "password for new person"
+
+
+class ClipLibraryFilterInput(BaseModel):
+    """Filters for the clip library. Different filters combine with AND, and the values
+    of one filter with OR. Leave out a filter, or give an empty list, to not filter on it"""
+
+    athlete_ids: Optional[list[str]] = Field(alias="athleteIds", default=None)
+    "Only clips that tag one of these athletes. A requester who may not view the\nclub's sessions matches only on their own athletes"
+    match_event_type_ids: Optional[list[str]] = Field(
+        alias="matchEventTypeIds", default=None
+    )
+    "Only clips with an event of one of these types during them, from the events\nthat the requester may see. Give NONE for clips with no such event, as in the\nNONE group key. Grouped by EVENT, only these types have a group. Session.clips\ndoes not accept NONE"
+    search: Optional[str] = None
+    "Only clips whose title, tagged athlete's name, event name, match opponent or\ntraining session description contains this text, ignoring case. Athletes and\nevents match only those the requester may see. Leave out, or give blank text,\nto not filter on it"
+    session_type: Optional[SessionTypeEnum] = Field(alias="sessionType", default=None)
+    "Only clips from match sessions, or only clips from training sessions"
+    tag_definition_ids: Optional[list[str]] = Field(
+        alias="tagDefinitionIds", default=None
+    )
+    "Only clips with one of these tags"
 
 
 class ClubBaseFilter(BaseModel):
@@ -376,6 +416,19 @@ class CreateDevicePageInput(BaseModel):
     "Version of the page data format"
 
 
+class CreateDevicePagesInput(BaseModel):
+    """Input for creating several Device::Pages from one device's uploaded blobs"""
+
+    device_ownership_id: str = Field(alias="deviceOwnershipId")
+    "Device ownership ID"
+    device_type: Optional[DeviceSyncTypeEnum] = Field(
+        alias="deviceType", default=DeviceSyncTypeEnum.edge
+    )
+    "Type of device (edge or ball)"
+    pages: list["DevicePageUploadInput"]
+    "Uploaded pages, at most 50"
+
+
 class CreateDeviceSyncInput(BaseModel):
     """Input for creating a DeviceSync with an uploaded file blob"""
 
@@ -395,6 +448,17 @@ class CreateDeviceSyncInput(BaseModel):
     "Start time of the sync period"
     version: int
     "Version of the device sync data format"
+
+
+class CreateEndpointAttributes(BaseModel):
+    """Attributes for registering a webhook endpoint"""
+
+    callback_url: str = Field(alias="callbackUrl")
+    "HTTPS URL we POST signed deliveries to"
+    event_types: list[str] = Field(alias="eventTypes")
+    "Event types this endpoint subscribes to"
+    organisation_id: str = Field(alias="organisationId")
+    "Organisation the endpoint belongs to"
 
 
 class CreateFlexibleReportChartAttributes(BaseModel):
@@ -425,35 +489,6 @@ class CreateImportInput(BaseModel):
     "Signed blob ID from ActiveStorage direct upload"
     source_format: str = Field(alias="sourceFormat")
     "Document format: 'pdf' or 'image'"
-
-
-class CreatePredictedSessionAttributes(BaseModel):
-    """Attributes for creating a predicted session"""
-
-    athlete_ids: Optional[list[str]] = Field(alias="athleteIds", default=None)
-    "Athlete IDs included in this prediction"
-    club_id: str = Field(alias="clubId")
-    "The club this prediction belongs to"
-    end_time: Any = Field(alias="endTime")
-    "Predicted end time"
-    intensity: Intensity
-    "Session intensity (low, medium, or high)"
-    next_match_datetime: Any = Field(alias="nextMatchDatetime")
-    "Predicted datetime of the next match"
-    periods: Optional[list["MatchPeriodAttributes"]] = None
-    "Predicted periods for this session"
-    previous_session_id: str = Field(alias="previousSessionId")
-    "The session that this prediction was generated from"
-    reasoning: str
-    "Explanation of why the intended load was chosen"
-    schedule_reasoning: Optional[str] = Field(alias="scheduleReasoning", default=None)
-    "Explanation of why the predicted start/end time was suggested"
-    session_type: Optional[str] = Field(alias="sessionType", default=None)
-    "Type of session (training or match)"
-    start_time: Any = Field(alias="startTime")
-    "Predicted start time"
-    tags: Optional[list[str]] = None
-    "Suggested tags for this session"
 
 
 class CreateUnreadableDevicePagesInput(BaseModel):
@@ -489,6 +524,8 @@ class CustomEventTypeAttributes(BaseModel):
     "Hex colour from the brand palette"
     icon_name: Optional[EventIconEnum] = Field(alias="iconName", default=None)
     "Icon identifier used to represent this event"
+    name: Optional[str] = None
+    "New name for the custom event type"
 
 
 class CustomQuestionDefinitionAttributes(BaseModel):
@@ -560,6 +597,17 @@ class DeviceAttributes(BaseModel):
 
     firmware_version: str = Field(alias="firmwareVersion")
     "firmware version for the device"
+
+
+class DevicePageUploadInput(BaseModel):
+    """A page uploaded to a signed blob, to be stored as a Device::Page"""
+
+    index: int
+    "Page index on the device"
+    signed_blob_id: str = Field(alias="signedBlobId")
+    "Signed blob ID from the missingDevicePages query"
+    version: int
+    "Version of the page data format"
 
 
 class DuplicateSessionAttributes(BaseModel):
@@ -831,6 +879,9 @@ class NewPersonAttributes(BaseModel):
 
     accepted_eula: Optional[bool] = Field(alias="acceptedEula", default=None)
     accepted_privacy_policy: bool = Field(alias="acceptedPrivacyPolicy")
+    accepted_terms_of_use: Optional[bool] = Field(
+        alias="acceptedTermsOfUse", default=None
+    )
     date_of_birth: Any = Field(alias="dateOfBirth")
     email: str
     gender: str
@@ -1116,12 +1167,16 @@ class SessionsSessionBaseFilter(BaseModel):
     )
     end_time_lteq: Optional[Any] = Field(alias="endTimeLteq", default=None)
     has_metrics_eq: Optional[bool] = Field(alias="hasMetricsEq", default=None)
+    is_live_session: Optional[bool] = Field(alias="isLiveSession", default=None)
     session_details_type_eq: Optional[str] = Field(
         alias="sessionDetailsTypeEq", default=None
     )
     start_time_gteq: Optional[Any] = Field(alias="startTimeGteq", default=None)
     start_time_lteq: Optional[Any] = Field(alias="startTimeLteq", default=None)
     tag_ids: Optional[list[str]] = Field(alias="tagIds", default=None)
+    with_any_data_types: Optional[list[DataTypeEnum]] = Field(
+        alias="withAnyDataTypes", default=None
+    )
     with_athlete_ids: Optional[list[str]] = Field(alias="withAthleteIds", default=None)
     with_athlete_name_containing: Optional[str] = Field(
         alias="withAthleteNameContaining", default=None
@@ -1136,6 +1191,17 @@ class SessionsSessionBaseFilter(BaseModel):
     with_pitch_name_containing: Optional[str] = Field(
         alias="withPitchNameContaining", default=None
     )
+    with_search_containing: Optional[str] = Field(
+        alias="withSearchContaining", default=None
+    )
+    with_statuses: Optional[list[SessionStatusEnum]] = Field(
+        alias="withStatuses", default=None
+    )
+    "Sessions that have one of these statuses"
+    with_target_template_ids: Optional[list[str]] = Field(
+        alias="withTargetTemplateIds", default=None
+    )
+    'Sessions that use one of these target templates. The value "none" gives the\ntraining sessions with no target template. A match session cannot have a\ntarget template and is not in the result.'
 
 
 class SessionsSessionFilter(BaseModel):
@@ -1442,6 +1508,17 @@ class UpdateDatasetAttributes(BaseModel):
     "The title for the dataset"
 
 
+class UpdateEndpointAttributes(BaseModel):
+    """Attributes a webhook endpoint can be updated with. All fields are optional."""
+
+    active: Optional[bool] = None
+    "Pause or resume delivery"
+    callback_url: Optional[str] = Field(alias="callbackUrl", default=None)
+    "New callback URL"
+    event_types: Optional[list[str]] = Field(alias="eventTypes", default=None)
+    "Replace the subscribed event types"
+
+
 class UpdateFlexibleReportAttributes(BaseModel):
     """Attributes for updating a FlexibleReport"""
 
@@ -1719,7 +1796,7 @@ AthleteRelativeDecelzoneAttributes.model_rebuild()
 AthleteRelativeIMUAccelzoneAttributes.model_rebuild()
 AthleteRelativeIMUDecelzoneAttributes.model_rebuild()
 AthleteSpeedzoneAttributes.model_rebuild()
-CreatePredictedSessionAttributes.model_rebuild()
+CreateDevicePagesInput.model_rebuild()
 MutateSessionAttributes.model_rebuild()
 MutateSessionBlueprintAttributes.model_rebuild()
 PitchAttributes.model_rebuild()
