@@ -14,7 +14,7 @@ Both work the same way:
 3. When the export is ready, the response contains a download link valid for 15 minutes.
 
 !!! note "Replaces `datafiles { url }`"
-    Use these mutations instead of `SessionParticipation.datafiles { url(format: json) }`. That field's `format` argument is deprecated and JSON datafiles from it will stop being available to third-party integrations.
+    Use these mutations instead of `SessionParticipation.datafiles { url(format: json) }`. That field's `format` argument is deprecated and JSON datafiles from it will stop being available to third-party integrations. See [Migrating from `datafiles { url }`](#migrating-from-datafiles-url).
 
 ## `requestRawDataExport`
 
@@ -140,6 +140,16 @@ For pitch-relative coordinates, compute them from `latitude`/`longitude` against
 |---|---|---|
 | `time` | datetime | ISO 8601 (UTC, milliseconds) |
 | `mean_bpm` | number | Mean heart rate, beats per minute |
+
+## Migrating from `datafiles { url }`
+
+The JSON datafile from `datafiles { url(format: json) }` and the raw data exports differ in how they are fetched, how they are shaped and what they contain.
+
+- **Fetching.** The datafile URL returned the whole file in one request. An export is requested, then polled until `status` is `READY` (see [Export lifecycle](#export-lifecycle)).
+- **Shape.** The datafile was one array of events, each with a `type` field, all types interleaved. An export groups rows by data type, `{ "gps": [...], "uwb": [...] }`, without a `type` field. Use `FULL` to get every recorded type in one file.
+- **Values.** Exports contain processed samples, so values will not match the datafile one for one. Columns are listed in [Data schemas](#data-schemas). For example, GPS rows have no `fix` field and add `timestamp`, `x`, `y` and `distance_delta`.
+- **Event types.** Only GPS, LPS/UWB, IMU, IMU_ACCELERATION and heart rate are exported. Device events in the datafile, such as battery, firmware version, gyroscope, orientation and GPS error events, have no export equivalent.
+- **Timing.** `FULL` is only built after the session has finished (see [Export lifecycle](#export-lifecycle)). Request single types if you need data during a session.
 
 ## Python example
 
