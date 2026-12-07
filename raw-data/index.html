@@ -675,6 +675,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#migrating-from-datafiles-url" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Migrating from datafiles { url }
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#python-example" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3352,6 +3363,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#migrating-from-datafiles-url" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Migrating from datafiles { url }
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#python-example" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3397,7 +3419,7 @@
 </ol>
 <div class="admonition note">
 <p class="admonition-title">Replaces <code>datafiles { url }</code></p>
-<p>Use these mutations instead of <code>SessionParticipation.datafiles { url(format: json) }</code>. That field's <code>format</code> argument is deprecated and JSON datafiles from it will stop being available to third-party integrations.</p>
+<p>Use these mutations instead of <code>SessionParticipation.datafiles { url(format: json) }</code>. That field's <code>format</code> argument is deprecated and JSON datafiles from it will stop being available to third-party integrations. See <a href="#migrating-from-datafiles-url">Migrating from <code>datafiles { url }</code></a>.</p>
 </div>
 <h2 id="requestrawdataexport"><code>requestRawDataExport</code><a class="headerlink" href="#requestrawdataexport" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">mutation</span><span class="p">(</span><span class="nv">$id</span><span class="p">:</span><span class="w"> </span><span class="nb">ID</span><span class="p">!,</span><span class="w"> </span><span class="nv">$dataType</span><span class="p">:</span><span class="w"> </span><span class="nc">RawDataExportTypeEnum</span><span class="p">!,</span><span class="w"> </span><span class="nv">$format</span><span class="p">:</span><span class="w"> </span><span class="nc">RawDataExportFormatEnum</span><span class="p">!)</span><span class="w"> </span><span class="p">{</span>
@@ -3707,6 +3729,15 @@
 </tr>
 </tbody>
 </table>
+<h2 id="migrating-from-datafiles-url">Migrating from <code>datafiles { url }</code><a class="headerlink" href="#migrating-from-datafiles-url" title="Permanent link">&para;</a></h2>
+<p>The JSON datafile from <code>datafiles { url(format: json) }</code> and the raw data exports differ in how they are fetched, how they are shaped and what they contain.</p>
+<ul>
+<li><strong>Fetching.</strong> The datafile URL returned the whole file in one request. An export is requested, then polled until <code>status</code> is <code>READY</code> (see <a href="#export-lifecycle">Export lifecycle</a>).</li>
+<li><strong>Shape.</strong> The datafile was one array of events, each with a <code>type</code> field, all types interleaved. An export groups rows by data type, <code>{ "gps": [...], "uwb": [...] }</code>, without a <code>type</code> field. Use <code>FULL</code> to get every recorded type in one file.</li>
+<li><strong>Values.</strong> Exports contain processed samples, so values will not match the datafile one for one. Columns are listed in <a href="#data-schemas">Data schemas</a>. For example, GPS rows have no <code>fix</code> field and add <code>timestamp</code>, <code>x</code>, <code>y</code> and <code>distance_delta</code>.</li>
+<li><strong>Event types.</strong> Only GPS, LPS/UWB, IMU, IMU_ACCELERATION and heart rate are exported. Device events in the datafile, such as battery, firmware version, gyroscope, orientation and GPS error events, have no export equivalent.</li>
+<li><strong>Timing.</strong> <code>FULL</code> is only built after the session has finished (see <a href="#export-lifecycle">Export lifecycle</a>). Request single types if you need data during a session.</li>
+</ul>
 <h2 id="python-example">Python example<a class="headerlink" href="#python-example" title="Permanent link">&para;</a></h2>
 <p>Requests a GPS export for one participation, polls until it is ready, and loads the CSV. See <a href="https://github.com/PlayerData/playerdatapy/blob/main/examples/pydantic/queries/request_raw_data_export.py"><code>examples/pydantic/queries/request_raw_data_export.py</code></a> for the mutation helper.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">asyncio</span>
