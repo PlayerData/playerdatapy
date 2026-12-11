@@ -69,7 +69,7 @@ class TestAuthorisationCodeFlowBase:
 
             # Verify OAuth2Session was created
             mock_session_class.assert_called_once_with(
-                "test_client", redirect_uri="http://localhost:8080/callback"
+                "test_client", redirect_uri="http://localhost:8080/callback", pkce=None
             )
 
             # Verify authorization URL was generated
