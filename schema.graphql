@@ -130,7 +130,7 @@ Acute:chronic workload ratio for a club's squad
 """
 type AcuteChronicLoad {
   """
-  Athlete loads, highest ratio first, excluding athletes with no chronic load
+  Athlete loads, highest ratio first, excluding athletes with no chronic load or with less than 28 days of data
   """
   athletes: [AcuteChronicLoadAthlete!]!
 
@@ -143,6 +143,11 @@ type AcuteChronicLoad {
   Metric the load is summed from: distance, or acceleration load when the data has no distance
   """
   metric: GenericMetric
+
+  """
+  Athletes with less than 28 days of data, fewest days remaining first
+  """
+  pendingAthletes: [AcuteChronicLoadPendingAthlete!]!
 
   """
   Summed acute load across the returned athletes
@@ -248,6 +253,26 @@ enum AcuteChronicLoadBandKeyEnum {
   Below the optimal training load
   """
   UNDER
+}
+
+"""
+An athlete with less than 28 days of data, so no acute:chronic workload ratio yet
+"""
+type AcuteChronicLoadPendingAthlete {
+  """
+  Load over the trailing seven days
+  """
+  acute: Float!
+
+  """
+  The athlete the load belongs to
+  """
+  athlete: Athlete!
+
+  """
+  Days until the athlete has 28 days of data and gets a ratio
+  """
+  daysRemaining: Int!
 }
 
 """
@@ -1397,6 +1422,36 @@ type AggregatedSessionMetricSet implements CommonAggregatedMetrics {
   avgNinetyPercentOfRawMaxSpeedEvents: Float
 
   """
+  Average ninety percent of raw short dwell max speed distance in metres
+  """
+  avgNinetyPercentOfRawShortDwellMaxSpeedDistanceM: Float
+
+  """
+  Average ninety percent of raw short dwell max speed duration in seconds
+  """
+  avgNinetyPercentOfRawShortDwellMaxSpeedDurationS: Float
+
+  """
+  Average number of ninety percent of raw short dwell max speed events
+  """
+  avgNinetyPercentOfRawShortDwellMaxSpeedEvents: Float
+
+  """
+  Average ninety percent of short dwell max speed distance in metres
+  """
+  avgNinetyPercentOfShortDwellMaxSpeedDistanceM: Float
+
+  """
+  Average ninety percent of short dwell max speed duration in seconds
+  """
+  avgNinetyPercentOfShortDwellMaxSpeedDurationS: Float
+
+  """
+  Average number of ninety percent of short dwell max speed events
+  """
+  avgNinetyPercentOfShortDwellMaxSpeedEvents: Float
+
+  """
   Average pass distance in metres
   """
   avgPassDistanceM: Float
@@ -2522,6 +2577,36 @@ type AggregatedSessionMetricSet implements CommonAggregatedMetrics {
   totalNinetyPercentOfRawMaxSpeedEvents: Float
 
   """
+  Total ninety percent of raw short dwell max speed distance in metres
+  """
+  totalNinetyPercentOfRawShortDwellMaxSpeedDistanceM: Float
+
+  """
+  Total ninety percent of raw short dwell max speed duration in seconds
+  """
+  totalNinetyPercentOfRawShortDwellMaxSpeedDurationS: Float
+
+  """
+  Total number of ninety percent of raw short dwell max speed events
+  """
+  totalNinetyPercentOfRawShortDwellMaxSpeedEvents: Float
+
+  """
+  Total ninety percent of short dwell max speed distance in metres
+  """
+  totalNinetyPercentOfShortDwellMaxSpeedDistanceM: Float
+
+  """
+  Total ninety percent of short dwell max speed duration in seconds
+  """
+  totalNinetyPercentOfShortDwellMaxSpeedDurationS: Float
+
+  """
+  Total number of ninety percent of short dwell max speed events
+  """
+  totalNinetyPercentOfShortDwellMaxSpeedEvents: Float
+
+  """
   Total number of pass events
   """
   totalPassEvents: Int
@@ -2925,6 +3010,24 @@ type Athlete implements AthleteOrStaff {
   autoUpdateRelativeSpeedzones: Boolean
 
   """
+  The clips that tag this athlete, from sessions of the athlete's current club
+  that the requester may see, sorted, grouped and paged like the club's clip
+  library. Clips from previous clubs are left out. Null for an athlete with no
+  club. For one athlete: it is not batched across a list of athletes
+  """
+  clipLibrary(
+    """
+    Which clips to keep. The clips, groups and counts all use only the kept clips
+    """
+    filter: AthleteClipsFilterInput
+
+    """
+    The order of sessions and clips
+    """
+    sort: ClipSort = LATEST
+  ): ClipLibrary
+
+  """
   The club the athlete belongs to
   """
   club: Club
@@ -3050,6 +3153,12 @@ type Athlete implements AthleteOrStaff {
   lastEdgeUsed: Edge
 
   """
+  The athlete's acute:chronic workload ratio band, or not enough data under 28
+  days. Null for an archived athlete or one with no club
+  """
+  loadBand: AthleteLoadBand
+
+  """
   Maximum heart rate (explicit, recorded from data, or age-calculated)
   """
   maxHeartRate: Float
@@ -3078,6 +3187,16 @@ type Athlete implements AthleteOrStaff {
   The profile picture
   """
   profilePicture: ProfilePicture!
+
+  """
+  URL of the athlete's profile picture at the requested size, when they have one
+  """
+  profilePictureUrl(
+    """
+    Square pixel size of the image
+    """
+    size: ImageSizeEnum!
+  ): String
 
   """
   The registration status of the profile
@@ -3147,7 +3266,8 @@ input AthleteBaseFilter {
   identityEmailCont: String
 
   """
-  Case-insensitive search on athlete name (direct or linked person)
+  Case-insensitive search on athlete name, the person's own name first. Can
+  differ from `search` on Club.athletes when the club renames an athlete
   """
   personNameCont: String
 
@@ -3170,6 +3290,28 @@ input AthleteClippedTimesInput {
   An array of intervals for this athlete
   """
   clippedTimePeriods: [IntervalInput!]!
+}
+
+"""
+Filters for one athlete's clips. Different filters combine with AND, and the
+values of one filter with OR. Leave out a filter, or give an empty list, to not filter on it
+"""
+input AthleteClipsFilterInput {
+  """
+  Only clips with an event of one of these types during them, from the events
+  that the requester may see. Give NONE for clips with no such event
+  """
+  matchEventTypeIds: [ID!]
+
+  """
+  Only clips from match sessions, or only clips from training sessions
+  """
+  sessionType: SessionTypeEnum
+
+  """
+  Only clips with one of these tags
+  """
+  tagDefinitionIds: [ID!]
 }
 
 """
@@ -3230,6 +3372,16 @@ input AthleteGroupAttributes {
   clubId: ID!
   colour: String!
   name: String!
+}
+
+"""
+Extra parameters for an AthleteGroupMembership bulk action
+"""
+type AthleteGroupMembershipsExtraParams {
+  """
+  The groups to add athletes to or remove them from
+  """
+  athleteGroupIds: [ID!]!
 }
 
 """
@@ -3368,6 +3520,21 @@ type AthleteLabelledSpeedzones {
 }
 
 """
+The athlete's acute:chronic workload ratio band, from the same calculation as Club.acuteChronicLoad
+"""
+type AthleteLoadBand {
+  """
+  False when the athlete has less than 28 days of data or no chronic load, so has no band yet
+  """
+  hasEnoughData: Boolean!
+
+  """
+  Band the athlete's ratio falls in, null when there is not enough data
+  """
+  key: AcuteChronicLoadBandKeyEnum
+}
+
+"""
 Aggregated metrics across one or more session participations
 """
 type AthleteMetricsSummary {
@@ -3400,6 +3567,11 @@ type AthleteMetricsSummary {
   Average total high intensity distance in metres per session
   """
   avgHighIntensityRunDistanceM: Float @deprecated(reason: "use avgTotalHighIntensityDistanceM instead")
+
+  """
+  Average maximum speed held for 0.2 seconds in kph per session
+  """
+  avgMaxShortDwellSpeedKph: Float @deprecated(reason: "use configuredAggMetrics instead")
 
   """
   Average maximum speed in kph per session
@@ -3470,6 +3642,11 @@ type AthleteMetricsSummary {
   Configured metrics for the participation summary
   """
   configuredMetrics: ConfiguredMetrics @deprecated(reason: "use configuredAggMetrics instead")
+
+  """
+  Maximum speed held for 0.2 seconds in kph across sessions
+  """
+  maxMaxShortDwellSpeedKph: Float @deprecated(reason: "use configuredAggMetrics instead")
 
   """
   Maximum speed in kph across sessions
@@ -3949,6 +4126,11 @@ type Ball implements DeviceInterface {
   currentOwnershipStartTime: ISO8601DateTime
 
   """
+  When the latest data file synced in the ball's current ownership ended
+  """
+  fileSyncedUntil: ISO8601DateTime
+
+  """
   The device's full ID
   """
   id: ID!
@@ -4182,6 +4364,11 @@ Actions supported by createBulkAction
 """
 enum BulkActionEnum {
   """
+  Add records (e.g. add athletes to the groups in extraParams athlete_group_ids)
+  """
+  add
+
+  """
   Approve records (e.g. promote pending members to athletes or staff)
   """
   approve
@@ -4210,6 +4397,11 @@ enum BulkActionEnum {
   Reject records (e.g. remove pending members without approval)
   """
   reject
+
+  """
+  Remove records (e.g. remove athletes from the groups in extraParams athlete_group_ids)
+  """
+  remove
 
   """
   Reset records to default values
@@ -4250,6 +4442,11 @@ enum BulkActionableTypeEnum {
   Perform bulk action on athlete groups
   """
   AthleteGroup
+
+  """
+  Perform bulk action on athlete group memberships
+  """
+  AthleteGroupMembership
 
   """
   Perform bulk action on clubs
@@ -4390,6 +4587,21 @@ input BulkAthleteRowInput {
   The athlete's shirt number
   """
   shirtNumber: String
+}
+
+"""
+Autogenerated return type of BulkGrantOrRevokeOrganisationRole.
+"""
+type BulkGrantOrRevokeOrganisationRolePayload {
+  """
+  The created bulk action record
+  """
+  bulkAction: BulkAction
+
+  """
+  Validation errors that occurred while performing the mutation
+  """
+  errors: [ValidationError!]!
 }
 
 """
@@ -4711,9 +4923,29 @@ type CameraOwnership {
   id: ID!
 
   """
+  When the newest recording made under this ownership started
+  """
+  lastRecordingStartTime: ISO8601DateTime
+
+  """
   The name of the ownership, falling back to the camera serial when unset
   """
   name: String!
+}
+
+"""
+Autogenerated return type of CancelPendingEmailChange.
+"""
+type CancelPendingEmailChangePayload {
+  """
+  Validation errors that occurred while performing the mutation
+  """
+  errors: [ValidationError!]!
+
+  """
+  The person
+  """
+  person: Person
 }
 
 """
@@ -4889,12 +5121,17 @@ input ClaimPersonAttributes {
   """
   if Person has accepted eula
   """
-  acceptedEula: Boolean!
+  acceptedEula: Boolean @deprecated(reason: "Use acceptedTermsOfUse. Records a Terms of Use acceptance.")
 
   """
   if Person has accepted privacy policy
   """
   acceptedPrivacyPolicy: Boolean!
+
+  """
+  if Person has accepted terms of use
+  """
+  acceptedTermsOfUse: Boolean
 
   """
   email for Person to claim
@@ -4920,6 +5157,212 @@ type ClaimPersonPayload {
   the claimed Person
   """
   person: Person
+}
+
+"""
+A group of clips in the clip library, with its first clips
+"""
+type ClipGroup {
+  """
+  The number of clips in the group that the requester may see
+  """
+  clipCount: Int!
+
+  """
+  The first clips of the group, in the library's sort order
+  """
+  clips: [VideoClip!]!
+
+  """
+  The value the clips share, such as the session ID
+  """
+  key: String!
+}
+
+"""
+One page of whole groups from the clip library
+"""
+type ClipGroupPage {
+  """
+  The groups on this page
+  """
+  groups: [ClipGroup!]!
+
+  """
+  The number of groups across all pages
+  """
+  totalCount: Int!
+}
+
+"""
+How the clip library puts clips into groups
+"""
+enum ClipGrouping {
+  """
+  One group for each day, by each session's start date in its own time zone. The group key is the date, as YYYY-MM-DD
+  """
+  DATE
+
+  """
+  One group for each type of event during a clip that the requester may see. A
+  clip shows in the group of each of its event types, so group counts can add up
+  to more than the number of clips. The group key is the event type ID, or NONE
+  for clips with no event
+  """
+  EVENT
+
+  """
+  One group for each session. The group key is the session ID
+  """
+  SESSION
+}
+
+"""
+The club's clips that the requester may see, sorted, grouped and paged
+"""
+type ClipLibrary {
+  """
+  A page of clips: all of the library, or one group's clips for Show more
+  """
+  clips(
+    """
+    The grouping that groupKey belongs to. Leave out for the whole library
+    """
+    groupBy: ClipGrouping
+
+    """
+    The key of the group to list
+    """
+    groupKey: String
+
+    """
+    Most clips to return, at most 50
+    """
+    limit: Int = 20
+
+    """
+    Clips to skip
+    """
+    offset: Int = 0
+  ): ClipPage!
+
+  """
+  A page of whole groups, each with its clip count and first clips
+  """
+  groups(
+    """
+    Most clips to return in each group, at most 50
+    """
+    clipsPerGroup: Int = 10
+
+    """
+    How to group the clips
+    """
+    groupBy: ClipGrouping!
+
+    """
+    Most groups to return, at most 20
+    """
+    limit: Int = 5
+
+    """
+    Groups to skip
+    """
+    offset: Int = 0
+  ): ClipGroupPage!
+}
+
+"""
+Filters for the clip library. Different filters combine with AND, and the values
+of one filter with OR. Leave out a filter, or give an empty list, to not filter on it
+"""
+input ClipLibraryFilterInput {
+  """
+  Only clips that tag one of these athletes. A requester who may not view the
+  club's sessions matches only on their own athletes
+  """
+  athleteIds: [ID!]
+
+  """
+  Only clips that staff made, or only clips that athletes made. Clips with no creator match only when this is left out
+  """
+  creatorType: CreatorTypeEnum
+
+  """
+  Only clips with an event of one of these types during them, from the events
+  that the requester may see. Give NONE for clips with no such event, as in the
+  NONE group key. Grouped by EVENT, only these types have a group. Session.clips
+  does not accept NONE
+  """
+  matchEventTypeIds: [ID!]
+
+  """
+  Only clips whose title, tagged athlete's name, event name, match opponent or
+  training session description contains this text, ignoring case. Athletes and
+  events match only those the requester may see. Leave out, or give blank text,
+  to not filter on it
+  """
+  search: String
+
+  """
+  Only clips from match sessions, or only clips from training sessions
+  """
+  sessionType: SessionTypeEnum
+
+  """
+  Only clips with one of these tags
+  """
+  tagDefinitionIds: [ID!]
+}
+
+"""
+One page of clips from the clip library
+"""
+type ClipPage {
+  """
+  The clips on this page
+  """
+  clips: [VideoClip!]!
+
+  """
+  The number of clips across all pages
+  """
+  totalCount: Int!
+}
+
+"""
+What the requester may do with a video clip
+"""
+type ClipPermissions {
+  """
+  Whether the requester may delete the clip
+  """
+  delete: Boolean!
+
+  """
+  Whether the requester may create a copy of the clip in the same session
+  """
+  duplicate: Boolean!
+
+  """
+  Whether the requester may edit the clip
+  """
+  update: Boolean!
+}
+
+"""
+The order of clips in the clip library: by session start time, then clip start time
+"""
+enum ClipSort {
+  """
+  Newest session first, and the latest clip first in a session
+  """
+  LATEST
+
+  """
+  Oldest session first, and the earliest clip first in a session
+  """
+  OLDEST
 }
 
 """
@@ -5047,6 +5490,13 @@ type Club {
     limit: Int
     offset: Int
     order: [OrderInputObject!]
+
+    """
+    Case-insensitive match on the name the club shows, email, position, shirt
+    number or custom ID. The name is the club's name for the athlete first, the
+    same as the name sort. Emails match whole unless the requester may update emails
+    """
+    search: String
   ): [Athlete!]!
 
   """
@@ -5076,6 +5526,21 @@ type Club {
   Chat session plans for the club
   """
   chatSessionPlans(limit: Int, offset: Int): [SessionPlan!]!
+
+  """
+  The club's video clips that the requester may see, for the clip library
+  """
+  clipLibrary(
+    """
+    Which clips to keep. The clips, groups and counts all use only the kept clips
+    """
+    filter: ClipLibraryFilterInput
+
+    """
+    The order of sessions and clips
+    """
+    sort: ClipSort = LATEST
+  ): ClipLibrary!
 
   """
   Configured athlete metric summary.
@@ -5187,6 +5652,16 @@ type Club {
   inviteLink: String!
 
   """
+  What each email about to be invited already is in this club
+  """
+  invitedEmailStatuses(
+    """
+    The emails about to be invited, in row order
+    """
+    emails: [String!]!
+  ): [InvitedEmailStatus!]!
+
+  """
   The last training session with metrics recorded for a club
   """
   lastSession: Session
@@ -5281,7 +5756,14 @@ type Club {
   """
   Pending members of the club
   """
-  pendingMembers(filter: PendingMemberBaseFilter): [PendingMember!]!
+  pendingMembers(
+    filter: PendingMemberBaseFilter
+
+    """
+    Case-insensitive match on name or email. Emails match whole unless the requester may update emails
+    """
+    search: String
+  ): [PendingMember!]!
 
   """
   Pitch definition for the club
@@ -5316,12 +5798,24 @@ type Club {
   """
   Session blueprints for the club used for recurring sessions
   """
-  sessionBlueprints(limit: Int, offset: Int): [SessionBlueprint!]!
+  sessionBlueprints(
+    """
+    True returns only blueprints past their end time, false only blueprints that still run
+    """
+    ended: Boolean
+    limit: Int
+    offset: Int
+  ): [SessionBlueprint!]!
 
   """
   Count of session blueprints for the club
   """
-  sessionBlueprintsCount: Int!
+  sessionBlueprintsCount(
+    """
+    True counts only blueprints past their end time, false only blueprints that still run
+    """
+    ended: Boolean
+  ): Int!
 
   """
   A list of session participations for athletes in the club
@@ -5347,6 +5841,11 @@ type Club {
   Count of the sessions belonging to a club that match the filter
   """
   sessionsCount(filter: SessionsSessionBaseFilter): Int!
+
+  """
+  Each session of the club that starts in the range, from the earliest. The range has a maximum length of seven weeks
+  """
+  sessionsInRange(filter: SessionsSessionBaseFilter, from: ISO8601DateTime!, to: ISO8601DateTime!): [Session!]!
 
   """
   Finished sessions still missing data, most recently finished first
@@ -5742,6 +6241,11 @@ type ClubSessionsSummaryMetrics {
   Configured metrics for the participation summary
   """
   configuredMetrics: ConfiguredMetrics @deprecated(reason: "use configuredAggMetrics instead")
+
+  """
+  Maximum speed held for 0.2 seconds in kph across sessions
+  """
+  maxMaxShortDwellSpeedKph: Float @deprecated(reason: "use configuredAggMetrics instead")
 
   """
   Maximum speed in kph across sessions
@@ -6982,6 +7486,36 @@ interface CommonAggregatedMetrics {
   avgNinetyPercentOfRawMaxSpeedEvents: Float
 
   """
+  Average ninety percent of raw short dwell max speed distance in metres
+  """
+  avgNinetyPercentOfRawShortDwellMaxSpeedDistanceM: Float
+
+  """
+  Average ninety percent of raw short dwell max speed duration in seconds
+  """
+  avgNinetyPercentOfRawShortDwellMaxSpeedDurationS: Float
+
+  """
+  Average number of ninety percent of raw short dwell max speed events
+  """
+  avgNinetyPercentOfRawShortDwellMaxSpeedEvents: Float
+
+  """
+  Average ninety percent of short dwell max speed distance in metres
+  """
+  avgNinetyPercentOfShortDwellMaxSpeedDistanceM: Float
+
+  """
+  Average ninety percent of short dwell max speed duration in seconds
+  """
+  avgNinetyPercentOfShortDwellMaxSpeedDurationS: Float
+
+  """
+  Average number of ninety percent of short dwell max speed events
+  """
+  avgNinetyPercentOfShortDwellMaxSpeedEvents: Float
+
+  """
   Average pass distance in metres
   """
   avgPassDistanceM: Float
@@ -8107,6 +8641,36 @@ interface CommonAggregatedMetrics {
   totalNinetyPercentOfRawMaxSpeedEvents: Float
 
   """
+  Total ninety percent of raw short dwell max speed distance in metres
+  """
+  totalNinetyPercentOfRawShortDwellMaxSpeedDistanceM: Float
+
+  """
+  Total ninety percent of raw short dwell max speed duration in seconds
+  """
+  totalNinetyPercentOfRawShortDwellMaxSpeedDurationS: Float
+
+  """
+  Total number of ninety percent of raw short dwell max speed events
+  """
+  totalNinetyPercentOfRawShortDwellMaxSpeedEvents: Float
+
+  """
+  Total ninety percent of short dwell max speed distance in metres
+  """
+  totalNinetyPercentOfShortDwellMaxSpeedDistanceM: Float
+
+  """
+  Total ninety percent of short dwell max speed duration in seconds
+  """
+  totalNinetyPercentOfShortDwellMaxSpeedDurationS: Float
+
+  """
+  Total number of ninety percent of short dwell max speed events
+  """
+  totalNinetyPercentOfShortDwellMaxSpeedEvents: Float
+
+  """
   Total number of pass events
   """
   totalPassEvents: Int
@@ -9204,6 +9768,11 @@ interface CommonAthleteMetrics {
   maxJumpHeightCm: Float
 
   """
+  Maximum speed held for 0.2 seconds, in kilometres per hour
+  """
+  maxShortDwellSpeedKph: Float
+
+  """
   Maximum speed in kilometres per hour
   """
   maxSpeedKph: Float!
@@ -9259,9 +9828,44 @@ interface CommonAthleteMetrics {
   ninetyPercentOfRawMaxSpeedEvents: Float
 
   """
+  Ninety percent of raw short dwell max speed distance in metres
+  """
+  ninetyPercentOfRawShortDwellMaxSpeedDistanceM: Float
+
+  """
+  Ninety percent of raw short dwell max speed duration in seconds
+  """
+  ninetyPercentOfRawShortDwellMaxSpeedDurationS: Float
+
+  """
+  Number of ninety percent of raw short dwell max speed events
+  """
+  ninetyPercentOfRawShortDwellMaxSpeedEvents: Float
+
+  """
+  Ninety percent of short dwell max speed distance in metres
+  """
+  ninetyPercentOfShortDwellMaxSpeedDistanceM: Float
+
+  """
+  Ninety percent of short dwell max speed duration in seconds
+  """
+  ninetyPercentOfShortDwellMaxSpeedDurationS: Float
+
+  """
+  Number of ninety percent of short dwell max speed events
+  """
+  ninetyPercentOfShortDwellMaxSpeedEvents: Float
+
+  """
   Number of pass events
   """
   passEvents: Int
+
+  """
+  Percentage of personal best maximum speed held for 0.2 seconds
+  """
+  percentageMaxShortDwellSpeedKph: Float
 
   """
   Percentage of maximum speed in kilometres per hour
@@ -9670,6 +10274,41 @@ type CreateDevicePagePayload {
 }
 
 """
+Input for creating several Device::Pages from one device's uploaded blobs
+"""
+input CreateDevicePagesInput {
+  """
+  Device ownership ID
+  """
+  deviceOwnershipId: ID!
+
+  """
+  Type of device (edge or ball)
+  """
+  deviceType: DeviceSyncTypeEnum = edge
+
+  """
+  Uploaded pages, at most 50
+  """
+  pages: [DevicePageUploadInput!]!
+}
+
+"""
+Autogenerated return type of CreateDevicePages.
+"""
+type CreateDevicePagesPayload {
+  """
+  Validation errors that occurred while performing the mutation
+  """
+  errors: [ValidationError!]!
+
+  """
+  One result per input page, in input order
+  """
+  results: [CreatedPageResult!]!
+}
+
+"""
 Input for creating a DeviceSync with an uploaded file blob
 """
 input CreateDeviceSyncInput {
@@ -9737,6 +10376,46 @@ type CreateEdgeNamePayload {
   Validation errors that occurred while performing the mutation
   """
   errors: [ValidationError!]!
+}
+
+"""
+Attributes for registering a webhook endpoint
+"""
+input CreateEndpointAttributes {
+  """
+  HTTPS URL we POST signed deliveries to
+  """
+  callbackUrl: String!
+
+  """
+  Event types this endpoint subscribes to
+  """
+  eventTypes: [String!]!
+
+  """
+  Organisation the endpoint belongs to
+  """
+  organisationId: ID!
+}
+
+"""
+Autogenerated return type of CreateEndpoint.
+"""
+type CreateEndpointPayload {
+  """
+  The registered endpoint
+  """
+  endpoint: Endpoint
+
+  """
+  Validation errors that occurred while performing the mutation
+  """
+  errors: [ValidationError!]!
+
+  """
+  The shared signing secret. Shown only in this response - store it.
+  """
+  secret: String
 }
 
 """
@@ -9897,86 +10576,6 @@ type CreatePitchPayload {
   The newly created pitch
   """
   pitch: Pitch
-}
-
-"""
-Attributes for creating a predicted session
-"""
-input CreatePredictedSessionAttributes {
-  """
-  Athlete IDs included in this prediction
-  """
-  athleteIds: [ID!]
-
-  """
-  The club this prediction belongs to
-  """
-  clubId: ID!
-
-  """
-  Predicted end time
-  """
-  endTime: ISO8601DateTime!
-
-  """
-  Session intensity (low, medium, or high)
-  """
-  intensity: Intensity!
-
-  """
-  Predicted datetime of the next match
-  """
-  nextMatchDatetime: ISO8601DateTime!
-
-  """
-  Predicted periods for this session
-  """
-  periods: [MatchPeriodAttributes!]
-
-  """
-  The session that this prediction was generated from
-  """
-  previousSessionId: ID!
-
-  """
-  Explanation of why the intended load was chosen
-  """
-  reasoning: String!
-
-  """
-  Explanation of why the predicted start/end time was suggested
-  """
-  scheduleReasoning: String
-
-  """
-  Type of session (training or match)
-  """
-  sessionType: String
-
-  """
-  Predicted start time
-  """
-  startTime: ISO8601DateTime!
-
-  """
-  Suggested tags for this session
-  """
-  tags: [String!]
-}
-
-"""
-Autogenerated return type of CreatePredictedSession.
-"""
-type CreatePredictedSessionPayload {
-  """
-  Validation errors that occurred while performing the mutation
-  """
-  errors: [ValidationError!]!
-
-  """
-  Predicted session
-  """
-  predictedSession: PredictedSession
 }
 
 """
@@ -10265,6 +10864,31 @@ type CreateVideoRecordingPayload {
 }
 
 """
+The outcome of storing one page from a createDevicePages batch
+"""
+type CreatedPageResult {
+  """
+  Why the page was not stored; empty when it was
+  """
+  errors: [ValidationError!]!
+
+  """
+  Page index on the device
+  """
+  index: Int!
+
+  """
+  The created page
+  """
+  page: Page
+
+  """
+  Set when a retried page was already discarded, so the client should stop retrying it
+  """
+  rejection: PageRejectionEnum
+}
+
+"""
 The type of polymorphic creator
 """
 enum CreatorTypeEnum {
@@ -10366,6 +10990,11 @@ input CustomEventTypeAttributes {
   Icon identifier used to represent this event
   """
   iconName: EventIconEnum
+
+  """
+  New name for the custom event type
+  """
+  name: String
 }
 
 """
@@ -10611,6 +11240,7 @@ type DataRecording {
 A kind of data recorded during a session
 """
 enum DataTypeEnum {
+  BALL
   ECG
   GPS
   HR
@@ -10943,6 +11573,21 @@ type DeleteDecelzonesPayload {
 }
 
 """
+Autogenerated return type of DeleteEndpoint.
+"""
+type DeleteEndpointPayload {
+  """
+  The deleted endpoint
+  """
+  endpoint: Endpoint
+
+  """
+  Validation errors that occurred while performing the mutation
+  """
+  errors: [ValidationError!]!
+}
+
+"""
 Autogenerated return type of DeleteHeartRateBounds.
 """
 type DeleteHeartRateBoundsPayload {
@@ -11030,6 +11675,15 @@ type DeleteVideoClipPayload {
   Validation errors that occurred while performing the mutation
   """
   errors: [ValidationError!]!
+}
+
+"""
+Current delivery state of a webhook endpoint
+"""
+enum DeliveryHealthEnum {
+  degraded
+  healthy
+  paused
 }
 
 """
@@ -11376,6 +12030,26 @@ enum DeviceOwnerType {
 }
 
 """
+A page uploaded to a signed blob, to be stored as a Device::Page
+"""
+input DevicePageUploadInput {
+  """
+  Page index on the device
+  """
+  index: Int!
+
+  """
+  Signed blob ID from the missingDevicePages query
+  """
+  signedBlobId: ID!
+
+  """
+  Version of the page data format
+  """
+  version: Int!
+}
+
+"""
 Device sync upload record
 """
 type DeviceSync {
@@ -11705,6 +12379,11 @@ type Edge implements DeviceInterface {
   currentOwnershipStartTime: ISO8601DateTime
 
   """
+  When the latest data file synced in the edge's current ownership ended
+  """
+  fileSyncedUntil: ISO8601DateTime
+
+  """
   Whether the edge recorded data for the given session
   """
   hasSessionData(sessionId: ID!): Boolean!
@@ -11904,6 +12583,51 @@ type EndEdgeOwnershipPayload {
 }
 
 """
+A webhook endpoint registered to receive outbound deliveries
+"""
+type Endpoint {
+  """
+  Whether deliveries are currently dispatched
+  """
+  active: Boolean!
+
+  """
+  URL we POST signed deliveries to
+  """
+  callbackUrl: String!
+
+  """
+  When the endpoint was registered
+  """
+  createdAt: ISO8601DateTime!
+
+  """
+  Current delivery state of the endpoint
+  """
+  deliveryHealth: DeliveryHealthEnum!
+
+  """
+  Event types this endpoint subscribes to
+  """
+  eventTypes: [String!]!
+
+  """
+  Endpoint id
+  """
+  id: ID!
+
+  """
+  Why the endpoint was paused, when applicable
+  """
+  pausedReason: String
+
+  """
+  When the endpoint was last modified
+  """
+  updatedAt: ISO8601DateTime!
+}
+
+"""
 Common fields shared by user- and period-derived session segments
 """
 interface Event implements SegmentInterface {
@@ -11950,7 +12674,17 @@ interface Event implements SegmentInterface {
   """
   Athlete participations within this segment
   """
-  segmentParticipations: [SegmentParticipation!]
+  segmentParticipations(
+    """
+    Most participations to return, at most 30
+    """
+    limit: Int = 30
+
+    """
+    Participations to skip
+    """
+    offset: Int = 0
+  ): [SegmentParticipation!]
 
   """
   Sport definition the event belongs to
@@ -11969,6 +12703,31 @@ interface Event implements SegmentInterface {
 }
 
 """
+How many athletes an event of a given type takes
+"""
+enum EventAthleteCountEnum {
+  """
+  The event takes any number of athletes, including none
+  """
+  ANY
+
+  """
+  The event takes exactly one athlete
+  """
+  EXACTLY_ONE
+}
+
+"""
+A named colour option for a custom event type
+"""
+type EventColour {
+  """
+  Hex value for this colour, e.g. #2f9e8f
+  """
+  hex: String!
+}
+
+"""
 Display group a timeline event category belongs to
 """
 enum EventGroupEnum {
@@ -11983,6 +12742,11 @@ enum EventGroupEnum {
   GAME
 
   """
+  Physical effort measured from an athlete's data
+  """
+  PHYSICAL
+
+  """
   Phase of play
   """
   PLAY
@@ -11992,15 +12756,19 @@ enum EventGroupEnum {
 Icon identifier used to represent a timeline event category
 """
 enum EventIconEnum {
+  ACCELERATION
   ATTACKING
   CONVERSION
   CORNER
+  DECELERATION
   DEFENDING
   DROP_KICK
   FOOTBALL
   FREE_HIT
   HOCKEY_GOAL
   LONG_CORNER
+  NUMBER_OF_HIGH_INT_RUNS
+  NUMBER_OF_SPRINTS
   PENALTY
   PENALTY_KICK
   PENALTY_STROKE
@@ -12018,20 +12786,24 @@ enum EventIconEnum {
 Stable semantic key identifying a timeline event category
 """
 enum EventSlugEnum {
+  ACCELERATION
   ATTACKING
   CONVERSION
   CORNER
+  DECELERATION
   DEFENDING
   DROPKICK
   FREEHIT
   FREEKICK
   GOAL
   GREENCARD
+  HIGHINTENSITYRUN
   LONGCORNER
   PENALTY
   PLAYERRETURN
   REDCARD
   SHORTCORNER
+  SPRINT
   SUBOFF
   SUBON
   THROWIN
@@ -12074,7 +12846,7 @@ type ExamplePrompt {
 """
 Type-specific extra parameters attached to a bulk action
 """
-union ExtraParams = ClubMetricZonesExtraParams
+union ExtraParams = AthleteGroupMembershipsExtraParams | ClubMetricZonesExtraParams | PeopleExtraParams
 
 type FeatureCheck {
   """
@@ -12112,14 +12884,16 @@ enum FeatureNameEnum {
   app_theme_rework
 
   """
+  Creates a video clip automatically for each detected match event whose event
+  definition has :auto_clip: true (for example Goal). Runs after event detection
+  finishes for a session. Off by default.
+  """
+  auto_clip_creation
+
+  """
   Enables processing of gateway assignments received from the gateway assignment pipeline
   """
   auto_gateway_assignment
-
-  """
-  Enables auto pitch detection (deprecated)
-  """
-  auto_pitch_detection
 
   """
   Enables ball metrics
@@ -12197,12 +12971,6 @@ enum FeatureNameEnum {
   dashboard_rework
 
   """
-  Enables the data recording preprocessing pipeline (transforms raw sensor data
-  independently of session-level analysis)
-  """
-  data_recording_preprocessing
-
-  """
   Gates the FetchDetectedEventsJobAsync analysis job. When disabled, the job is
   skipped and no detector-generated events are ingested.
   """
@@ -12278,9 +13046,20 @@ enum FeatureNameEnum {
   localized_terms
 
   """
+  Shows the match period composer (length presets, warm-up, extra time) and the
+  three and four period football matches. Enable per club, for all its staff.
+  """
+  match_period_rework
+
+  """
   Enables new match session part processing
   """
   match_session_parts_processing_v2
+
+  """
+  Enables the reworked primary navigation
+  """
+  nav_rework
 
   """
   Enables the reworked notifications modal
@@ -12334,6 +13113,12 @@ enum FeatureNameEnum {
   session_creation_loop
 
   """
+  Shows the reworked session creation flow in the app. Editing a session still
+  uses the existing wizard.
+  """
+  session_creation_rework
+
+  """
   Shows the device battery checker page in a session
   """
   session_device_checks
@@ -12349,6 +13134,11 @@ enum FeatureNameEnum {
   Enables filtering session overview by athlete groups
   """
   session_group_filter
+
+  """
+  Enables the reworked calendar-first sessions page
+  """
+  session_list_rework
 
   """
   Enables quick actions on sessions
@@ -12370,6 +13160,11 @@ enum FeatureNameEnum {
   player and clips instead of the separate playback tab
   """
   session_video_rework
+
+  """
+  Enables the reworked settings page and the profile menu
+  """
+  settings_rework
 
   """
   Enables archival of surveys
@@ -12416,6 +13211,12 @@ enum FeatureNameEnum {
   Enables coaches to upload PDF training plans that are parsed into sessions and segments
   """
   training_plan_import
+
+  """
+  Lets training sessions keep a pitch without a camera, and shows the pitch step for
+  every training session and training session blueprint in the app.
+  """
+  training_sessions_with_pitch
 
   """
   Enables saving and selecting user-created flexible report templates.
@@ -13468,6 +14269,46 @@ input IntervalInput {
 }
 
 """
+What one email about to be invited already is in this club
+"""
+type InvitedEmailStatus {
+  """
+  The email as it was submitted
+  """
+  email: String!
+
+  """
+  What the email already is in this club
+  """
+  status: InvitedEmailStatusEnum!
+}
+
+"""
+What an email about to be invited already is in this club
+"""
+enum InvitedEmailStatusEnum {
+  """
+  An active athlete in this club
+  """
+  ACTIVE
+
+  """
+  An archived athlete in this club
+  """
+  ARCHIVED
+
+  """
+  Not an athlete or athlete join request in this club
+  """
+  NEW
+
+  """
+  Has already requested to join this club as an athlete
+  """
+  REQUESTED_TO_JOIN
+}
+
+"""
 Represents untyped JSON
 """
 scalar JSON
@@ -13640,6 +14481,11 @@ type MatchDefinition {
   id: ID!
 
   """
+  Period lengths in minutes offered as presets
+  """
+  lengthPresets: [Int!]!
+
+  """
   Display name of the match format
   """
   name: String!
@@ -13658,6 +14504,16 @@ type MatchDefinition {
   Ordered periods that make up this match
   """
   periods: [Period!]!
+
+  """
+  Optional periods, such as extra time, that can be added after the periods, in order
+  """
+  periodsAfter: [Period!]!
+
+  """
+  Optional periods, such as a warm-up, that can be added before the periods, in order
+  """
+  periodsBefore: [Period!]!
 }
 
 type MatchEvent implements Event & SegmentInterface {
@@ -13719,7 +14575,17 @@ type MatchEvent implements Event & SegmentInterface {
   """
   Athlete participations within this segment
   """
-  segmentParticipations: [SegmentParticipation!]
+  segmentParticipations(
+    """
+    Most participations to return, at most 30
+    """
+    limit: Int = 30
+
+    """
+    Participations to skip
+    """
+    offset: Int = 0
+  ): [SegmentParticipation!]
 
   """
   Participation of the athlete the event relates to
@@ -13792,6 +14658,11 @@ type MatchEventDefinition {
   archived: Boolean!
 
   """
+  How many athletes an event of this type takes
+  """
+  athleteCount: EventAthleteCountEnum!
+
+  """
   Underlying event class used to record this event
   """
   className: String!
@@ -13805,6 +14676,11 @@ type MatchEventDefinition {
   Display group this event belongs to
   """
   group: EventGroupEnum
+
+  """
+  Whether events of this type can span a time range rather than a single moment
+  """
+  hasDuration: Boolean!
 
   """
   Icon identifier used to represent this event
@@ -13840,6 +14716,11 @@ enum MatchEventProvenance {
   Created automatically by the event detection pipeline and not yet reviewed
   """
   generated_unreviewed
+
+  """
+  Measured from an athlete's data; read-only and never reviewed
+  """
+  measured
 
   """
   Generated but rejected by a user as incorrect
@@ -13884,7 +14765,16 @@ type MatchFeature {
 Attributes for defining a Match Period
 """
 input MatchPeriodAttributes {
+  """
+  Whether the period counts in session totals
+  """
+  contributeToTotals: Boolean
   endTime: ISO8601DateTime!
+
+  """
+  Period definition the period follows. Send it for every period or for none
+  """
+  periodDefinitionId: ID
   startTime: ISO8601DateTime!
 }
 
@@ -14000,6 +14890,11 @@ type MatchSession implements Session & TimelineItem {
   dataProcessing: Boolean!
 
   """
+  The kinds of data recorded during the session
+  """
+  dataTypes: [DataTypeEnum!]!
+
+  """
   Free-text description of the session
   """
   description: String
@@ -14037,6 +14932,11 @@ type MatchSession implements Session & TimelineItem {
     Include the club's archived custom event types
     """
     includeArchived: Boolean = false
+
+    """
+    Include measured physical event types so clients can label them on the timeline
+    """
+    includePhysical: Boolean = false
   ): [MatchEventDefinition!]!
 
   """
@@ -14248,6 +15148,12 @@ type MatchSession implements Session & TimelineItem {
   sessionParticipationsCount(withData: Boolean): Int!
 
   """
+  The target template applied to the session. Null if no template is applied, or
+  if the requestor cannot view target templates
+  """
+  sessionTargetTemplate: TargetTemplate
+
+  """
   The ID of the target template applied to the session, or null if no template is applied
   """
   sessionTargetTemplateId: ID
@@ -14276,6 +15182,13 @@ type MatchSession implements Session & TimelineItem {
   Who set the starting line-up held in each participation's startingSquad
   """
   startingSquadProvenance: StartingSquadProvenance!
+
+  """
+  Where the session is between its plan and its data. Null for a session in
+  progress that is not live, for an ended session with EDGE, video or ball data,
+  and for a started session with no end time
+  """
+  status: SessionStatusEnum
 
   """
   The survey distributed to the session's participants
@@ -14323,7 +15236,7 @@ type MatchSession implements Session & TimelineItem {
   ): [UserSegment!]!
 
   """
-  Signed URL for the annotations file associated with this session
+  Signed URL for the annotations file of the video recording
   """
   videoAnnotationsUrl: VideoAnnotationsUrl
 
@@ -14338,7 +15251,7 @@ type MatchSession implements Session & TimelineItem {
   ): [VideoSignedUrl!]!
 
   """
-  HLS stream information for the video associated with this session
+  HLS stream information for the video recording
   """
   videoStream: VideoStream
 
@@ -15355,6 +16268,11 @@ type MatchSessionAthleteMetricSet implements CommonAthleteMetrics {
   maxJumpHeightCm: Float
 
   """
+  Maximum speed held for 0.2 seconds, in kilometres per hour
+  """
+  maxShortDwellSpeedKph: Float
+
+  """
   Maximum speed in kilometres per hour
   """
   maxSpeedKph: Float!
@@ -15410,9 +16328,44 @@ type MatchSessionAthleteMetricSet implements CommonAthleteMetrics {
   ninetyPercentOfRawMaxSpeedEvents: Float
 
   """
+  Ninety percent of raw short dwell max speed distance in metres
+  """
+  ninetyPercentOfRawShortDwellMaxSpeedDistanceM: Float
+
+  """
+  Ninety percent of raw short dwell max speed duration in seconds
+  """
+  ninetyPercentOfRawShortDwellMaxSpeedDurationS: Float
+
+  """
+  Number of ninety percent of raw short dwell max speed events
+  """
+  ninetyPercentOfRawShortDwellMaxSpeedEvents: Float
+
+  """
+  Ninety percent of short dwell max speed distance in metres
+  """
+  ninetyPercentOfShortDwellMaxSpeedDistanceM: Float
+
+  """
+  Ninety percent of short dwell max speed duration in seconds
+  """
+  ninetyPercentOfShortDwellMaxSpeedDurationS: Float
+
+  """
+  Number of ninety percent of short dwell max speed events
+  """
+  ninetyPercentOfShortDwellMaxSpeedEvents: Float
+
+  """
   Number of pass events
   """
   passEvents: Int
+
+  """
+  Percentage of personal best maximum speed held for 0.2 seconds
+  """
+  percentageMaxShortDwellSpeedKph: Float
 
   """
   Percentage of maximum speed in kilometres per hour
@@ -16627,6 +17580,11 @@ type MatchSessionAthletePeriodMetricSet implements CommonAthleteMetrics {
   maxJumpHeightCm: Float
 
   """
+  Maximum speed held for 0.2 seconds, in kilometres per hour
+  """
+  maxShortDwellSpeedKph: Float
+
+  """
   Maximum speed in kilometres per hour
   """
   maxSpeedKph: Float!
@@ -16687,6 +17645,36 @@ type MatchSessionAthletePeriodMetricSet implements CommonAthleteMetrics {
   ninetyPercentOfRawMaxSpeedEvents: Float
 
   """
+  Ninety percent of raw short dwell max speed distance in metres
+  """
+  ninetyPercentOfRawShortDwellMaxSpeedDistanceM: Float
+
+  """
+  Ninety percent of raw short dwell max speed duration in seconds
+  """
+  ninetyPercentOfRawShortDwellMaxSpeedDurationS: Float
+
+  """
+  Number of ninety percent of raw short dwell max speed events
+  """
+  ninetyPercentOfRawShortDwellMaxSpeedEvents: Float
+
+  """
+  Ninety percent of short dwell max speed distance in metres
+  """
+  ninetyPercentOfShortDwellMaxSpeedDistanceM: Float
+
+  """
+  Ninety percent of short dwell max speed duration in seconds
+  """
+  ninetyPercentOfShortDwellMaxSpeedDurationS: Float
+
+  """
+  Number of ninety percent of short dwell max speed events
+  """
+  ninetyPercentOfShortDwellMaxSpeedEvents: Float
+
+  """
   Number of pass events
   """
   passEvents: Int
@@ -16695,6 +17683,11 @@ type MatchSessionAthletePeriodMetricSet implements CommonAthleteMetrics {
   Sprint and high-intensity movement paths for the period
   """
   pathmaps: [Pathmap!]
+
+  """
+  Percentage of personal best maximum speed held for 0.2 seconds
+  """
+  percentageMaxShortDwellSpeedKph: Float
 
   """
   Percentage of maximum speed in kilometres per hour
@@ -17924,6 +18917,36 @@ type MatchSessionMetricSet implements CommonAggregatedMetrics {
   avgNinetyPercentOfRawMaxSpeedEvents: Float
 
   """
+  Average ninety percent of raw short dwell max speed distance in metres
+  """
+  avgNinetyPercentOfRawShortDwellMaxSpeedDistanceM: Float
+
+  """
+  Average ninety percent of raw short dwell max speed duration in seconds
+  """
+  avgNinetyPercentOfRawShortDwellMaxSpeedDurationS: Float
+
+  """
+  Average number of ninety percent of raw short dwell max speed events
+  """
+  avgNinetyPercentOfRawShortDwellMaxSpeedEvents: Float
+
+  """
+  Average ninety percent of short dwell max speed distance in metres
+  """
+  avgNinetyPercentOfShortDwellMaxSpeedDistanceM: Float
+
+  """
+  Average ninety percent of short dwell max speed duration in seconds
+  """
+  avgNinetyPercentOfShortDwellMaxSpeedDurationS: Float
+
+  """
+  Average number of ninety percent of short dwell max speed events
+  """
+  avgNinetyPercentOfShortDwellMaxSpeedEvents: Float
+
+  """
   Average pass distance in metres
   """
   avgPassDistanceM: Float
@@ -19054,6 +20077,36 @@ type MatchSessionMetricSet implements CommonAggregatedMetrics {
   totalNinetyPercentOfRawMaxSpeedEvents: Float
 
   """
+  Total ninety percent of raw short dwell max speed distance in metres
+  """
+  totalNinetyPercentOfRawShortDwellMaxSpeedDistanceM: Float
+
+  """
+  Total ninety percent of raw short dwell max speed duration in seconds
+  """
+  totalNinetyPercentOfRawShortDwellMaxSpeedDurationS: Float
+
+  """
+  Total number of ninety percent of raw short dwell max speed events
+  """
+  totalNinetyPercentOfRawShortDwellMaxSpeedEvents: Float
+
+  """
+  Total ninety percent of short dwell max speed distance in metres
+  """
+  totalNinetyPercentOfShortDwellMaxSpeedDistanceM: Float
+
+  """
+  Total ninety percent of short dwell max speed duration in seconds
+  """
+  totalNinetyPercentOfShortDwellMaxSpeedDurationS: Float
+
+  """
+  Total number of ninety percent of short dwell max speed events
+  """
+  totalNinetyPercentOfShortDwellMaxSpeedEvents: Float
+
+  """
   Total number of pass events
   """
   totalPassEvents: Int
@@ -19181,6 +20234,11 @@ type MatchSessionParticipation implements SessionParticipation {
   dataRecordings: [DataRecording!]!
 
   """
+  The kinds of data that the EDGE of the participant recorded during the session
+  """
+  dataTypes: [DataTypeEnum!]!
+
+  """
   The data recordings captured for the participation
   """
   datafiles: [EdgeDataFile!]!
@@ -19244,9 +20302,14 @@ type MatchSessionParticipation implements SessionParticipation {
   metricSet: MatchSessionAthleteMetricSet
 
   """
-  Signed URL for this participation's annotations file on the session's video recording
+  Signed URL for this participation's annotations file on a recording of the session
   """
-  participantAnnotationsUrl: VideoAnnotationsUrl
+  participantAnnotationsUrl(
+    """
+    The recording to read the annotations of. Defaults to the session's primary recording
+    """
+    videoRecordingId: ID
+  ): VideoAnnotationsUrl
 
   """
   Athlete metrics broken down by match session period
@@ -20390,6 +21453,11 @@ type MatchSessionParticipationPartMetricSet implements CommonAthleteMetrics {
   maxJumpHeightCm: Float
 
   """
+  Maximum speed held for 0.2 seconds, in kilometres per hour
+  """
+  maxShortDwellSpeedKph: Float
+
+  """
   Maximum speed in kilometres per hour
   """
   maxSpeedKph: Float!
@@ -20445,9 +21513,44 @@ type MatchSessionParticipationPartMetricSet implements CommonAthleteMetrics {
   ninetyPercentOfRawMaxSpeedEvents: Float
 
   """
+  Ninety percent of raw short dwell max speed distance in metres
+  """
+  ninetyPercentOfRawShortDwellMaxSpeedDistanceM: Float
+
+  """
+  Ninety percent of raw short dwell max speed duration in seconds
+  """
+  ninetyPercentOfRawShortDwellMaxSpeedDurationS: Float
+
+  """
+  Number of ninety percent of raw short dwell max speed events
+  """
+  ninetyPercentOfRawShortDwellMaxSpeedEvents: Float
+
+  """
+  Ninety percent of short dwell max speed distance in metres
+  """
+  ninetyPercentOfShortDwellMaxSpeedDistanceM: Float
+
+  """
+  Ninety percent of short dwell max speed duration in seconds
+  """
+  ninetyPercentOfShortDwellMaxSpeedDurationS: Float
+
+  """
+  Number of ninety percent of short dwell max speed events
+  """
+  ninetyPercentOfShortDwellMaxSpeedEvents: Float
+
+  """
   Number of pass events
   """
   passEvents: Int
+
+  """
+  Percentage of personal best maximum speed held for 0.2 seconds
+  """
+  percentageMaxShortDwellSpeedKph: Float
 
   """
   Percentage of maximum speed in kilometres per hour
@@ -20685,6 +21788,11 @@ type MatchSessionPeriod implements SegmentInterface {
   Name of the period
   """
   name: String!
+
+  """
+  Identifier of the period definition this period follows
+  """
+  periodDefinitionId: ID!
 
   """
   Athlete participations within this segment
@@ -21717,6 +22825,36 @@ type MatchSessionPeriodMetricSet implements CommonAggregatedMetrics {
   Average number of ninety percent of raw max speed events
   """
   avgNinetyPercentOfRawMaxSpeedEvents: Float
+
+  """
+  Average ninety percent of raw short dwell max speed distance in metres
+  """
+  avgNinetyPercentOfRawShortDwellMaxSpeedDistanceM: Float
+
+  """
+  Average ninety percent of raw short dwell max speed duration in seconds
+  """
+  avgNinetyPercentOfRawShortDwellMaxSpeedDurationS: Float
+
+  """
+  Average number of ninety percent of raw short dwell max speed events
+  """
+  avgNinetyPercentOfRawShortDwellMaxSpeedEvents: Float
+
+  """
+  Average ninety percent of short dwell max speed distance in metres
+  """
+  avgNinetyPercentOfShortDwellMaxSpeedDistanceM: Float
+
+  """
+  Average ninety percent of short dwell max speed duration in seconds
+  """
+  avgNinetyPercentOfShortDwellMaxSpeedDurationS: Float
+
+  """
+  Average number of ninety percent of short dwell max speed events
+  """
+  avgNinetyPercentOfShortDwellMaxSpeedEvents: Float
 
   """
   Average pass distance in metres
@@ -22849,6 +23987,36 @@ type MatchSessionPeriodMetricSet implements CommonAggregatedMetrics {
   totalNinetyPercentOfRawMaxSpeedEvents: Float
 
   """
+  Total ninety percent of raw short dwell max speed distance in metres
+  """
+  totalNinetyPercentOfRawShortDwellMaxSpeedDistanceM: Float
+
+  """
+  Total ninety percent of raw short dwell max speed duration in seconds
+  """
+  totalNinetyPercentOfRawShortDwellMaxSpeedDurationS: Float
+
+  """
+  Total number of ninety percent of raw short dwell max speed events
+  """
+  totalNinetyPercentOfRawShortDwellMaxSpeedEvents: Float
+
+  """
+  Total ninety percent of short dwell max speed distance in metres
+  """
+  totalNinetyPercentOfShortDwellMaxSpeedDistanceM: Float
+
+  """
+  Total ninety percent of short dwell max speed duration in seconds
+  """
+  totalNinetyPercentOfShortDwellMaxSpeedDurationS: Float
+
+  """
+  Total number of ninety percent of short dwell max speed events
+  """
+  totalNinetyPercentOfShortDwellMaxSpeedEvents: Float
+
+  """
   Total number of pass events
   """
   totalPassEvents: Int
@@ -23799,6 +24967,41 @@ type Mutation {
   ): AuthenticateCameraPayload
 
   """
+  Grants or revokes an organisation role for one or more people, in bulk
+  """
+  bulkGrantOrRevokeOrganisationRole(
+    """
+    Whether to grant or revoke the role
+    """
+    action: RoleGrantActionEnum!
+
+    """
+    Organisation the role is granted or revoked on
+    """
+    organisationId: ID!
+
+    """
+    The role to grant or revoke
+    """
+    roleName: AssignableRoleEnum!
+
+    """
+    IDs of the people to act on
+    """
+    sourceIds: [ID!]!
+  ): BulkGrantOrRevokeOrganisationRolePayload
+
+  """
+  Cancels a person's email change that is waiting to be confirmed
+  """
+  cancelPendingEmailChange(
+    """
+    The ID of the person whose email change is waiting
+    """
+    personId: ID!
+  ): CancelPendingEmailChangePayload
+
+  """
   mutation for claiming an Athlete
   """
   claimPerson(
@@ -23885,7 +25088,7 @@ type Mutation {
     """
     Organisation the bulk action belongs to
     """
-    organisationId: ID
+    organisationId: ID!
 
     """
     IDs of source records
@@ -24007,7 +25210,17 @@ type Mutation {
     Attributes for the new page
     """
     input: CreateDevicePageInput!
-  ): CreateDevicePagePayload
+  ): CreateDevicePagePayload @deprecated(reason: "Use createDevicePages instead")
+
+  """
+  Create Device::Pages from blobs uploaded via missingDevicePages, one result per page
+  """
+  createDevicePages(
+    """
+    The device and its uploaded pages
+    """
+    input: CreateDevicePagesInput!
+  ): CreateDevicePagesPayload
 
   """
   Create a DeviceSync with an uploaded file blob
@@ -24078,16 +25291,6 @@ type Mutation {
   Creates a new pitch
   """
   createPitch(attributes: PitchAttributes!, clubId: ID @deprecated(reason: "Use ownerId and ownerType instead"), detectedSessionId: ID, ownerId: ID, ownerType: OwnerEnum): CreatePitchPayload
-
-  """
-  Creates a predicted session
-  """
-  createPredictedSession(
-    """
-    Predicted session attributes
-    """
-    attributes: CreatePredictedSessionAttributes!
-  ): CreatePredictedSessionPayload
 
   """
   Creates a chat question
@@ -24275,6 +25478,16 @@ type Mutation {
   ): CreateVideoRecordingPayload
 
   """
+  Register a webhook endpoint. The secret is returned exactly once in the response.
+  """
+  createWebhookEndpoint(
+    """
+    Attributes for the new endpoint
+    """
+    attributes: CreateEndpointAttributes!
+  ): CreateEndpointPayload
+
+  """
   Bulk deletes custom baseline targets for a settings record
   """
   deleteCustomBaselineTargets(
@@ -24309,10 +25522,25 @@ type Mutation {
   """
   deleteVideoClip(
     """
+    Reject the generated events linked to this clip
+    """
+    alsoRejectEvents: Boolean = false
+
+    """
     ID of the video clip to delete
     """
     id: ID!
   ): DeleteVideoClipPayload
+
+  """
+  Delete a webhook endpoint. Cascades to its delivery history.
+  """
+  deleteWebhookEndpoint(
+    """
+    Endpoint id
+    """
+    id: ID!
+  ): DeleteEndpointPayload
 
   """
   Destroys an athlete group
@@ -24713,6 +25941,16 @@ type Mutation {
   ): RequestSessionRawDataExportPayload
 
   """
+  Resends the confirmation link for a person's email change that is waiting to be confirmed
+  """
+  resendPendingEmailConfirmation(
+    """
+    The ID of the person whose email change is waiting
+    """
+    personId: ID!
+  ): ResendPendingEmailConfirmationPayload
+
+  """
   Resends a pending member's confirmation email
   """
   resendPendingMemberConfirmationEmail(
@@ -24806,6 +26044,16 @@ type Mutation {
   Rotates a club's live data keys
   """
   rotateLiveDataKeys(clubId: ID!): RotateLiveDataKeysPayload
+
+  """
+  Issue a new signing secret for a webhook endpoint
+  """
+  rotateWebhookSecret(
+    """
+    Endpoint id
+    """
+    id: ID!
+  ): RotateSecretPayload
 
   """
   Sets the benched players for a session
@@ -24958,7 +26206,7 @@ type Mutation {
   ): UpdateCustomBaselineTargetsPayload
 
   """
-  Updates the icon and colour of a custom event type
+  Updates the name, icon and colour of a custom event type
   """
   updateCustomEventType(
     """
@@ -25322,6 +26570,21 @@ type Mutation {
   ): UpdateVideoRecordingPayload
 
   """
+  Update a webhook endpoint's URL, event types, or active flag
+  """
+  updateWebhookEndpoint(
+    """
+    Attributes to update. All fields are optional; only those supplied are changed.
+    """
+    attributes: UpdateEndpointAttributes!
+
+    """
+    Endpoint id
+    """
+    id: ID!
+  ): UpdateEndpointPayload
+
+  """
   Upload raw meta events for a device and update its firmware version
   """
   uploadDeviceMetaEvents(
@@ -25411,8 +26674,9 @@ type Mutation {
 Attributes for creating a new Person
 """
 input NewPersonAttributes {
-  acceptedEula: Boolean
+  acceptedEula: Boolean @deprecated(reason: "Use acceptedTermsOfUse. Records a Terms of Use acceptance.")
   acceptedPrivacyPolicy: Boolean!
+  acceptedTermsOfUse: Boolean
   dateOfBirth: ISO8601Date!
   email: String!
   gender: String!
@@ -25786,6 +27050,21 @@ type Page {
 }
 
 """
+Why an uploaded page was discarded after it was first confirmed; retrying it cannot succeed
+"""
+enum PageRejectionEnum {
+  """
+  The page falls outside the device ownership it was uploaded for
+  """
+  OWNERSHIP_REJECTED
+
+  """
+  The page could not be decrypted
+  """
+  UNDECRYPTABLE
+}
+
+"""
 A single segment extracted by the training plan parser
 """
 type ParsedSegment {
@@ -25995,6 +27274,11 @@ type ParticipationsMetricsSummary {
   configuredMetrics: ConfiguredMetrics @deprecated(reason: "use configuredAggMetrics instead")
 
   """
+  Maximum speed held for 0.2 seconds in kph across sessions
+  """
+  maxMaxShortDwellSpeedKph: Float @deprecated(reason: "use configuredAggMetrics instead")
+
+  """
   Maximum speed in kph across sessions
   """
   maxMaxSpeedKph: Float @deprecated(reason: "use configuredAggMetrics instead")
@@ -26195,11 +27479,26 @@ enum PendingMemberTypeEnum {
   STAFF
 }
 
+"""
+Extra parameters for a Person grant or revoke bulk action
+"""
+type PeopleExtraParams {
+  """
+  The role granted or revoked
+  """
+  roleName: String!
+}
+
 type Period {
   """
   Whether this period counts towards match totals
   """
   contributeToTotals: Boolean!
+
+  """
+  Length in minutes of an optional period when it is first added
+  """
+  defaultLengthMinutes: Int
 
   """
   Unique identifier for this period
@@ -26259,6 +27558,7 @@ enum PermissionEnum {
   access_billing
   approve_pending_members
   backdate_edge_ownerships
+  bulk_reprocess_sessions
   create_athlete_groups
   create_athletes
   create_custom_event_types
@@ -26475,6 +27775,11 @@ type Person {
   matchSessionParticipations(limit: Int!): [MatchSessionParticipation!]!
 
   """
+  The person's club-level and organisation-level memberships covering the given club
+  """
+  memberships(clubId: ID!): [Member!]!
+
+  """
   The minimum app version currently supported
   """
   minimumAppVersion: String!
@@ -26495,6 +27800,12 @@ type Person {
   ): [Member!]!
 
   """
+  A new email address waiting to be confirmed before it replaces the person's
+  email; null when none is waiting or you do not have permission to view the email
+  """
+  pendingEmail: String
+
+  """
   Whether the person is a PlayerData staff member
   """
   playerDataStaff: Boolean!
@@ -26507,12 +27818,24 @@ type Person {
   """
   Session blueprints for the person used for recurring sessions
   """
-  sessionBlueprints(limit: Int, offset: Int): [SessionBlueprint!]!
+  sessionBlueprints(
+    """
+    True returns only blueprints past their end time, false only blueprints that still run
+    """
+    ended: Boolean
+    limit: Int
+    offset: Int
+  ): [SessionBlueprint!]!
 
   """
   Count of session blueprints for the person
   """
-  sessionBlueprintsCount: Int!
+  sessionBlueprintsCount(
+    """
+    True counts only blueprints past their end time, false only blueprints that still run
+    """
+    ended: Boolean
+  ): Int!
 
   """
   The person's session participations
@@ -26520,9 +27843,20 @@ type Person {
   sessionParticipations(filter: SessionsSessionBaseFilter, limit: Int, offset: Int, order: [OrderInputObject!]): [SessionParticipation!]!
 
   """
+  Each session participation of the person for a session that starts in the
+  range, from the earliest. The range has a maximum length of seven weeks
+  """
+  sessionParticipationsInRange(filter: SessionsSessionBaseFilter, from: ISO8601DateTime!, to: ISO8601DateTime!): [SessionParticipation!]!
+
+  """
   The person's session participations that have metrics
   """
   sessionParticipationsWithData(filter: SessionsSessionBaseFilter, limit: Int, offset: Int, order: [OrderInputObject!], startTimeGteq: ISO8601DateTime, startTimeLteq: ISO8601DateTime): [SessionParticipation!]!
+
+  """
+  Count of the person's sessions that match the filter and that the requestor can see
+  """
+  sessionsCount(filter: SessionsSessionBaseFilter): Int!
 
   """
   personal user settings
@@ -26727,6 +28061,11 @@ type PersonSessionsSummaryMetrics {
   Configured metrics for the participation summary
   """
   configuredMetrics: ConfiguredMetrics @deprecated(reason: "use configuredAggMetrics instead")
+
+  """
+  Maximum speed held for 0.2 seconds in kph across sessions
+  """
+  maxMaxShortDwellSpeedKph: Float @deprecated(reason: "use configuredAggMetrics instead")
 
   """
   Maximum speed in kph across sessions
@@ -27021,7 +28360,17 @@ type PhaseMatchEvent implements Event & SegmentInterface {
   """
   Athlete participations within this segment
   """
-  segmentParticipations: [SegmentParticipation!]
+  segmentParticipations(
+    """
+    Most participations to return, at most 30
+    """
+    limit: Int = 30
+
+    """
+    Participations to skip
+    """
+    offset: Int = 0
+  ): [SegmentParticipation!]
 
   """
   Sport definition the event belongs to
@@ -27396,6 +28745,7 @@ enum PreprocessingOutputFileTypeEnum {
   HEARTRATE
   IMU
   IMU_ACCELERATION
+  IMU_MOTION_ESTIMATE
   UWB
 }
 
@@ -27800,6 +29150,11 @@ type Query {
   currentTermsOfUse: TermsOfUse
 
   """
+  Colour options available for custom event types
+  """
+  customEventTypeColours: [EventColour!]!
+
+  """
   A dataset for flexible reporting
   """
   datasets(clubId: ID, ids: [ID!], limit: Int, offset: Int): [Dataset!]!
@@ -27853,6 +29208,11 @@ type Query {
     """
     ids: [ID!]
   ): [Edge!]! @deprecated(reason: "Use devices(type: Edge) instead.")
+
+  """
+  Client-visible features enabled for the requester
+  """
+  enabledFeatures(clubId: ID): [FeatureNameEnum!]!
 
   """
   Check if a feature is available
@@ -28034,6 +29394,16 @@ type Query {
   userPreferences(keys: [String!], ownerId: ID!, ownerType: OwnerEnum!): [UserPreference!]!
 
   """
+  A video clip
+  """
+  videoClip(id: ID!): VideoClip
+
+  """
+  The longest a video clip can be, in seconds
+  """
+  videoClipMaxDuration: Int!
+
+  """
   A video recording
   """
   videoRecording(id: ID!): VideoRecording
@@ -28062,6 +29432,11 @@ type Query {
     """
     videoRecordingId: ID!
   ): [VideoSignedUrl!]!
+
+  """
+  Webhook endpoints registered to the current requestor's organisation(s)
+  """
+  webhookEndpoints(limit: Int, offset: Int): [Endpoint!]!
 }
 
 """
@@ -28789,6 +30164,21 @@ type ResendConfirmationEmailPayload {
 }
 
 """
+Autogenerated return type of ResendPendingEmailConfirmation.
+"""
+type ResendPendingEmailConfirmationPayload {
+  """
+  Validation errors that occurred while performing the mutation
+  """
+  errors: [ValidationError!]!
+
+  """
+  The person
+  """
+  person: Person
+}
+
+"""
 Autogenerated return type of ResendReport.
 """
 type ResendReportPayload {
@@ -28957,6 +30347,21 @@ type Role {
   The name of the role
   """
   roleName: String!
+}
+
+"""
+Actions supported by bulkGrantOrRevokeOrganisationRole
+"""
+enum RoleGrantActionEnum {
+  """
+  Grant the role to each person
+  """
+  grant
+
+  """
+  Revoke the role from each person
+  """
+  revoke
 }
 
 type RootSubscription {
@@ -29187,6 +30592,26 @@ type RotateLiveDataKeysPayload {
 }
 
 """
+Autogenerated return type of RotateSecret.
+"""
+type RotateSecretPayload {
+  """
+  The endpoint
+  """
+  endpoint: Endpoint
+
+  """
+  Validation errors that occurred while performing the mutation
+  """
+  errors: [ValidationError!]!
+
+  """
+  The new signing secret. Shown only in this response - store it.
+  """
+  secret: String
+}
+
+"""
 A session segment
 """
 type Segment implements SegmentInterface {
@@ -29196,7 +30621,8 @@ type Segment implements SegmentInterface {
   clippedTimePeriodsByAthlete: [ClippedTimePeriodByAthlete!]
 
   """
-  Aggregated metrics for the segment, limited to the club's configured metrics
+  Aggregated metrics for the segment, limited to the club's configured metrics.
+  Null on a clip's segment unless the requester is PlayerData staff or has view_sessions
   """
   configuredAggMetrics(
     """
@@ -29686,6 +31112,11 @@ interface Session {
   dataProcessing: Boolean!
 
   """
+  The kinds of data recorded during the session
+  """
+  dataTypes: [DataTypeEnum!]!
+
+  """
   Free-text description of the session
   """
   description: String
@@ -29839,6 +31270,12 @@ interface Session {
   sessionParticipationsCount(withData: Boolean): Int!
 
   """
+  The target template applied to the session. Null if no template is applied, or
+  if the requestor cannot view target templates
+  """
+  sessionTargetTemplate: TargetTemplate
+
+  """
   The ID of the target template applied to the session, or null if no template is applied
   """
   sessionTargetTemplateId: ID
@@ -29857,6 +31294,13 @@ interface Session {
   The time the session starts
   """
   startTime: ISO8601DateTime!
+
+  """
+  Where the session is between its plan and its data. Null for a session in
+  progress that is not live, for an ended session with EDGE, video or ball data,
+  and for a started session with no end time
+  """
+  status: SessionStatusEnum
 
   """
   The survey distributed to the session's participants
@@ -29899,7 +31343,7 @@ interface Session {
   ): [UserSegment!]!
 
   """
-  Signed URL for the annotations file associated with this session
+  Signed URL for the annotations file of the video recording
   """
   videoAnnotationsUrl: VideoAnnotationsUrl
 
@@ -29914,7 +31358,7 @@ interface Session {
   ): [VideoSignedUrl!]!
 
   """
-  HLS stream information for the video associated with this session
+  HLS stream information for the video recording
   """
   videoStream: VideoStream
 
@@ -30092,7 +31536,7 @@ type SessionBlueprintSegment {
   """
   The period definition for the segment
   """
-  periodDefinitionId: ID!
+  periodDefinitionId: ID
 
   """
   The segment title for the segment
@@ -30110,9 +31554,19 @@ Attributes for defining a Match Period
 """
 input SessionBlueprintSegmentAttributes {
   """
+  Whether the segment counts in session totals
+  """
+  contributeToTotals: Boolean
+
+  """
   The end time of the segment
   """
   endTime: ISO8601DateTime!
+
+  """
+  Period definition the segment follows
+  """
+  periodDefinitionId: ID
 
   """
   The start time of the segment
@@ -30377,6 +31831,11 @@ interface SessionParticipation {
   dataRecordings: [DataRecording!]!
 
   """
+  The kinds of data that the EDGE of the participant recorded during the session
+  """
+  dataTypes: [DataTypeEnum!]!
+
+  """
   The data recordings captured for the participation
   """
   datafiles: [EdgeDataFile!]!
@@ -30410,9 +31869,14 @@ interface SessionParticipation {
   lastSevenDaysMetrics: ConfiguredMetrics
 
   """
-  Signed URL for this participation's annotations file on the session's video recording
+  Signed URL for this participation's annotations file on a recording of the session
   """
-  participantAnnotationsUrl: VideoAnnotationsUrl
+  participantAnnotationsUrl(
+    """
+    The recording to read the annotations of. Defaults to the session's primary recording
+    """
+    videoRecordingId: ID
+  ): VideoAnnotationsUrl
 
   """
   The athlete's all-time best for each configured metric, over all session types
@@ -30861,6 +32325,31 @@ type SessionQuickActionsSubscriptionPayload {
 }
 
 """
+Where a session is between its plan and its data
+"""
+enum SessionStatusEnum {
+  """
+  A live session that is in progress. It needs an end time
+  """
+  LIVE
+
+  """
+  The session ended and has no EDGE, video or ball data. It needs an end time
+  """
+  NO_DATA
+
+  """
+  The data of the session is in processing
+  """
+  PROCESSING
+
+  """
+  The session starts in the future
+  """
+  SCHEDULED
+}
+
+"""
 An AI-generated session summary
 """
 type SessionSummary {
@@ -30933,6 +32422,21 @@ type SessionVideo {
   The video recording for the session, if one overlaps the session's time window
   """
   videoRecording: VideoRecording
+
+  """
+  Every video recording of the camera that overlaps the session's time window, in start order
+  """
+  videoRecordings(
+    """
+    Maximum number of results to return
+    """
+    limit: Int
+
+    """
+    Number of results to skip
+    """
+    offset: Int
+  ): [VideoRecording!]!
 }
 
 """
@@ -31019,16 +32523,31 @@ input SessionsSessionBaseFilter {
   creatorTypeEq: CreatorTypeEnum
   endTimeLteq: ISO8601DateTime
   hasMetricsEq: Boolean
+  isLiveSession: Boolean
   sessionDetailsTypeEq: String
   startTimeGteq: ISO8601DateTime
   startTimeLteq: ISO8601DateTime
   tagIds: [ID!]
+  withAnyDataTypes: [DataTypeEnum!]
   withAthleteIds: [ID!]
   withAthleteNameContaining: String
   withDataTypes: [DataTypeEnum!]
   withMatchOpponentContaining: String
   withMatchResult: String
   withPitchNameContaining: String
+  withSearchContaining: String
+
+  """
+  Sessions that have one of these statuses
+  """
+  withStatuses: [SessionStatusEnum!]
+
+  """
+  Sessions that use one of these target templates. The value "none" gives the
+  training sessions with no target template. A match session cannot have a
+  target template and is not in the result.
+  """
+  withTargetTemplateIds: [ID!]
 }
 
 input SessionsSessionFilter {
@@ -31155,6 +32674,11 @@ type Settings {
   Current metric version of the club
   """
   metricVersion: String!
+
+  """
+  Whether EDGE syncs skip IMU data
+  """
+  noIMUSyncs: Boolean!
 
   """
   All previous match session opponent names
@@ -31406,6 +32930,7 @@ enum SortField {
   avg_high_intensity_distance_m @deprecated(reason: "Use avgTotalHighIntensityDistanceM instead")
   avg_high_intensity_events
   avg_high_intensity_run_distance_m @deprecated(reason: "Use avgTotalHighIntensityDistanceM instead")
+  avg_max_short_dwell_speed_kph
   avg_max_speed_kph
   avg_metres_per_minute
   avg_raw_max_speed_kph
@@ -31415,6 +32940,7 @@ enum SortField {
   avg_workload
   avg_workload_intensity
   avg_workload_volume
+  max_max_short_dwell_speed_kph
   max_max_speed_kph
   max_metres_per_minute
   max_raw_max_speed_kph
@@ -31762,6 +33288,11 @@ type StoredClip {
   annotationsUrl: SignedUrl
 
   """
+  A large still of the frame at the clip start, cut from the stored copy, when it has one
+  """
+  heroStill: VideoThumbnail
+
+  """
   The state of the stored copy
   """
   status: StoredClipStatus!
@@ -31770,6 +33301,11 @@ type StoredClip {
   The HLS manifest URL of the stored copy on the clip CDN, when it is stored
   """
   streamUrl: String
+
+  """
+  A still frame representing this video, if one has been generated
+  """
+  thumbnail: VideoThumbnail
 }
 
 """
@@ -33094,6 +34630,11 @@ type TrainingSession implements Session & TimelineItem {
   dataProcessing: Boolean!
 
   """
+  The kinds of data recorded during the session
+  """
+  dataTypes: [DataTypeEnum!]!
+
+  """
   Free-text description of the session
   """
   description: String
@@ -33262,6 +34803,12 @@ type TrainingSession implements Session & TimelineItem {
   sessionParticipationsCount(withData: Boolean): Int!
 
   """
+  The target template applied to the session. Null if no template is applied, or
+  if the requestor cannot view target templates
+  """
+  sessionTargetTemplate: TargetTemplate
+
+  """
   The ID of the target template applied to the session, or null if no template is applied
   """
   sessionTargetTemplateId: ID
@@ -33318,6 +34865,13 @@ type TrainingSession implements Session & TimelineItem {
   startTime: ISO8601DateTime!
 
   """
+  Where the session is between its plan and its data. Null for a session in
+  progress that is not live, for an ended session with EDGE, video or ball data,
+  and for a started session with no end time
+  """
+  status: SessionStatusEnum
+
+  """
   The survey distributed to the session's participants
   """
   surveyDistribution: SurveyDistribution
@@ -33368,7 +34922,7 @@ type TrainingSession implements Session & TimelineItem {
   ): [UserSegment!]!
 
   """
-  Signed URL for the annotations file associated with this session
+  Signed URL for the annotations file of the video recording
   """
   videoAnnotationsUrl: VideoAnnotationsUrl
 
@@ -33383,7 +34937,7 @@ type TrainingSession implements Session & TimelineItem {
   ): [VideoSignedUrl!]!
 
   """
-  HLS stream information for the video associated with this session
+  HLS stream information for the video recording
   """
   videoStream: VideoStream
 
@@ -34420,6 +35974,11 @@ type TrainingSessionAthleteMetricSet implements CommonAthleteMetrics {
   maxJumpHeightCm: Float
 
   """
+  Maximum speed held for 0.2 seconds, in kilometres per hour
+  """
+  maxShortDwellSpeedKph: Float
+
+  """
   Maximum speed in kilometres per hour
   """
   maxSpeedKph: Float!
@@ -34475,9 +36034,44 @@ type TrainingSessionAthleteMetricSet implements CommonAthleteMetrics {
   ninetyPercentOfRawMaxSpeedEvents: Float
 
   """
+  Ninety percent of raw short dwell max speed distance in metres
+  """
+  ninetyPercentOfRawShortDwellMaxSpeedDistanceM: Float
+
+  """
+  Ninety percent of raw short dwell max speed duration in seconds
+  """
+  ninetyPercentOfRawShortDwellMaxSpeedDurationS: Float
+
+  """
+  Number of ninety percent of raw short dwell max speed events
+  """
+  ninetyPercentOfRawShortDwellMaxSpeedEvents: Float
+
+  """
+  Ninety percent of short dwell max speed distance in metres
+  """
+  ninetyPercentOfShortDwellMaxSpeedDistanceM: Float
+
+  """
+  Ninety percent of short dwell max speed duration in seconds
+  """
+  ninetyPercentOfShortDwellMaxSpeedDurationS: Float
+
+  """
+  Number of ninety percent of short dwell max speed events
+  """
+  ninetyPercentOfShortDwellMaxSpeedEvents: Float
+
+  """
   Number of pass events
   """
   passEvents: Int
+
+  """
+  Percentage of personal best maximum speed held for 0.2 seconds
+  """
+  percentageMaxShortDwellSpeedKph: Float
 
   """
   Percentage of maximum speed in kilometres per hour
@@ -35732,6 +37326,36 @@ type TrainingSessionMetricSet implements CommonAggregatedMetrics {
   avgNinetyPercentOfRawMaxSpeedEvents: Float
 
   """
+  Average ninety percent of raw short dwell max speed distance in metres
+  """
+  avgNinetyPercentOfRawShortDwellMaxSpeedDistanceM: Float
+
+  """
+  Average ninety percent of raw short dwell max speed duration in seconds
+  """
+  avgNinetyPercentOfRawShortDwellMaxSpeedDurationS: Float
+
+  """
+  Average number of ninety percent of raw short dwell max speed events
+  """
+  avgNinetyPercentOfRawShortDwellMaxSpeedEvents: Float
+
+  """
+  Average ninety percent of short dwell max speed distance in metres
+  """
+  avgNinetyPercentOfShortDwellMaxSpeedDistanceM: Float
+
+  """
+  Average ninety percent of short dwell max speed duration in seconds
+  """
+  avgNinetyPercentOfShortDwellMaxSpeedDurationS: Float
+
+  """
+  Average number of ninety percent of short dwell max speed events
+  """
+  avgNinetyPercentOfShortDwellMaxSpeedEvents: Float
+
+  """
   Average pass distance in metres
   """
   avgPassDistanceM: Float
@@ -36887,6 +38511,36 @@ type TrainingSessionMetricSet implements CommonAggregatedMetrics {
   totalNinetyPercentOfRawMaxSpeedEvents: Float
 
   """
+  Total ninety percent of raw short dwell max speed distance in metres
+  """
+  totalNinetyPercentOfRawShortDwellMaxSpeedDistanceM: Float
+
+  """
+  Total ninety percent of raw short dwell max speed duration in seconds
+  """
+  totalNinetyPercentOfRawShortDwellMaxSpeedDurationS: Float
+
+  """
+  Total number of ninety percent of raw short dwell max speed events
+  """
+  totalNinetyPercentOfRawShortDwellMaxSpeedEvents: Float
+
+  """
+  Total ninety percent of short dwell max speed distance in metres
+  """
+  totalNinetyPercentOfShortDwellMaxSpeedDistanceM: Float
+
+  """
+  Total ninety percent of short dwell max speed duration in seconds
+  """
+  totalNinetyPercentOfShortDwellMaxSpeedDurationS: Float
+
+  """
+  Total number of ninety percent of short dwell max speed events
+  """
+  totalNinetyPercentOfShortDwellMaxSpeedEvents: Float
+
+  """
   Total number of pass events
   """
   totalPassEvents: Int
@@ -37009,6 +38663,11 @@ type TrainingSessionParticipation implements SessionParticipation {
   dataRecordings: [DataRecording!]!
 
   """
+  The kinds of data that the EDGE of the participant recorded during the session
+  """
+  dataTypes: [DataTypeEnum!]!
+
+  """
   The data recordings captured for the participation
   """
   datafiles: [EdgeDataFile!]!
@@ -37042,9 +38701,14 @@ type TrainingSessionParticipation implements SessionParticipation {
   lastSevenDaysMetrics: ConfiguredMetrics
 
   """
-  Signed URL for this participation's annotations file on the session's video recording
+  Signed URL for this participation's annotations file on a recording of the session
   """
-  participantAnnotationsUrl: VideoAnnotationsUrl
+  participantAnnotationsUrl(
+    """
+    The recording to read the annotations of. Defaults to the session's primary recording
+    """
+    videoRecordingId: ID
+  ): VideoAnnotationsUrl
 
   """
   The athlete's all-time best for each configured metric, over all session types
@@ -38125,6 +39789,11 @@ type TrainingSessionSegmentAthleteMetricSet implements CommonAthleteMetrics {
   maxJumpHeightCm: Float
 
   """
+  Maximum speed held for 0.2 seconds, in kilometres per hour
+  """
+  maxShortDwellSpeedKph: Float
+
+  """
   Maximum speed in kilometres per hour
   """
   maxSpeedKph: Float!
@@ -38180,9 +39849,44 @@ type TrainingSessionSegmentAthleteMetricSet implements CommonAthleteMetrics {
   ninetyPercentOfRawMaxSpeedEvents: Float
 
   """
+  Ninety percent of raw short dwell max speed distance in metres
+  """
+  ninetyPercentOfRawShortDwellMaxSpeedDistanceM: Float
+
+  """
+  Ninety percent of raw short dwell max speed duration in seconds
+  """
+  ninetyPercentOfRawShortDwellMaxSpeedDurationS: Float
+
+  """
+  Number of ninety percent of raw short dwell max speed events
+  """
+  ninetyPercentOfRawShortDwellMaxSpeedEvents: Float
+
+  """
+  Ninety percent of short dwell max speed distance in metres
+  """
+  ninetyPercentOfShortDwellMaxSpeedDistanceM: Float
+
+  """
+  Ninety percent of short dwell max speed duration in seconds
+  """
+  ninetyPercentOfShortDwellMaxSpeedDurationS: Float
+
+  """
+  Number of ninety percent of short dwell max speed events
+  """
+  ninetyPercentOfShortDwellMaxSpeedEvents: Float
+
+  """
   Number of pass events
   """
   passEvents: Int
+
+  """
+  Percentage of personal best maximum speed held for 0.2 seconds
+  """
+  percentageMaxShortDwellSpeedKph: Float
 
   """
   Percentage of maximum speed in kilometres per hour
@@ -39382,6 +41086,36 @@ type TrainingSessionSegmentMetricSet implements CommonAggregatedMetrics {
   avgNinetyPercentOfRawMaxSpeedEvents: Float
 
   """
+  Average ninety percent of raw short dwell max speed distance in metres
+  """
+  avgNinetyPercentOfRawShortDwellMaxSpeedDistanceM: Float
+
+  """
+  Average ninety percent of raw short dwell max speed duration in seconds
+  """
+  avgNinetyPercentOfRawShortDwellMaxSpeedDurationS: Float
+
+  """
+  Average number of ninety percent of raw short dwell max speed events
+  """
+  avgNinetyPercentOfRawShortDwellMaxSpeedEvents: Float
+
+  """
+  Average ninety percent of short dwell max speed distance in metres
+  """
+  avgNinetyPercentOfShortDwellMaxSpeedDistanceM: Float
+
+  """
+  Average ninety percent of short dwell max speed duration in seconds
+  """
+  avgNinetyPercentOfShortDwellMaxSpeedDurationS: Float
+
+  """
+  Average number of ninety percent of short dwell max speed events
+  """
+  avgNinetyPercentOfShortDwellMaxSpeedEvents: Float
+
+  """
   Average pass distance in metres
   """
   avgPassDistanceM: Float
@@ -40512,6 +42246,36 @@ type TrainingSessionSegmentMetricSet implements CommonAggregatedMetrics {
   totalNinetyPercentOfRawMaxSpeedEvents: Float
 
   """
+  Total ninety percent of raw short dwell max speed distance in metres
+  """
+  totalNinetyPercentOfRawShortDwellMaxSpeedDistanceM: Float
+
+  """
+  Total ninety percent of raw short dwell max speed duration in seconds
+  """
+  totalNinetyPercentOfRawShortDwellMaxSpeedDurationS: Float
+
+  """
+  Total number of ninety percent of raw short dwell max speed events
+  """
+  totalNinetyPercentOfRawShortDwellMaxSpeedEvents: Float
+
+  """
+  Total ninety percent of short dwell max speed distance in metres
+  """
+  totalNinetyPercentOfShortDwellMaxSpeedDistanceM: Float
+
+  """
+  Total ninety percent of short dwell max speed duration in seconds
+  """
+  totalNinetyPercentOfShortDwellMaxSpeedDurationS: Float
+
+  """
+  Total number of ninety percent of short dwell max speed events
+  """
+  totalNinetyPercentOfShortDwellMaxSpeedEvents: Float
+
+  """
   Total number of pass events
   """
   totalPassEvents: Int
@@ -40826,7 +42590,7 @@ input UpdateClubMemberAttributes {
   defaultPosition: String
 
   """
-  Email of an unclaimed member
+  Email of the member; a confirmed login only changes once the new address confirms
   """
   email: String
 
@@ -40990,6 +42754,41 @@ type UpdateDatasetPayload {
 Autogenerated return type of UpdateDevice.
 """
 type UpdateDevicePayload {
+  """
+  Validation errors that occurred while performing the mutation
+  """
+  errors: [ValidationError!]!
+}
+
+"""
+Attributes a webhook endpoint can be updated with. All fields are optional.
+"""
+input UpdateEndpointAttributes {
+  """
+  Pause or resume delivery
+  """
+  active: Boolean
+
+  """
+  New callback URL
+  """
+  callbackUrl: String
+
+  """
+  Replace the subscribed event types
+  """
+  eventTypes: [String!]
+}
+
+"""
+Autogenerated return type of UpdateEndpoint.
+"""
+type UpdateEndpointPayload {
+  """
+  The updated endpoint
+  """
+  endpoint: Endpoint
+
   """
   Validation errors that occurred while performing the mutation
   """
@@ -41738,7 +43537,8 @@ type UserSegment implements SegmentInterface {
   clippedTimePeriodsByAthlete: [ClippedTimePeriodByAthlete!]
 
   """
-  Aggregated metrics for the segment, limited to the club's configured metrics
+  Aggregated metrics for the segment, limited to the club's configured metrics.
+  Null on a clip's segment unless the requester is PlayerData staff or has view_sessions
   """
   configuredAggMetrics(
     """
@@ -41902,6 +43702,16 @@ A video clip
 """
 type VideoClip {
   """
+  The athletes in the clip that the requester may see, ordered by surname
+  """
+  athletes: [Athlete!]!
+
+  """
+  What the requester may do with the clip
+  """
+  can: ClipPermissions!
+
+  """
   The athlete or staff who created the clip
   """
   creator: AthleteOrStaff
@@ -41947,9 +43757,19 @@ type VideoClip {
   playbackSpeed: Float
 
   """
-  Other clips in the same session that share an athlete, a tag or a match event, newest first
+  The start time of the clip in seconds from the start of the video recording that holds it, when there is one
+  """
+  recordingStartTime: Int
+
+  """
+  Clips in the same session that share an athlete, a tag or a match event, newest first
   """
   relatedClips(
+    """
+    Search the club's other sessions from the last 90 days instead, matching on athlete or tag only, newest session first
+    """
+    includeOtherSessions: Boolean = false
+
     """
     Most clips to return
     """
@@ -41960,6 +43780,11 @@ type VideoClip {
   The segment holding the clip's times, athletes, tags and metrics, when it has one
   """
   segment: UserSegment
+
+  """
+  The session the clip belongs to
+  """
+  session: Session!
 
   """
   The start time of the clip in seconds
@@ -41995,6 +43820,11 @@ type VideoClip {
   The participation ID of the participant being tracked in the clip
   """
   trackedParticipant: ID @deprecated(reason: "Read the clip's athletes from segment. Returns the athlete only when there is one.")
+
+  """
+  The video recording that holds the start of the clip, when there is one
+  """
+  videoRecording: VideoRecording
 }
 
 """
@@ -42249,7 +44079,7 @@ type VideoFragment implements VideoSourceInterface {
   """
   The size of the fragment file in bytes
   """
-  fileSizeBytes: Int!
+  fileSizeBytes: BigInt!
 
   """
   The HLS manifest path for this video source
@@ -42428,6 +44258,11 @@ type VideoRecording implements VideoSourceInterface {
   trackerStateSignedUrl: SignedUrl
 
   """
+  Signed URL for the annotations file of the video recording
+  """
+  videoAnnotationsUrl: VideoAnnotationsUrl
+
+  """
   The video fragments belonging to this recording
   """
   videoFragments(
@@ -42441,6 +44276,11 @@ type VideoRecording implements VideoSourceInterface {
     """
     offset: Int
   ): [VideoFragment!]!
+
+  """
+  HLS stream information for the video recording
+  """
+  videoStream: VideoStream
 
   """
   The video variants belonging to this video source

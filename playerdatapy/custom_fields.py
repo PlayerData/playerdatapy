@@ -11,6 +11,7 @@ from .custom_typing_fields import (
     AcuteChronicLoadAthleteGraphQLField,
     AcuteChronicLoadBandGraphQLField,
     AcuteChronicLoadGraphQLField,
+    AcuteChronicLoadPendingAthleteGraphQLField,
     AddAthleteGroupPayloadGraphQLField,
     AddExistingPersonToClubPayloadGraphQLField,
     AddNewPersonToClubPayloadGraphQLField,
@@ -31,12 +32,14 @@ from .custom_typing_fields import (
     AssignEdgePayloadGraphQLField,
     AthleteGraphQLField,
     AthleteGroupGraphQLField,
+    AthleteGroupMembershipsExtraParamsGraphQLField,
     AthleteLabelledAccelzonesGraphQLField,
     AthleteLabelledDecelzonesGraphQLField,
     AthleteLabelledHeartRateBoundsGraphQLField,
     AthleteLabelledIMUAccelzonesGraphQLField,
     AthleteLabelledIMUDecelzonesGraphQLField,
     AthleteLabelledSpeedzonesGraphQLField,
+    AthleteLoadBandGraphQLField,
     AthleteMetricsSummaryGraphQLField,
     AthleteOrStaffGraphQLField,
     AthleteRecordsGraphQLField,
@@ -52,17 +55,24 @@ from .custom_typing_fields import (
     BulkActionGraphQLField,
     BulkApprovePayloadGraphQLField,
     BulkAthleteImportGraphQLField,
+    BulkGrantOrRevokeOrganisationRolePayloadGraphQLField,
     BulkOperationRowResultGraphQLField,
     BulkStaffImportGraphQLField,
     CameraGraphQLField,
     CameraOwnershipGraphQLField,
+    CancelPendingEmailChangePayloadGraphQLField,
     CellRangeGraphQLField,
     ChargebeeSubscriptionGraphQLField,
     ChartConfigGraphQLField,
     ChecklistGraphQLField,
     ClaimPersonPayloadGraphQLField,
+    ClipGroupGraphQLField,
+    ClipGroupPageGraphQLField,
+    ClipLibraryGraphQLField,
+    ClipPageGraphQLField,
     ClippedTimePeriodByAthleteGraphQLField,
     ClippedTimePeriodGraphQLField,
+    ClipPermissionsGraphQLField,
     ClubContextGraphQLField,
     ClubGraphQLField,
     ClubMetricZonesExtraParamsGraphQLField,
@@ -85,8 +95,11 @@ from .custom_typing_fields import (
     CreateCustomQuestionDefinitionPayloadGraphQLField,
     CreateDatasetPayloadGraphQLField,
     CreateDevicePagePayloadGraphQLField,
+    CreateDevicePagesPayloadGraphQLField,
     CreateDeviceSyncPayloadGraphQLField,
+    CreatedPageResultGraphQLField,
     CreateEdgeNamePayloadGraphQLField,
+    CreateEndpointPayloadGraphQLField,
     CreateFlexibleReportChartPayloadGraphQLField,
     CreateFlexibleReportPayloadGraphQLField,
     CreateFlexibleReportTemplatePayloadGraphQLField,
@@ -94,7 +107,6 @@ from .custom_typing_fields import (
     CreateMatchEventPayloadGraphQLField,
     CreateMatchEventsPayloadGraphQLField,
     CreatePitchPayloadGraphQLField,
-    CreatePredictedSessionPayloadGraphQLField,
     CreateQuestionPayloadGraphQLField,
     CreateReportPayloadGraphQLField,
     CreateResponsePayloadGraphQLField,
@@ -129,6 +141,7 @@ from .custom_typing_fields import (
     DeleteAccelzonesPayloadGraphQLField,
     DeleteCustomBaselineTargetsPayloadGraphQLField,
     DeleteDecelzonesPayloadGraphQLField,
+    DeleteEndpointPayloadGraphQLField,
     DeleteHeartRateBoundsPayloadGraphQLField,
     DeleteIMUAccelzonesPayloadGraphQLField,
     DeleteIMUDecelzonesPayloadGraphQLField,
@@ -172,6 +185,8 @@ from .custom_typing_fields import (
     EdgeMetaEventGraphQLField,
     EdgeNameGraphQLField,
     EndEdgeOwnershipPayloadGraphQLField,
+    EndpointGraphQLField,
+    EventColourGraphQLField,
     EventGraphQLField,
     ExamplePromptGraphQLField,
     ExtraParamsUnion,
@@ -200,6 +215,7 @@ from .custom_typing_fields import (
     IMUDecelzoneLowerBoundsGraphQLField,
     IMUDecelzonesPayloadGraphQLField,
     IntMetricValueGraphQLField,
+    InvitedEmailStatusGraphQLField,
     JsonMetricValueGraphQLField,
     LegacySurveyDistributedContextGraphQLField,
     LinkUnion,
@@ -245,6 +261,7 @@ from .custom_typing_fields import (
     PathmapGraphQLField,
     PathmapPitchLimitsGraphQLField,
     PendingMemberGraphQLField,
+    PeopleExtraParamsGraphQLField,
     PeriodGraphQLField,
     PermissionGraphQLField,
     PersonalBestsGraphQLField,
@@ -288,6 +305,7 @@ from .custom_typing_fields import (
     RequestRawDataExportPayloadGraphQLField,
     RequestSessionRawDataExportPayloadGraphQLField,
     ResendConfirmationEmailPayloadGraphQLField,
+    ResendPendingEmailConfirmationPayloadGraphQLField,
     ResendReportPayloadGraphQLField,
     RespondToDetectedMatchEventsPayloadGraphQLField,
     RespondToEventsPayloadGraphQLField,
@@ -297,6 +315,7 @@ from .custom_typing_fields import (
     RevokeRolePayloadGraphQLField,
     RoleGraphQLField,
     RotateLiveDataKeysPayloadGraphQLField,
+    RotateSecretPayloadGraphQLField,
     SegmentGraphQLField,
     SegmentInterfaceGraphQLField,
     SegmentParticipationGraphQLField,
@@ -385,6 +404,7 @@ from .custom_typing_fields import (
     UpdateCustomQuestionDefinitionPayloadGraphQLField,
     UpdateDatasetPayloadGraphQLField,
     UpdateDevicePayloadGraphQLField,
+    UpdateEndpointPayloadGraphQLField,
     UpdateFlexibleReportChartPayloadGraphQLField,
     UpdateFlexibleReportChartPositionPayloadGraphQLField,
     UpdateFlexibleReportPayloadGraphQLField,
@@ -439,6 +459,8 @@ from .custom_typing_fields import (
     WorkflowImmediateResponseGraphQLField,
 )
 from .enums import (
+    ClipGrouping,
+    ClipSort,
     ConfiguredMetricListTypeEnum,
     DatafileFormat,
     DayBreakdownSessionFilterEnum,
@@ -453,6 +475,8 @@ from .enums import (
 )
 from .input_types import (
     AthleteBaseFilter,
+    AthleteClipsFilterInput,
+    ClipLibraryFilterInput,
     ClubBaseFilter,
     ClubPersonFilter,
     EdgeSessionFilter,
@@ -603,7 +627,7 @@ class AcuteChronicLoadFields(GraphQLField):
 
     @classmethod
     def athletes(cls) -> "AcuteChronicLoadAthleteFields":
-        """Athlete loads, highest ratio first, excluding athletes with no chronic load"""
+        """Athlete loads, highest ratio first, excluding athletes with no chronic load or with less than 28 days of data"""
         return AcuteChronicLoadAthleteFields("athletes")
 
     @classmethod
@@ -615,6 +639,11 @@ class AcuteChronicLoadFields(GraphQLField):
     def metric(cls) -> "GenericMetricFields":
         """Metric the load is summed from: distance, or acceleration load when the data has no distance"""
         return GenericMetricFields("metric")
+
+    @classmethod
+    def pending_athletes(cls) -> "AcuteChronicLoadPendingAthleteFields":
+        """Athletes with less than 28 days of data, fewest days remaining first"""
+        return AcuteChronicLoadPendingAthleteFields("pendingAthletes")
 
     squad_acute: "AcuteChronicLoadGraphQLField" = AcuteChronicLoadGraphQLField(
         "squadAcute"
@@ -639,6 +668,7 @@ class AcuteChronicLoadFields(GraphQLField):
             AcuteChronicLoadGraphQLField,
             "AcuteChronicLoadAthleteFields",
             "AcuteChronicLoadBandFields",
+            "AcuteChronicLoadPendingAthleteFields",
             "GenericMetricFields",
         ],
     ) -> "AcuteChronicLoadFields":
@@ -715,6 +745,37 @@ class AcuteChronicLoadBandFields(GraphQLField):
         return self
 
     def alias(self, alias: str) -> "AcuteChronicLoadBandFields":
+        self._alias = alias
+        return self
+
+
+class AcuteChronicLoadPendingAthleteFields(GraphQLField):
+    """An athlete with less than 28 days of data, so no acute:chronic workload ratio yet"""
+
+    acute: "AcuteChronicLoadPendingAthleteGraphQLField" = (
+        AcuteChronicLoadPendingAthleteGraphQLField("acute")
+    )
+    "Load over the trailing seven days"
+
+    @classmethod
+    def athlete(cls) -> "AthleteFields":
+        """The athlete the load belongs to"""
+        return AthleteFields("athlete")
+
+    days_remaining: "AcuteChronicLoadPendingAthleteGraphQLField" = (
+        AcuteChronicLoadPendingAthleteGraphQLField("daysRemaining")
+    )
+    "Days until the athlete has 28 days of data and gets a ratio"
+
+    def fields(
+        self,
+        *subfields: Union[AcuteChronicLoadPendingAthleteGraphQLField, "AthleteFields"],
+    ) -> "AcuteChronicLoadPendingAthleteFields":
+        """Subfields should come from the AcuteChronicLoadPendingAthleteFields class"""
+        self._subfields.extend(subfields)
+        return self
+
+    def alias(self, alias: str) -> "AcuteChronicLoadPendingAthleteFields":
         self._alias = alias
         return self
 
@@ -1766,6 +1827,30 @@ class AggregatedSessionMetricSetFields(GraphQLField):
         "avgNinetyPercentOfRawMaxSpeedEvents"
     )
     "Average number of ninety percent of raw max speed events"
+    avg_ninety_percent_of_raw_short_dwell_max_speed_distance_m: "AggregatedSessionMetricSetGraphQLField" = AggregatedSessionMetricSetGraphQLField(
+        "avgNinetyPercentOfRawShortDwellMaxSpeedDistanceM"
+    )
+    "Average ninety percent of raw short dwell max speed distance in metres"
+    avg_ninety_percent_of_raw_short_dwell_max_speed_duration_s: "AggregatedSessionMetricSetGraphQLField" = AggregatedSessionMetricSetGraphQLField(
+        "avgNinetyPercentOfRawShortDwellMaxSpeedDurationS"
+    )
+    "Average ninety percent of raw short dwell max speed duration in seconds"
+    avg_ninety_percent_of_raw_short_dwell_max_speed_events: "AggregatedSessionMetricSetGraphQLField" = AggregatedSessionMetricSetGraphQLField(
+        "avgNinetyPercentOfRawShortDwellMaxSpeedEvents"
+    )
+    "Average number of ninety percent of raw short dwell max speed events"
+    avg_ninety_percent_of_short_dwell_max_speed_distance_m: "AggregatedSessionMetricSetGraphQLField" = AggregatedSessionMetricSetGraphQLField(
+        "avgNinetyPercentOfShortDwellMaxSpeedDistanceM"
+    )
+    "Average ninety percent of short dwell max speed distance in metres"
+    avg_ninety_percent_of_short_dwell_max_speed_duration_s: "AggregatedSessionMetricSetGraphQLField" = AggregatedSessionMetricSetGraphQLField(
+        "avgNinetyPercentOfShortDwellMaxSpeedDurationS"
+    )
+    "Average ninety percent of short dwell max speed duration in seconds"
+    avg_ninety_percent_of_short_dwell_max_speed_events: "AggregatedSessionMetricSetGraphQLField" = AggregatedSessionMetricSetGraphQLField(
+        "avgNinetyPercentOfShortDwellMaxSpeedEvents"
+    )
+    "Average number of ninety percent of short dwell max speed events"
     avg_pass_distance_m: "AggregatedSessionMetricSetGraphQLField" = (
         AggregatedSessionMetricSetGraphQLField("avgPassDistanceM")
     )
@@ -2673,6 +2758,30 @@ class AggregatedSessionMetricSetFields(GraphQLField):
         "totalNinetyPercentOfRawMaxSpeedEvents"
     )
     "Total number of ninety percent of raw max speed events"
+    total_ninety_percent_of_raw_short_dwell_max_speed_distance_m: "AggregatedSessionMetricSetGraphQLField" = AggregatedSessionMetricSetGraphQLField(
+        "totalNinetyPercentOfRawShortDwellMaxSpeedDistanceM"
+    )
+    "Total ninety percent of raw short dwell max speed distance in metres"
+    total_ninety_percent_of_raw_short_dwell_max_speed_duration_s: "AggregatedSessionMetricSetGraphQLField" = AggregatedSessionMetricSetGraphQLField(
+        "totalNinetyPercentOfRawShortDwellMaxSpeedDurationS"
+    )
+    "Total ninety percent of raw short dwell max speed duration in seconds"
+    total_ninety_percent_of_raw_short_dwell_max_speed_events: "AggregatedSessionMetricSetGraphQLField" = AggregatedSessionMetricSetGraphQLField(
+        "totalNinetyPercentOfRawShortDwellMaxSpeedEvents"
+    )
+    "Total number of ninety percent of raw short dwell max speed events"
+    total_ninety_percent_of_short_dwell_max_speed_distance_m: "AggregatedSessionMetricSetGraphQLField" = AggregatedSessionMetricSetGraphQLField(
+        "totalNinetyPercentOfShortDwellMaxSpeedDistanceM"
+    )
+    "Total ninety percent of short dwell max speed distance in metres"
+    total_ninety_percent_of_short_dwell_max_speed_duration_s: "AggregatedSessionMetricSetGraphQLField" = AggregatedSessionMetricSetGraphQLField(
+        "totalNinetyPercentOfShortDwellMaxSpeedDurationS"
+    )
+    "Total ninety percent of short dwell max speed duration in seconds"
+    total_ninety_percent_of_short_dwell_max_speed_events: "AggregatedSessionMetricSetGraphQLField" = AggregatedSessionMetricSetGraphQLField(
+        "totalNinetyPercentOfShortDwellMaxSpeedEvents"
+    )
+    "Total number of ninety percent of short dwell max speed events"
     total_pass_events: "AggregatedSessionMetricSetGraphQLField" = (
         AggregatedSessionMetricSetGraphQLField("totalPassEvents")
     )
@@ -3039,6 +3148,26 @@ class AthleteFields(GraphQLField):
     "Whether the athlete's relative speedzones are automatically updated"
 
     @classmethod
+    def clip_library(
+        cls,
+        *,
+        filter_: Optional[AthleteClipsFilterInput] = None,
+        sort: Optional[ClipSort] = None,
+    ) -> "ClipLibraryFields":
+        """The clips that tag this athlete, from sessions of the athlete's current club
+        that the requester may see, sorted, grouped and paged like the club's clip
+        library. Clips from previous clubs are left out. Null for an athlete with no
+        club. For one athlete: it is not batched across a list of athletes"""
+        arguments: dict[str, dict[str, Any]] = {
+            "filter": {"type": "AthleteClipsFilterInput", "value": filter_},
+            "sort": {"type": "ClipSort", "value": sort},
+        }
+        cleared_arguments = {
+            key: value for key, value in arguments.items() if value["value"] is not None
+        }
+        return ClipLibraryFields("clipLibrary", arguments=cleared_arguments)
+
+    @classmethod
     def club(cls) -> "ClubFields":
         """The club the athlete belongs to"""
         return ClubFields("club")
@@ -3153,6 +3282,12 @@ class AthleteFields(GraphQLField):
         """The last edge the athlete recorded with"""
         return EdgeFields("lastEdgeUsed")
 
+    @classmethod
+    def load_band(cls) -> "AthleteLoadBandFields":
+        """The athlete's acute:chronic workload ratio band, or not enough data under 28
+        days. Null for an archived athlete or one with no club"""
+        return AthleteLoadBandFields("loadBand")
+
     max_heart_rate: "AthleteGraphQLField" = AthleteGraphQLField("maxHeartRate")
     "Maximum heart rate (explicit, recorded from data, or age-calculated)"
 
@@ -3187,6 +3322,17 @@ class AthleteFields(GraphQLField):
     def profile_picture(cls) -> "ProfilePictureFields":
         """The profile picture"""
         return ProfilePictureFields("profilePicture")
+
+    @classmethod
+    def profile_picture_url(cls, size: ImageSizeEnum) -> "AthleteGraphQLField":
+        """URL of the athlete's profile picture at the requested size, when they have one"""
+        arguments: dict[str, dict[str, Any]] = {
+            "size": {"type": "ImageSizeEnum!", "value": size}
+        }
+        cleared_arguments = {
+            key: value for key, value in arguments.items() if value["value"] is not None
+        }
+        return AthleteGraphQLField("profilePictureUrl", arguments=cleared_arguments)
 
     registration_status: "AthleteGraphQLField" = AthleteGraphQLField(
         "registrationStatus"
@@ -3256,8 +3402,10 @@ class AthleteFields(GraphQLField):
             "AthleteLabelledIMUAccelzonesFields",
             "AthleteLabelledIMUDecelzonesFields",
             "AthleteLabelledSpeedzonesFields",
+            "AthleteLoadBandFields",
             "AthleteMetricsSummaryFields",
             "AthleteRecordsFields",
+            "ClipLibraryFields",
             "ClubFields",
             "ConfiguredPersonalBestsFields",
             "EdgeFields",
@@ -3311,6 +3459,26 @@ class AthleteGroupFields(GraphQLField):
         return self
 
     def alias(self, alias: str) -> "AthleteGroupFields":
+        self._alias = alias
+        return self
+
+
+class AthleteGroupMembershipsExtraParamsFields(GraphQLField):
+    """Extra parameters for an AthleteGroupMembership bulk action"""
+
+    athlete_group_ids: "AthleteGroupMembershipsExtraParamsGraphQLField" = (
+        AthleteGroupMembershipsExtraParamsGraphQLField("athleteGroupIds")
+    )
+    "The groups to add athletes to or remove them from"
+
+    def fields(
+        self, *subfields: AthleteGroupMembershipsExtraParamsGraphQLField
+    ) -> "AthleteGroupMembershipsExtraParamsFields":
+        """Subfields should come from the AthleteGroupMembershipsExtraParamsFields class"""
+        self._subfields.extend(subfields)
+        return self
+
+    def alias(self, alias: str) -> "AthleteGroupMembershipsExtraParamsFields":
         self._alias = alias
         return self
 
@@ -3478,6 +3646,28 @@ class AthleteLabelledSpeedzonesFields(GraphQLField):
         return self
 
 
+class AthleteLoadBandFields(GraphQLField):
+    """The athlete's acute:chronic workload ratio band, from the same calculation as Club.acuteChronicLoad"""
+
+    has_enough_data: "AthleteLoadBandGraphQLField" = AthleteLoadBandGraphQLField(
+        "hasEnoughData"
+    )
+    "False when the athlete has less than 28 days of data or no chronic load, so has no band yet"
+    key: "AthleteLoadBandGraphQLField" = AthleteLoadBandGraphQLField("key")
+    "Band the athlete's ratio falls in, null when there is not enough data"
+
+    def fields(
+        self, *subfields: AthleteLoadBandGraphQLField
+    ) -> "AthleteLoadBandFields":
+        """Subfields should come from the AthleteLoadBandFields class"""
+        self._subfields.extend(subfields)
+        return self
+
+    def alias(self, alias: str) -> "AthleteLoadBandFields":
+        self._alias = alias
+        return self
+
+
 class AthleteMetricsSummaryFields(GraphQLField):
     """Aggregated metrics across one or more session participations"""
 
@@ -3506,6 +3696,10 @@ class AthleteMetricsSummaryFields(GraphQLField):
         AthleteMetricsSummaryGraphQLField("avgHighIntensityRunDistanceM")
     )
     "Average total high intensity distance in metres per session"
+    avg_max_short_dwell_speed_kph: "AthleteMetricsSummaryGraphQLField" = (
+        AthleteMetricsSummaryGraphQLField("avgMaxShortDwellSpeedKph")
+    )
+    "Average maximum speed held for 0.2 seconds in kph per session"
     avg_max_speed_kph: "AthleteMetricsSummaryGraphQLField" = (
         AthleteMetricsSummaryGraphQLField("avgMaxSpeedKph")
     )
@@ -3565,6 +3759,10 @@ class AthleteMetricsSummaryFields(GraphQLField):
         """Configured metrics for the participation summary"""
         return ConfiguredMetricsFields("configuredMetrics")
 
+    max_max_short_dwell_speed_kph: "AthleteMetricsSummaryGraphQLField" = (
+        AthleteMetricsSummaryGraphQLField("maxMaxShortDwellSpeedKph")
+    )
+    "Maximum speed held for 0.2 seconds in kph across sessions"
     max_max_speed_kph: "AthleteMetricsSummaryGraphQLField" = (
         AthleteMetricsSummaryGraphQLField("maxMaxSpeedKph")
     )
@@ -3906,6 +4104,8 @@ class BallFields(GraphQLField):
         "currentOwnershipStartTime"
     )
     "When the device's current ownership started"
+    file_synced_until: "BallGraphQLField" = BallGraphQLField("fileSyncedUntil")
+    "When the latest data file synced in the ball's current ownership ended"
     id: "BallGraphQLField" = BallGraphQLField("id")
     "The device's full ID"
     last_sync_time: "BallGraphQLField" = BallGraphQLField("lastSyncTime")
@@ -4185,6 +4385,36 @@ class BulkAthleteImportFields(GraphQLField):
         return self
 
 
+class BulkGrantOrRevokeOrganisationRolePayloadFields(GraphQLField):
+    """Autogenerated return type of BulkGrantOrRevokeOrganisationRole."""
+
+    @classmethod
+    def bulk_action(cls) -> "BulkActionFields":
+        """The created bulk action record"""
+        return BulkActionFields("bulkAction")
+
+    @classmethod
+    def errors(cls) -> "ValidationErrorFields":
+        """Validation errors that occurred while performing the mutation"""
+        return ValidationErrorFields("errors")
+
+    def fields(
+        self,
+        *subfields: Union[
+            BulkGrantOrRevokeOrganisationRolePayloadGraphQLField,
+            "BulkActionFields",
+            "ValidationErrorFields",
+        ],
+    ) -> "BulkGrantOrRevokeOrganisationRolePayloadFields":
+        """Subfields should come from the BulkGrantOrRevokeOrganisationRolePayloadFields class"""
+        self._subfields.extend(subfields)
+        return self
+
+    def alias(self, alias: str) -> "BulkGrantOrRevokeOrganisationRolePayloadFields":
+        self._alias = alias
+        return self
+
+
 class BulkOperationRowResultFields(GraphQLField):
     """A per-row result from a bulk operation"""
 
@@ -4326,6 +4556,10 @@ class CameraOwnershipFields(GraphQLField):
     "The serial number of the camera, in hex format"
     id: "CameraOwnershipGraphQLField" = CameraOwnershipGraphQLField("id")
     "The ID of the camera ownership"
+    last_recording_start_time: "CameraOwnershipGraphQLField" = (
+        CameraOwnershipGraphQLField("lastRecordingStartTime")
+    )
+    "When the newest recording made under this ownership started"
     name: "CameraOwnershipGraphQLField" = CameraOwnershipGraphQLField("name")
     "The name of the ownership, falling back to the camera serial when unset"
 
@@ -4337,6 +4571,36 @@ class CameraOwnershipFields(GraphQLField):
         return self
 
     def alias(self, alias: str) -> "CameraOwnershipFields":
+        self._alias = alias
+        return self
+
+
+class CancelPendingEmailChangePayloadFields(GraphQLField):
+    """Autogenerated return type of CancelPendingEmailChange."""
+
+    @classmethod
+    def errors(cls) -> "ValidationErrorFields":
+        """Validation errors that occurred while performing the mutation"""
+        return ValidationErrorFields("errors")
+
+    @classmethod
+    def person(cls) -> "PersonFields":
+        """The person"""
+        return PersonFields("person")
+
+    def fields(
+        self,
+        *subfields: Union[
+            CancelPendingEmailChangePayloadGraphQLField,
+            "PersonFields",
+            "ValidationErrorFields",
+        ],
+    ) -> "CancelPendingEmailChangePayloadFields":
+        """Subfields should come from the CancelPendingEmailChangePayloadFields class"""
+        self._subfields.extend(subfields)
+        return self
+
+    def alias(self, alias: str) -> "CancelPendingEmailChangePayloadFields":
         self._alias = alias
         return self
 
@@ -4518,6 +4782,160 @@ class ClaimPersonPayloadFields(GraphQLField):
         return self
 
 
+class ClipGroupFields(GraphQLField):
+    """A group of clips in the clip library, with its first clips"""
+
+    clip_count: "ClipGroupGraphQLField" = ClipGroupGraphQLField("clipCount")
+    "The number of clips in the group that the requester may see"
+
+    @classmethod
+    def clips(cls) -> "VideoClipFields":
+        """The first clips of the group, in the library's sort order"""
+        return VideoClipFields("clips")
+
+    key: "ClipGroupGraphQLField" = ClipGroupGraphQLField("key")
+    "The value the clips share, such as the session ID"
+
+    def fields(
+        self, *subfields: Union[ClipGroupGraphQLField, "VideoClipFields"]
+    ) -> "ClipGroupFields":
+        """Subfields should come from the ClipGroupFields class"""
+        self._subfields.extend(subfields)
+        return self
+
+    def alias(self, alias: str) -> "ClipGroupFields":
+        self._alias = alias
+        return self
+
+
+class ClipGroupPageFields(GraphQLField):
+    """One page of whole groups from the clip library"""
+
+    @classmethod
+    def groups(cls) -> "ClipGroupFields":
+        """The groups on this page"""
+        return ClipGroupFields("groups")
+
+    total_count: "ClipGroupPageGraphQLField" = ClipGroupPageGraphQLField("totalCount")
+    "The number of groups across all pages"
+
+    def fields(
+        self, *subfields: Union[ClipGroupPageGraphQLField, "ClipGroupFields"]
+    ) -> "ClipGroupPageFields":
+        """Subfields should come from the ClipGroupPageFields class"""
+        self._subfields.extend(subfields)
+        return self
+
+    def alias(self, alias: str) -> "ClipGroupPageFields":
+        self._alias = alias
+        return self
+
+
+class ClipLibraryFields(GraphQLField):
+    """The club's clips that the requester may see, sorted, grouped and paged"""
+
+    @classmethod
+    def clips(
+        cls,
+        *,
+        group_by: Optional[ClipGrouping] = None,
+        group_key: Optional[str] = None,
+        limit: Optional[int] = None,
+        offset: Optional[int] = None,
+    ) -> "ClipPageFields":
+        """A page of clips: all of the library, or one group's clips for Show more"""
+        arguments: dict[str, dict[str, Any]] = {
+            "groupBy": {"type": "ClipGrouping", "value": group_by},
+            "groupKey": {"type": "String", "value": group_key},
+            "limit": {"type": "Int", "value": limit},
+            "offset": {"type": "Int", "value": offset},
+        }
+        cleared_arguments = {
+            key: value for key, value in arguments.items() if value["value"] is not None
+        }
+        return ClipPageFields("clips", arguments=cleared_arguments)
+
+    @classmethod
+    def groups(
+        cls,
+        group_by: ClipGrouping,
+        *,
+        clips_per_group: Optional[int] = None,
+        limit: Optional[int] = None,
+        offset: Optional[int] = None,
+    ) -> "ClipGroupPageFields":
+        """A page of whole groups, each with its clip count and first clips"""
+        arguments: dict[str, dict[str, Any]] = {
+            "clipsPerGroup": {"type": "Int", "value": clips_per_group},
+            "groupBy": {"type": "ClipGrouping!", "value": group_by},
+            "limit": {"type": "Int", "value": limit},
+            "offset": {"type": "Int", "value": offset},
+        }
+        cleared_arguments = {
+            key: value for key, value in arguments.items() if value["value"] is not None
+        }
+        return ClipGroupPageFields("groups", arguments=cleared_arguments)
+
+    def fields(
+        self,
+        *subfields: Union[
+            ClipLibraryGraphQLField, "ClipGroupPageFields", "ClipPageFields"
+        ],
+    ) -> "ClipLibraryFields":
+        """Subfields should come from the ClipLibraryFields class"""
+        self._subfields.extend(subfields)
+        return self
+
+    def alias(self, alias: str) -> "ClipLibraryFields":
+        self._alias = alias
+        return self
+
+
+class ClipPageFields(GraphQLField):
+    """One page of clips from the clip library"""
+
+    @classmethod
+    def clips(cls) -> "VideoClipFields":
+        """The clips on this page"""
+        return VideoClipFields("clips")
+
+    total_count: "ClipPageGraphQLField" = ClipPageGraphQLField("totalCount")
+    "The number of clips across all pages"
+
+    def fields(
+        self, *subfields: Union[ClipPageGraphQLField, "VideoClipFields"]
+    ) -> "ClipPageFields":
+        """Subfields should come from the ClipPageFields class"""
+        self._subfields.extend(subfields)
+        return self
+
+    def alias(self, alias: str) -> "ClipPageFields":
+        self._alias = alias
+        return self
+
+
+class ClipPermissionsFields(GraphQLField):
+    """What the requester may do with a video clip"""
+
+    delete: "ClipPermissionsGraphQLField" = ClipPermissionsGraphQLField("delete")
+    "Whether the requester may delete the clip"
+    duplicate: "ClipPermissionsGraphQLField" = ClipPermissionsGraphQLField("duplicate")
+    "Whether the requester may create a copy of the clip in the same session"
+    update: "ClipPermissionsGraphQLField" = ClipPermissionsGraphQLField("update")
+    "Whether the requester may edit the clip"
+
+    def fields(
+        self, *subfields: ClipPermissionsGraphQLField
+    ) -> "ClipPermissionsFields":
+        """Subfields should come from the ClipPermissionsFields class"""
+        self._subfields.extend(subfields)
+        return self
+
+    def alias(self, alias: str) -> "ClipPermissionsFields":
+        self._alias = alias
+        return self
+
+
 class ClippedTimePeriodFields(GraphQLField):
     """An array of clipped time periods (in MS, relative to start time) denoting activity for processing"""
 
@@ -4693,6 +5111,7 @@ class ClubFields(GraphQLField):
         limit: Optional[int] = None,
         offset: Optional[int] = None,
         order: Optional[list[OrderInputObject]] = None,
+        search: Optional[str] = None,
     ) -> "AthleteFields":
         """Athletes in the club"""
         arguments: dict[str, dict[str, Any]] = {
@@ -4702,6 +5121,7 @@ class ClubFields(GraphQLField):
             "limit": {"type": "Int", "value": limit},
             "offset": {"type": "Int", "value": offset},
             "order": {"type": "[OrderInputObject!]", "value": order},
+            "search": {"type": "String", "value": search},
         }
         cleared_arguments = {
             key: value for key, value in arguments.items() if value["value"] is not None
@@ -4752,6 +5172,23 @@ class ClubFields(GraphQLField):
             key: value for key, value in arguments.items() if value["value"] is not None
         }
         return SessionPlanFields("chatSessionPlans", arguments=cleared_arguments)
+
+    @classmethod
+    def clip_library(
+        cls,
+        *,
+        filter_: Optional[ClipLibraryFilterInput] = None,
+        sort: Optional[ClipSort] = None,
+    ) -> "ClipLibraryFields":
+        """The club's video clips that the requester may see, for the clip library"""
+        arguments: dict[str, dict[str, Any]] = {
+            "filter": {"type": "ClipLibraryFilterInput", "value": filter_},
+            "sort": {"type": "ClipSort", "value": sort},
+        }
+        cleared_arguments = {
+            key: value for key, value in arguments.items() if value["value"] is not None
+        }
+        return ClipLibraryFields("clipLibrary", arguments=cleared_arguments)
 
     @classmethod
     def configured_athlete_stats(
@@ -4954,6 +5391,19 @@ class ClubFields(GraphQLField):
     "Full signup URL for athletes joining the club"
 
     @classmethod
+    def invited_email_statuses(cls, emails: list[str]) -> "InvitedEmailStatusFields":
+        """What each email about to be invited already is in this club"""
+        arguments: dict[str, dict[str, Any]] = {
+            "emails": {"type": "[String!]!", "value": emails}
+        }
+        cleared_arguments = {
+            key: value for key, value in arguments.items() if value["value"] is not None
+        }
+        return InvitedEmailStatusFields(
+            "invitedEmailStatuses", arguments=cleared_arguments
+        )
+
+    @classmethod
     def last_session(cls) -> "SessionInterface":
         """The last training session with metrics recorded for a club"""
         return SessionInterface("lastSession")
@@ -5053,11 +5503,15 @@ class ClubFields(GraphQLField):
 
     @classmethod
     def pending_members(
-        cls, *, filter_: Optional[PendingMemberBaseFilter] = None
+        cls,
+        *,
+        filter_: Optional[PendingMemberBaseFilter] = None,
+        search: Optional[str] = None,
     ) -> "PendingMemberFields":
         """Pending members of the club"""
         arguments: dict[str, dict[str, Any]] = {
-            "filter": {"type": "PendingMemberBaseFilter", "value": filter_}
+            "filter": {"type": "PendingMemberBaseFilter", "value": filter_},
+            "search": {"type": "String", "value": search},
         }
         cleared_arguments = {
             key: value for key, value in arguments.items() if value["value"] is not None
@@ -5114,10 +5568,15 @@ class ClubFields(GraphQLField):
 
     @classmethod
     def session_blueprints(
-        cls, *, limit: Optional[int] = None, offset: Optional[int] = None
+        cls,
+        *,
+        ended: Optional[bool] = None,
+        limit: Optional[int] = None,
+        offset: Optional[int] = None,
     ) -> "SessionBlueprintFields":
         """Session blueprints for the club used for recurring sessions"""
         arguments: dict[str, dict[str, Any]] = {
+            "ended": {"type": "Boolean", "value": ended},
             "limit": {"type": "Int", "value": limit},
             "offset": {"type": "Int", "value": offset},
         }
@@ -5126,10 +5585,18 @@ class ClubFields(GraphQLField):
         }
         return SessionBlueprintFields("sessionBlueprints", arguments=cleared_arguments)
 
-    session_blueprints_count: "ClubGraphQLField" = ClubGraphQLField(
-        "sessionBlueprintsCount"
-    )
-    "Count of session blueprints for the club"
+    @classmethod
+    def session_blueprints_count(
+        cls, *, ended: Optional[bool] = None
+    ) -> "ClubGraphQLField":
+        """Count of session blueprints for the club"""
+        arguments: dict[str, dict[str, Any]] = {
+            "ended": {"type": "Boolean", "value": ended}
+        }
+        cleared_arguments = {
+            key: value for key, value in arguments.items() if value["value"] is not None
+        }
+        return ClubGraphQLField("sessionBlueprintsCount", arguments=cleared_arguments)
 
     @classmethod
     def session_participations(
@@ -5206,6 +5673,21 @@ class ClubFields(GraphQLField):
             key: value for key, value in arguments.items() if value["value"] is not None
         }
         return ClubGraphQLField("sessionsCount", arguments=cleared_arguments)
+
+    @classmethod
+    def sessions_in_range(
+        cls, from_: Any, to: Any, *, filter_: Optional[SessionsSessionBaseFilter] = None
+    ) -> "SessionInterface":
+        """Each session of the club that starts in the range, from the earliest. The range has a maximum length of seven weeks"""
+        arguments: dict[str, dict[str, Any]] = {
+            "filter": {"type": "SessionsSessionBaseFilter", "value": filter_},
+            "from": {"type": "ISO8601DateTime!", "value": from_},
+            "to": {"type": "ISO8601DateTime!", "value": to},
+        }
+        cleared_arguments = {
+            key: value for key, value in arguments.items() if value["value"] is not None
+        }
+        return SessionInterface("sessionsInRange", arguments=cleared_arguments)
 
     @classmethod
     def sessions_needing_data(
@@ -5524,6 +6006,7 @@ class ClubFields(GraphQLField):
             "AthleteOrStaffInterface",
             "CameraOwnershipFields",
             "ChecklistFields",
+            "ClipLibraryFields",
             "ClubWeekOverviewFields",
             "ConfigurableAthleteSummaryFields",
             "CustomEventTypeFields",
@@ -5534,6 +6017,7 @@ class ClubFields(GraphQLField):
             "FlexibleReportFields",
             "GatewayOwnershipFields",
             "GenericMetricFields",
+            "InvitedEmailStatusFields",
             "MatchDefinitionFields",
             "MatchSessionFields",
             "OrganisationFields",
@@ -5774,6 +6258,10 @@ class ClubSessionsSummaryMetricsFields(GraphQLField):
         """Configured metrics for the participation summary"""
         return ConfiguredMetricsFields("configuredMetrics")
 
+    max_max_short_dwell_speed_kph: "ClubSessionsSummaryMetricsGraphQLField" = (
+        ClubSessionsSummaryMetricsGraphQLField("maxMaxShortDwellSpeedKph")
+    )
+    "Maximum speed held for 0.2 seconds in kph across sessions"
     max_max_speed_kph: "ClubSessionsSummaryMetricsGraphQLField" = (
         ClubSessionsSummaryMetricsGraphQLField("maxMaxSpeedKph")
     )
@@ -6825,6 +7313,30 @@ class CommonAggregatedMetricsInterface(GraphQLField):
         "avgNinetyPercentOfRawMaxSpeedEvents"
     )
     "Average number of ninety percent of raw max speed events"
+    avg_ninety_percent_of_raw_short_dwell_max_speed_distance_m: "CommonAggregatedMetricsGraphQLField" = CommonAggregatedMetricsGraphQLField(
+        "avgNinetyPercentOfRawShortDwellMaxSpeedDistanceM"
+    )
+    "Average ninety percent of raw short dwell max speed distance in metres"
+    avg_ninety_percent_of_raw_short_dwell_max_speed_duration_s: "CommonAggregatedMetricsGraphQLField" = CommonAggregatedMetricsGraphQLField(
+        "avgNinetyPercentOfRawShortDwellMaxSpeedDurationS"
+    )
+    "Average ninety percent of raw short dwell max speed duration in seconds"
+    avg_ninety_percent_of_raw_short_dwell_max_speed_events: "CommonAggregatedMetricsGraphQLField" = CommonAggregatedMetricsGraphQLField(
+        "avgNinetyPercentOfRawShortDwellMaxSpeedEvents"
+    )
+    "Average number of ninety percent of raw short dwell max speed events"
+    avg_ninety_percent_of_short_dwell_max_speed_distance_m: "CommonAggregatedMetricsGraphQLField" = CommonAggregatedMetricsGraphQLField(
+        "avgNinetyPercentOfShortDwellMaxSpeedDistanceM"
+    )
+    "Average ninety percent of short dwell max speed distance in metres"
+    avg_ninety_percent_of_short_dwell_max_speed_duration_s: "CommonAggregatedMetricsGraphQLField" = CommonAggregatedMetricsGraphQLField(
+        "avgNinetyPercentOfShortDwellMaxSpeedDurationS"
+    )
+    "Average ninety percent of short dwell max speed duration in seconds"
+    avg_ninety_percent_of_short_dwell_max_speed_events: "CommonAggregatedMetricsGraphQLField" = CommonAggregatedMetricsGraphQLField(
+        "avgNinetyPercentOfShortDwellMaxSpeedEvents"
+    )
+    "Average number of ninety percent of short dwell max speed events"
     avg_pass_distance_m: "CommonAggregatedMetricsGraphQLField" = (
         CommonAggregatedMetricsGraphQLField("avgPassDistanceM")
     )
@@ -7732,6 +8244,30 @@ class CommonAggregatedMetricsInterface(GraphQLField):
         "totalNinetyPercentOfRawMaxSpeedEvents"
     )
     "Total number of ninety percent of raw max speed events"
+    total_ninety_percent_of_raw_short_dwell_max_speed_distance_m: "CommonAggregatedMetricsGraphQLField" = CommonAggregatedMetricsGraphQLField(
+        "totalNinetyPercentOfRawShortDwellMaxSpeedDistanceM"
+    )
+    "Total ninety percent of raw short dwell max speed distance in metres"
+    total_ninety_percent_of_raw_short_dwell_max_speed_duration_s: "CommonAggregatedMetricsGraphQLField" = CommonAggregatedMetricsGraphQLField(
+        "totalNinetyPercentOfRawShortDwellMaxSpeedDurationS"
+    )
+    "Total ninety percent of raw short dwell max speed duration in seconds"
+    total_ninety_percent_of_raw_short_dwell_max_speed_events: "CommonAggregatedMetricsGraphQLField" = CommonAggregatedMetricsGraphQLField(
+        "totalNinetyPercentOfRawShortDwellMaxSpeedEvents"
+    )
+    "Total number of ninety percent of raw short dwell max speed events"
+    total_ninety_percent_of_short_dwell_max_speed_distance_m: "CommonAggregatedMetricsGraphQLField" = CommonAggregatedMetricsGraphQLField(
+        "totalNinetyPercentOfShortDwellMaxSpeedDistanceM"
+    )
+    "Total ninety percent of short dwell max speed distance in metres"
+    total_ninety_percent_of_short_dwell_max_speed_duration_s: "CommonAggregatedMetricsGraphQLField" = CommonAggregatedMetricsGraphQLField(
+        "totalNinetyPercentOfShortDwellMaxSpeedDurationS"
+    )
+    "Total ninety percent of short dwell max speed duration in seconds"
+    total_ninety_percent_of_short_dwell_max_speed_events: "CommonAggregatedMetricsGraphQLField" = CommonAggregatedMetricsGraphQLField(
+        "totalNinetyPercentOfShortDwellMaxSpeedEvents"
+    )
+    "Total number of ninety percent of short dwell max speed events"
     total_pass_events: "CommonAggregatedMetricsGraphQLField" = (
         CommonAggregatedMetricsGraphQLField("totalPassEvents")
     )
@@ -8640,6 +9176,10 @@ class CommonAthleteMetricsInterface(GraphQLField):
         CommonAthleteMetricsGraphQLField("maxJumpHeightCm")
     )
     "Maximum jump height in centimetres"
+    max_short_dwell_speed_kph: "CommonAthleteMetricsGraphQLField" = (
+        CommonAthleteMetricsGraphQLField("maxShortDwellSpeedKph")
+    )
+    "Maximum speed held for 0.2 seconds, in kilometres per hour"
     max_speed_kph: "CommonAthleteMetricsGraphQLField" = (
         CommonAthleteMetricsGraphQLField("maxSpeedKph")
     )
@@ -8684,10 +9224,38 @@ class CommonAthleteMetricsInterface(GraphQLField):
         CommonAthleteMetricsGraphQLField("ninetyPercentOfRawMaxSpeedEvents")
     )
     "Number of ninety percent of raw max speed events"
+    ninety_percent_of_raw_short_dwell_max_speed_distance_m: "CommonAthleteMetricsGraphQLField" = CommonAthleteMetricsGraphQLField(
+        "ninetyPercentOfRawShortDwellMaxSpeedDistanceM"
+    )
+    "Ninety percent of raw short dwell max speed distance in metres"
+    ninety_percent_of_raw_short_dwell_max_speed_duration_s: "CommonAthleteMetricsGraphQLField" = CommonAthleteMetricsGraphQLField(
+        "ninetyPercentOfRawShortDwellMaxSpeedDurationS"
+    )
+    "Ninety percent of raw short dwell max speed duration in seconds"
+    ninety_percent_of_raw_short_dwell_max_speed_events: "CommonAthleteMetricsGraphQLField" = CommonAthleteMetricsGraphQLField(
+        "ninetyPercentOfRawShortDwellMaxSpeedEvents"
+    )
+    "Number of ninety percent of raw short dwell max speed events"
+    ninety_percent_of_short_dwell_max_speed_distance_m: "CommonAthleteMetricsGraphQLField" = CommonAthleteMetricsGraphQLField(
+        "ninetyPercentOfShortDwellMaxSpeedDistanceM"
+    )
+    "Ninety percent of short dwell max speed distance in metres"
+    ninety_percent_of_short_dwell_max_speed_duration_s: "CommonAthleteMetricsGraphQLField" = CommonAthleteMetricsGraphQLField(
+        "ninetyPercentOfShortDwellMaxSpeedDurationS"
+    )
+    "Ninety percent of short dwell max speed duration in seconds"
+    ninety_percent_of_short_dwell_max_speed_events: "CommonAthleteMetricsGraphQLField" = CommonAthleteMetricsGraphQLField(
+        "ninetyPercentOfShortDwellMaxSpeedEvents"
+    )
+    "Number of ninety percent of short dwell max speed events"
     pass_events: "CommonAthleteMetricsGraphQLField" = CommonAthleteMetricsGraphQLField(
         "passEvents"
     )
     "Number of pass events"
+    percentage_max_short_dwell_speed_kph: "CommonAthleteMetricsGraphQLField" = (
+        CommonAthleteMetricsGraphQLField("percentageMaxShortDwellSpeedKph")
+    )
+    "Percentage of personal best maximum speed held for 0.2 seconds"
     percentage_max_speed_kph: "CommonAthleteMetricsGraphQLField" = (
         CommonAthleteMetricsGraphQLField("percentageMaxSpeedKph")
     )
@@ -9174,6 +9742,36 @@ class CreateDevicePagePayloadFields(GraphQLField):
         return self
 
 
+class CreateDevicePagesPayloadFields(GraphQLField):
+    """Autogenerated return type of CreateDevicePages."""
+
+    @classmethod
+    def errors(cls) -> "ValidationErrorFields":
+        """Validation errors that occurred while performing the mutation"""
+        return ValidationErrorFields("errors")
+
+    @classmethod
+    def results(cls) -> "CreatedPageResultFields":
+        """One result per input page, in input order"""
+        return CreatedPageResultFields("results")
+
+    def fields(
+        self,
+        *subfields: Union[
+            CreateDevicePagesPayloadGraphQLField,
+            "CreatedPageResultFields",
+            "ValidationErrorFields",
+        ],
+    ) -> "CreateDevicePagesPayloadFields":
+        """Subfields should come from the CreateDevicePagesPayloadFields class"""
+        self._subfields.extend(subfields)
+        return self
+
+    def alias(self, alias: str) -> "CreateDevicePagesPayloadFields":
+        self._alias = alias
+        return self
+
+
 class CreateDeviceSyncPayloadFields(GraphQLField):
     """Autogenerated return type of CreateDeviceSync."""
 
@@ -9228,6 +9826,39 @@ class CreateEdgeNamePayloadFields(GraphQLField):
         return self
 
     def alias(self, alias: str) -> "CreateEdgeNamePayloadFields":
+        self._alias = alias
+        return self
+
+
+class CreateEndpointPayloadFields(GraphQLField):
+    """Autogenerated return type of CreateEndpoint."""
+
+    @classmethod
+    def endpoint(cls) -> "EndpointFields":
+        """The registered endpoint"""
+        return EndpointFields("endpoint")
+
+    @classmethod
+    def errors(cls) -> "ValidationErrorFields":
+        """Validation errors that occurred while performing the mutation"""
+        return ValidationErrorFields("errors")
+
+    secret: "CreateEndpointPayloadGraphQLField" = CreateEndpointPayloadGraphQLField(
+        "secret"
+    )
+    "The shared signing secret. Shown only in this response - store it."
+
+    def fields(
+        self,
+        *subfields: Union[
+            CreateEndpointPayloadGraphQLField, "EndpointFields", "ValidationErrorFields"
+        ],
+    ) -> "CreateEndpointPayloadFields":
+        """Subfields should come from the CreateEndpointPayloadFields class"""
+        self._subfields.extend(subfields)
+        return self
+
+    def alias(self, alias: str) -> "CreateEndpointPayloadFields":
         self._alias = alias
         return self
 
@@ -9436,36 +10067,6 @@ class CreatePitchPayloadFields(GraphQLField):
         return self
 
     def alias(self, alias: str) -> "CreatePitchPayloadFields":
-        self._alias = alias
-        return self
-
-
-class CreatePredictedSessionPayloadFields(GraphQLField):
-    """Autogenerated return type of CreatePredictedSession."""
-
-    @classmethod
-    def errors(cls) -> "ValidationErrorFields":
-        """Validation errors that occurred while performing the mutation"""
-        return ValidationErrorFields("errors")
-
-    @classmethod
-    def predicted_session(cls) -> "PredictedSessionFields":
-        """Predicted session"""
-        return PredictedSessionFields("predictedSession")
-
-    def fields(
-        self,
-        *subfields: Union[
-            CreatePredictedSessionPayloadGraphQLField,
-            "PredictedSessionFields",
-            "ValidationErrorFields",
-        ],
-    ) -> "CreatePredictedSessionPayloadFields":
-        """Subfields should come from the CreatePredictedSessionPayloadFields class"""
-        self._subfields.extend(subfields)
-        return self
-
-    def alias(self, alias: str) -> "CreatePredictedSessionPayloadFields":
         self._alias = alias
         return self
 
@@ -9964,6 +10565,42 @@ class CreateVideoRecordingPayloadFields(GraphQLField):
         return self
 
     def alias(self, alias: str) -> "CreateVideoRecordingPayloadFields":
+        self._alias = alias
+        return self
+
+
+class CreatedPageResultFields(GraphQLField):
+    """The outcome of storing one page from a createDevicePages batch"""
+
+    @classmethod
+    def errors(cls) -> "ValidationErrorFields":
+        """Why the page was not stored; empty when it was"""
+        return ValidationErrorFields("errors")
+
+    index: "CreatedPageResultGraphQLField" = CreatedPageResultGraphQLField("index")
+    "Page index on the device"
+
+    @classmethod
+    def page(cls) -> "PageFields":
+        """The created page"""
+        return PageFields("page")
+
+    rejection: "CreatedPageResultGraphQLField" = CreatedPageResultGraphQLField(
+        "rejection"
+    )
+    "Set when a retried page was already discarded, so the client should stop retrying it"
+
+    def fields(
+        self,
+        *subfields: Union[
+            CreatedPageResultGraphQLField, "PageFields", "ValidationErrorFields"
+        ],
+    ) -> "CreatedPageResultFields":
+        """Subfields should come from the CreatedPageResultFields class"""
+        self._subfields.extend(subfields)
+        return self
+
+    def alias(self, alias: str) -> "CreatedPageResultFields":
         self._alias = alias
         return self
 
@@ -10496,6 +11133,34 @@ class DeleteDecelzonesPayloadFields(GraphQLField):
         return self
 
     def alias(self, alias: str) -> "DeleteDecelzonesPayloadFields":
+        self._alias = alias
+        return self
+
+
+class DeleteEndpointPayloadFields(GraphQLField):
+    """Autogenerated return type of DeleteEndpoint."""
+
+    @classmethod
+    def endpoint(cls) -> "EndpointFields":
+        """The deleted endpoint"""
+        return EndpointFields("endpoint")
+
+    @classmethod
+    def errors(cls) -> "ValidationErrorFields":
+        """Validation errors that occurred while performing the mutation"""
+        return ValidationErrorFields("errors")
+
+    def fields(
+        self,
+        *subfields: Union[
+            DeleteEndpointPayloadGraphQLField, "EndpointFields", "ValidationErrorFields"
+        ],
+    ) -> "DeleteEndpointPayloadFields":
+        """Subfields should come from the DeleteEndpointPayloadFields class"""
+        self._subfields.extend(subfields)
+        return self
+
+    def alias(self, alias: str) -> "DeleteEndpointPayloadFields":
         self._alias = alias
         return self
 
@@ -11515,6 +12180,8 @@ class EdgeFields(GraphQLField):
         "currentOwnershipStartTime"
     )
     "When the device's current ownership started"
+    file_synced_until: "EdgeGraphQLField" = EdgeGraphQLField("fileSyncedUntil")
+    "When the latest data file synced in the edge's current ownership ended"
 
     @classmethod
     def has_session_data(cls, session_id: str) -> "EdgeGraphQLField":
@@ -11758,6 +12425,36 @@ class EndEdgeOwnershipPayloadFields(GraphQLField):
         return self
 
 
+class EndpointFields(GraphQLField):
+    """A webhook endpoint registered to receive outbound deliveries"""
+
+    active: "EndpointGraphQLField" = EndpointGraphQLField("active")
+    "Whether deliveries are currently dispatched"
+    callback_url: "EndpointGraphQLField" = EndpointGraphQLField("callbackUrl")
+    "URL we POST signed deliveries to"
+    created_at: "EndpointGraphQLField" = EndpointGraphQLField("createdAt")
+    "When the endpoint was registered"
+    delivery_health: "EndpointGraphQLField" = EndpointGraphQLField("deliveryHealth")
+    "Current delivery state of the endpoint"
+    event_types: "EndpointGraphQLField" = EndpointGraphQLField("eventTypes")
+    "Event types this endpoint subscribes to"
+    id: "EndpointGraphQLField" = EndpointGraphQLField("id")
+    "Endpoint id"
+    paused_reason: "EndpointGraphQLField" = EndpointGraphQLField("pausedReason")
+    "Why the endpoint was paused, when applicable"
+    updated_at: "EndpointGraphQLField" = EndpointGraphQLField("updatedAt")
+    "When the endpoint was last modified"
+
+    def fields(self, *subfields: EndpointGraphQLField) -> "EndpointFields":
+        """Subfields should come from the EndpointFields class"""
+        self._subfields.extend(subfields)
+        return self
+
+    def alias(self, alias: str) -> "EndpointFields":
+        self._alias = alias
+        return self
+
+
 class EventInterface(GraphQLField):
     """Common fields shared by user- and period-derived session segments"""
 
@@ -11809,6 +12506,22 @@ class EventInterface(GraphQLField):
 
     def on(self, type_name: str, *subfields: GraphQLField) -> "EventInterface":
         self._inline_fragments[type_name] = subfields
+        return self
+
+
+class EventColourFields(GraphQLField):
+    """A named colour option for a custom event type"""
+
+    hex: "EventColourGraphQLField" = EventColourGraphQLField("hex")
+    "Hex value for this colour, e.g. #2f9e8f"
+
+    def fields(self, *subfields: EventColourGraphQLField) -> "EventColourFields":
+        """Subfields should come from the EventColourFields class"""
+        self._subfields.extend(subfields)
+        return self
+
+    def alias(self, alias: str) -> "EventColourFields":
+        self._alias = alias
         return self
 
 
@@ -12725,6 +13438,26 @@ class IntMetricValueFields(GraphQLField):
         return self
 
 
+class InvitedEmailStatusFields(GraphQLField):
+    """What one email about to be invited already is in this club"""
+
+    email: "InvitedEmailStatusGraphQLField" = InvitedEmailStatusGraphQLField("email")
+    "The email as it was submitted"
+    status: "InvitedEmailStatusGraphQLField" = InvitedEmailStatusGraphQLField("status")
+    "What the email already is in this club"
+
+    def fields(
+        self, *subfields: InvitedEmailStatusGraphQLField
+    ) -> "InvitedEmailStatusFields":
+        """Subfields should come from the InvitedEmailStatusFields class"""
+        self._subfields.extend(subfields)
+        return self
+
+    def alias(self, alias: str) -> "InvitedEmailStatusFields":
+        self._alias = alias
+        return self
+
+
 class JsonMetricValueFields(GraphQLField):
     """A metric value type for JSON values"""
 
@@ -12912,6 +13645,10 @@ class MatchDefinitionFields(GraphQLField):
 
     id: "MatchDefinitionGraphQLField" = MatchDefinitionGraphQLField("id")
     "Unique identifier for this match definition"
+    length_presets: "MatchDefinitionGraphQLField" = MatchDefinitionGraphQLField(
+        "lengthPresets"
+    )
+    "Period lengths in minutes offered as presets"
     name: "MatchDefinitionGraphQLField" = MatchDefinitionGraphQLField("name")
     "Display name of the match format"
     period_break_time_minutes: "MatchDefinitionGraphQLField" = (
@@ -12927,6 +13664,16 @@ class MatchDefinitionFields(GraphQLField):
     def periods(cls) -> "PeriodFields":
         """Ordered periods that make up this match"""
         return PeriodFields("periods")
+
+    @classmethod
+    def periods_after(cls) -> "PeriodFields":
+        """Optional periods, such as extra time, that can be added after the periods, in order"""
+        return PeriodFields("periodsAfter")
+
+    @classmethod
+    def periods_before(cls) -> "PeriodFields":
+        """Optional periods, such as a warm-up, that can be added before the periods, in order"""
+        return PeriodFields("periodsBefore")
 
     def fields(
         self,
@@ -13019,6 +13766,10 @@ class MatchEventDefinitionFields(GraphQLField):
         "archived"
     )
     "Whether this event type has been archived"
+    athlete_count: "MatchEventDefinitionGraphQLField" = (
+        MatchEventDefinitionGraphQLField("athleteCount")
+    )
+    "How many athletes an event of this type takes"
     class_name: "MatchEventDefinitionGraphQLField" = MatchEventDefinitionGraphQLField(
         "className"
     )
@@ -13031,6 +13782,10 @@ class MatchEventDefinitionFields(GraphQLField):
         "group"
     )
     "Display group this event belongs to"
+    has_duration: "MatchEventDefinitionGraphQLField" = MatchEventDefinitionGraphQLField(
+        "hasDuration"
+    )
+    "Whether events of this type can span a time range rather than a single moment"
     icon_name: "MatchEventDefinitionGraphQLField" = MatchEventDefinitionGraphQLField(
         "iconName"
     )
@@ -13254,6 +14009,8 @@ class MatchSessionFields(GraphQLField):
         "dataProcessing"
     )
     "Whether the session's data is still being processed"
+    data_types: "MatchSessionGraphQLField" = MatchSessionGraphQLField("dataTypes")
+    "The kinds of data recorded during the session"
     description: "MatchSessionGraphQLField" = MatchSessionGraphQLField("description")
     "Free-text description of the session"
 
@@ -13280,11 +14037,15 @@ class MatchSessionFields(GraphQLField):
 
     @classmethod
     def event_definitions(
-        cls, *, include_archived: Optional[bool] = None
+        cls,
+        *,
+        include_archived: Optional[bool] = None,
+        include_physical: Optional[bool] = None,
     ) -> "MatchEventDefinitionFields":
         """Event types that can be recorded in this session, the club's active custom types included"""
         arguments: dict[str, dict[str, Any]] = {
-            "includeArchived": {"type": "Boolean", "value": include_archived}
+            "includeArchived": {"type": "Boolean", "value": include_archived},
+            "includePhysical": {"type": "Boolean", "value": include_physical},
         }
         cleared_arguments = {
             key: value for key, value in arguments.items() if value["value"] is not None
@@ -13559,6 +14320,12 @@ class MatchSessionFields(GraphQLField):
             "sessionParticipationsCount", arguments=cleared_arguments
         )
 
+    @classmethod
+    def session_target_template(cls) -> "TargetTemplateFields":
+        """The target template applied to the session. Null if no template is applied, or
+        if the requestor cannot view target templates"""
+        return TargetTemplateFields("sessionTargetTemplate")
+
     session_target_template_id: "MatchSessionGraphQLField" = MatchSessionGraphQLField(
         "sessionTargetTemplateId"
     )
@@ -13585,6 +14352,8 @@ class MatchSessionFields(GraphQLField):
         "startingSquadProvenance"
     )
     "Who set the starting line-up held in each participation's startingSquad"
+    status: "MatchSessionGraphQLField" = MatchSessionGraphQLField("status")
+    "Where the session is between its plan and its data. Null for a session in\nprogress that is not live, for an ended session with EDGE, video or ball data,\nand for a started session with no end time"
 
     @classmethod
     def survey_distribution(cls) -> "SurveyDistributionFields":
@@ -13648,7 +14417,7 @@ class MatchSessionFields(GraphQLField):
 
     @classmethod
     def video_annotations_url(cls) -> "VideoAnnotationsUrlFields":
-        """Signed URL for the annotations file associated with this session"""
+        """Signed URL for the annotations file of the video recording"""
         return VideoAnnotationsUrlFields("videoAnnotationsUrl")
 
     @classmethod
@@ -13666,7 +14435,7 @@ class MatchSessionFields(GraphQLField):
 
     @classmethod
     def video_stream(cls) -> "VideoStreamFields":
-        """HLS stream information for the video associated with this session"""
+        """HLS stream information for the video recording"""
         return VideoStreamFields("videoStream")
 
     @classmethod
@@ -13715,6 +14484,7 @@ class MatchSessionFields(GraphQLField):
             "SportDefinitionFields",
             "SurveyAssignmentFields",
             "SurveyDistributionFields",
+            "TargetTemplateFields",
             "UserSegmentFields",
             "VideoAnnotationsUrlFields",
             "VideoClipFields",
@@ -14547,6 +15317,10 @@ class MatchSessionAthleteMetricSetFields(GraphQLField):
         MatchSessionAthleteMetricSetGraphQLField("maxJumpHeightCm")
     )
     "Maximum jump height in centimetres"
+    max_short_dwell_speed_kph: "MatchSessionAthleteMetricSetGraphQLField" = (
+        MatchSessionAthleteMetricSetGraphQLField("maxShortDwellSpeedKph")
+    )
+    "Maximum speed held for 0.2 seconds, in kilometres per hour"
     max_speed_kph: "MatchSessionAthleteMetricSetGraphQLField" = (
         MatchSessionAthleteMetricSetGraphQLField("maxSpeedKph")
     )
@@ -14591,10 +15365,38 @@ class MatchSessionAthleteMetricSetFields(GraphQLField):
         "ninetyPercentOfRawMaxSpeedEvents"
     )
     "Number of ninety percent of raw max speed events"
+    ninety_percent_of_raw_short_dwell_max_speed_distance_m: "MatchSessionAthleteMetricSetGraphQLField" = MatchSessionAthleteMetricSetGraphQLField(
+        "ninetyPercentOfRawShortDwellMaxSpeedDistanceM"
+    )
+    "Ninety percent of raw short dwell max speed distance in metres"
+    ninety_percent_of_raw_short_dwell_max_speed_duration_s: "MatchSessionAthleteMetricSetGraphQLField" = MatchSessionAthleteMetricSetGraphQLField(
+        "ninetyPercentOfRawShortDwellMaxSpeedDurationS"
+    )
+    "Ninety percent of raw short dwell max speed duration in seconds"
+    ninety_percent_of_raw_short_dwell_max_speed_events: "MatchSessionAthleteMetricSetGraphQLField" = MatchSessionAthleteMetricSetGraphQLField(
+        "ninetyPercentOfRawShortDwellMaxSpeedEvents"
+    )
+    "Number of ninety percent of raw short dwell max speed events"
+    ninety_percent_of_short_dwell_max_speed_distance_m: "MatchSessionAthleteMetricSetGraphQLField" = MatchSessionAthleteMetricSetGraphQLField(
+        "ninetyPercentOfShortDwellMaxSpeedDistanceM"
+    )
+    "Ninety percent of short dwell max speed distance in metres"
+    ninety_percent_of_short_dwell_max_speed_duration_s: "MatchSessionAthleteMetricSetGraphQLField" = MatchSessionAthleteMetricSetGraphQLField(
+        "ninetyPercentOfShortDwellMaxSpeedDurationS"
+    )
+    "Ninety percent of short dwell max speed duration in seconds"
+    ninety_percent_of_short_dwell_max_speed_events: "MatchSessionAthleteMetricSetGraphQLField" = MatchSessionAthleteMetricSetGraphQLField(
+        "ninetyPercentOfShortDwellMaxSpeedEvents"
+    )
+    "Number of ninety percent of short dwell max speed events"
     pass_events: "MatchSessionAthleteMetricSetGraphQLField" = (
         MatchSessionAthleteMetricSetGraphQLField("passEvents")
     )
     "Number of pass events"
+    percentage_max_short_dwell_speed_kph: "MatchSessionAthleteMetricSetGraphQLField" = (
+        MatchSessionAthleteMetricSetGraphQLField("percentageMaxShortDwellSpeedKph")
+    )
+    "Percentage of personal best maximum speed held for 0.2 seconds"
     percentage_max_speed_kph: "MatchSessionAthleteMetricSetGraphQLField" = (
         MatchSessionAthleteMetricSetGraphQLField("percentageMaxSpeedKph")
     )
@@ -15609,6 +16411,10 @@ class MatchSessionAthletePeriodMetricSetFields(GraphQLField):
         MatchSessionAthletePeriodMetricSetGraphQLField("maxJumpHeightCm")
     )
     "Maximum jump height in centimetres"
+    max_short_dwell_speed_kph: "MatchSessionAthletePeriodMetricSetGraphQLField" = (
+        MatchSessionAthletePeriodMetricSetGraphQLField("maxShortDwellSpeedKph")
+    )
+    "Maximum speed held for 0.2 seconds, in kilometres per hour"
     max_speed_kph: "MatchSessionAthletePeriodMetricSetGraphQLField" = (
         MatchSessionAthletePeriodMetricSetGraphQLField("maxSpeedKph")
     )
@@ -15657,6 +16463,30 @@ class MatchSessionAthletePeriodMetricSetFields(GraphQLField):
         "ninetyPercentOfRawMaxSpeedEvents"
     )
     "Number of ninety percent of raw max speed events"
+    ninety_percent_of_raw_short_dwell_max_speed_distance_m: "MatchSessionAthletePeriodMetricSetGraphQLField" = MatchSessionAthletePeriodMetricSetGraphQLField(
+        "ninetyPercentOfRawShortDwellMaxSpeedDistanceM"
+    )
+    "Ninety percent of raw short dwell max speed distance in metres"
+    ninety_percent_of_raw_short_dwell_max_speed_duration_s: "MatchSessionAthletePeriodMetricSetGraphQLField" = MatchSessionAthletePeriodMetricSetGraphQLField(
+        "ninetyPercentOfRawShortDwellMaxSpeedDurationS"
+    )
+    "Ninety percent of raw short dwell max speed duration in seconds"
+    ninety_percent_of_raw_short_dwell_max_speed_events: "MatchSessionAthletePeriodMetricSetGraphQLField" = MatchSessionAthletePeriodMetricSetGraphQLField(
+        "ninetyPercentOfRawShortDwellMaxSpeedEvents"
+    )
+    "Number of ninety percent of raw short dwell max speed events"
+    ninety_percent_of_short_dwell_max_speed_distance_m: "MatchSessionAthletePeriodMetricSetGraphQLField" = MatchSessionAthletePeriodMetricSetGraphQLField(
+        "ninetyPercentOfShortDwellMaxSpeedDistanceM"
+    )
+    "Ninety percent of short dwell max speed distance in metres"
+    ninety_percent_of_short_dwell_max_speed_duration_s: "MatchSessionAthletePeriodMetricSetGraphQLField" = MatchSessionAthletePeriodMetricSetGraphQLField(
+        "ninetyPercentOfShortDwellMaxSpeedDurationS"
+    )
+    "Ninety percent of short dwell max speed duration in seconds"
+    ninety_percent_of_short_dwell_max_speed_events: "MatchSessionAthletePeriodMetricSetGraphQLField" = MatchSessionAthletePeriodMetricSetGraphQLField(
+        "ninetyPercentOfShortDwellMaxSpeedEvents"
+    )
+    "Number of ninety percent of short dwell max speed events"
     pass_events: "MatchSessionAthletePeriodMetricSetGraphQLField" = (
         MatchSessionAthletePeriodMetricSetGraphQLField("passEvents")
     )
@@ -15667,6 +16497,10 @@ class MatchSessionAthletePeriodMetricSetFields(GraphQLField):
         """Sprint and high-intensity movement paths for the period"""
         return PathmapFields("pathmaps")
 
+    percentage_max_short_dwell_speed_kph: "MatchSessionAthletePeriodMetricSetGraphQLField" = MatchSessionAthletePeriodMetricSetGraphQLField(
+        "percentageMaxShortDwellSpeedKph"
+    )
+    "Percentage of personal best maximum speed held for 0.2 seconds"
     percentage_max_speed_kph: "MatchSessionAthletePeriodMetricSetGraphQLField" = (
         MatchSessionAthletePeriodMetricSetGraphQLField("percentageMaxSpeedKph")
     )
@@ -16690,6 +17524,30 @@ class MatchSessionMetricSetFields(GraphQLField):
         MatchSessionMetricSetGraphQLField("avgNinetyPercentOfRawMaxSpeedEvents")
     )
     "Average number of ninety percent of raw max speed events"
+    avg_ninety_percent_of_raw_short_dwell_max_speed_distance_m: "MatchSessionMetricSetGraphQLField" = MatchSessionMetricSetGraphQLField(
+        "avgNinetyPercentOfRawShortDwellMaxSpeedDistanceM"
+    )
+    "Average ninety percent of raw short dwell max speed distance in metres"
+    avg_ninety_percent_of_raw_short_dwell_max_speed_duration_s: "MatchSessionMetricSetGraphQLField" = MatchSessionMetricSetGraphQLField(
+        "avgNinetyPercentOfRawShortDwellMaxSpeedDurationS"
+    )
+    "Average ninety percent of raw short dwell max speed duration in seconds"
+    avg_ninety_percent_of_raw_short_dwell_max_speed_events: "MatchSessionMetricSetGraphQLField" = MatchSessionMetricSetGraphQLField(
+        "avgNinetyPercentOfRawShortDwellMaxSpeedEvents"
+    )
+    "Average number of ninety percent of raw short dwell max speed events"
+    avg_ninety_percent_of_short_dwell_max_speed_distance_m: "MatchSessionMetricSetGraphQLField" = MatchSessionMetricSetGraphQLField(
+        "avgNinetyPercentOfShortDwellMaxSpeedDistanceM"
+    )
+    "Average ninety percent of short dwell max speed distance in metres"
+    avg_ninety_percent_of_short_dwell_max_speed_duration_s: "MatchSessionMetricSetGraphQLField" = MatchSessionMetricSetGraphQLField(
+        "avgNinetyPercentOfShortDwellMaxSpeedDurationS"
+    )
+    "Average ninety percent of short dwell max speed duration in seconds"
+    avg_ninety_percent_of_short_dwell_max_speed_events: "MatchSessionMetricSetGraphQLField" = MatchSessionMetricSetGraphQLField(
+        "avgNinetyPercentOfShortDwellMaxSpeedEvents"
+    )
+    "Average number of ninety percent of short dwell max speed events"
     avg_pass_distance_m: "MatchSessionMetricSetGraphQLField" = (
         MatchSessionMetricSetGraphQLField("avgPassDistanceM")
     )
@@ -17599,6 +18457,30 @@ class MatchSessionMetricSetFields(GraphQLField):
         "totalNinetyPercentOfRawMaxSpeedEvents"
     )
     "Total number of ninety percent of raw max speed events"
+    total_ninety_percent_of_raw_short_dwell_max_speed_distance_m: "MatchSessionMetricSetGraphQLField" = MatchSessionMetricSetGraphQLField(
+        "totalNinetyPercentOfRawShortDwellMaxSpeedDistanceM"
+    )
+    "Total ninety percent of raw short dwell max speed distance in metres"
+    total_ninety_percent_of_raw_short_dwell_max_speed_duration_s: "MatchSessionMetricSetGraphQLField" = MatchSessionMetricSetGraphQLField(
+        "totalNinetyPercentOfRawShortDwellMaxSpeedDurationS"
+    )
+    "Total ninety percent of raw short dwell max speed duration in seconds"
+    total_ninety_percent_of_raw_short_dwell_max_speed_events: "MatchSessionMetricSetGraphQLField" = MatchSessionMetricSetGraphQLField(
+        "totalNinetyPercentOfRawShortDwellMaxSpeedEvents"
+    )
+    "Total number of ninety percent of raw short dwell max speed events"
+    total_ninety_percent_of_short_dwell_max_speed_distance_m: "MatchSessionMetricSetGraphQLField" = MatchSessionMetricSetGraphQLField(
+        "totalNinetyPercentOfShortDwellMaxSpeedDistanceM"
+    )
+    "Total ninety percent of short dwell max speed distance in metres"
+    total_ninety_percent_of_short_dwell_max_speed_duration_s: "MatchSessionMetricSetGraphQLField" = MatchSessionMetricSetGraphQLField(
+        "totalNinetyPercentOfShortDwellMaxSpeedDurationS"
+    )
+    "Total ninety percent of short dwell max speed duration in seconds"
+    total_ninety_percent_of_short_dwell_max_speed_events: "MatchSessionMetricSetGraphQLField" = MatchSessionMetricSetGraphQLField(
+        "totalNinetyPercentOfShortDwellMaxSpeedEvents"
+    )
+    "Total number of ninety percent of short dwell max speed events"
     total_pass_events: "MatchSessionMetricSetGraphQLField" = (
         MatchSessionMetricSetGraphQLField("totalPassEvents")
     )
@@ -17730,6 +18612,11 @@ class MatchSessionParticipationFields(GraphQLField):
         """The data recordings captured for the participation"""
         return DataRecordingFields("dataRecordings")
 
+    data_types: "MatchSessionParticipationGraphQLField" = (
+        MatchSessionParticipationGraphQLField("dataTypes")
+    )
+    "The kinds of data that the EDGE of the participant recorded during the session"
+
     @classmethod
     def datafiles(cls) -> "EdgeDataFileFields":
         """The data recordings captured for the participation"""
@@ -17796,9 +18683,19 @@ class MatchSessionParticipationFields(GraphQLField):
         return MatchSessionAthleteMetricSetFields("metricSet")
 
     @classmethod
-    def participant_annotations_url(cls) -> "VideoAnnotationsUrlFields":
-        """Signed URL for this participation's annotations file on the session's video recording"""
-        return VideoAnnotationsUrlFields("participantAnnotationsUrl")
+    def participant_annotations_url(
+        cls, *, video_recording_id: Optional[str] = None
+    ) -> "VideoAnnotationsUrlFields":
+        """Signed URL for this participation's annotations file on a recording of the session"""
+        arguments: dict[str, dict[str, Any]] = {
+            "videoRecordingId": {"type": "ID", "value": video_recording_id}
+        }
+        cleared_arguments = {
+            key: value for key, value in arguments.items() if value["value"] is not None
+        }
+        return VideoAnnotationsUrlFields(
+            "participantAnnotationsUrl", arguments=cleared_arguments
+        )
 
     @classmethod
     def period_metric_sets(cls) -> "MatchSessionAthletePeriodMetricSetFields":
@@ -18799,6 +19696,10 @@ class MatchSessionParticipationPartMetricSetFields(GraphQLField):
         MatchSessionParticipationPartMetricSetGraphQLField("maxJumpHeightCm")
     )
     "Maximum jump height in centimetres"
+    max_short_dwell_speed_kph: "MatchSessionParticipationPartMetricSetGraphQLField" = (
+        MatchSessionParticipationPartMetricSetGraphQLField("maxShortDwellSpeedKph")
+    )
+    "Maximum speed held for 0.2 seconds, in kilometres per hour"
     max_speed_kph: "MatchSessionParticipationPartMetricSetGraphQLField" = (
         MatchSessionParticipationPartMetricSetGraphQLField("maxSpeedKph")
     )
@@ -18843,10 +19744,38 @@ class MatchSessionParticipationPartMetricSetFields(GraphQLField):
         "ninetyPercentOfRawMaxSpeedEvents"
     )
     "Number of ninety percent of raw max speed events"
+    ninety_percent_of_raw_short_dwell_max_speed_distance_m: "MatchSessionParticipationPartMetricSetGraphQLField" = MatchSessionParticipationPartMetricSetGraphQLField(
+        "ninetyPercentOfRawShortDwellMaxSpeedDistanceM"
+    )
+    "Ninety percent of raw short dwell max speed distance in metres"
+    ninety_percent_of_raw_short_dwell_max_speed_duration_s: "MatchSessionParticipationPartMetricSetGraphQLField" = MatchSessionParticipationPartMetricSetGraphQLField(
+        "ninetyPercentOfRawShortDwellMaxSpeedDurationS"
+    )
+    "Ninety percent of raw short dwell max speed duration in seconds"
+    ninety_percent_of_raw_short_dwell_max_speed_events: "MatchSessionParticipationPartMetricSetGraphQLField" = MatchSessionParticipationPartMetricSetGraphQLField(
+        "ninetyPercentOfRawShortDwellMaxSpeedEvents"
+    )
+    "Number of ninety percent of raw short dwell max speed events"
+    ninety_percent_of_short_dwell_max_speed_distance_m: "MatchSessionParticipationPartMetricSetGraphQLField" = MatchSessionParticipationPartMetricSetGraphQLField(
+        "ninetyPercentOfShortDwellMaxSpeedDistanceM"
+    )
+    "Ninety percent of short dwell max speed distance in metres"
+    ninety_percent_of_short_dwell_max_speed_duration_s: "MatchSessionParticipationPartMetricSetGraphQLField" = MatchSessionParticipationPartMetricSetGraphQLField(
+        "ninetyPercentOfShortDwellMaxSpeedDurationS"
+    )
+    "Ninety percent of short dwell max speed duration in seconds"
+    ninety_percent_of_short_dwell_max_speed_events: "MatchSessionParticipationPartMetricSetGraphQLField" = MatchSessionParticipationPartMetricSetGraphQLField(
+        "ninetyPercentOfShortDwellMaxSpeedEvents"
+    )
+    "Number of ninety percent of short dwell max speed events"
     pass_events: "MatchSessionParticipationPartMetricSetGraphQLField" = (
         MatchSessionParticipationPartMetricSetGraphQLField("passEvents")
     )
     "Number of pass events"
+    percentage_max_short_dwell_speed_kph: "MatchSessionParticipationPartMetricSetGraphQLField" = MatchSessionParticipationPartMetricSetGraphQLField(
+        "percentageMaxShortDwellSpeedKph"
+    )
+    "Percentage of personal best maximum speed held for 0.2 seconds"
     percentage_max_speed_kph: "MatchSessionParticipationPartMetricSetGraphQLField" = (
         MatchSessionParticipationPartMetricSetGraphQLField("percentageMaxSpeedKph")
     )
@@ -19073,6 +20002,10 @@ class MatchSessionPeriodFields(GraphQLField):
 
     name: "MatchSessionPeriodGraphQLField" = MatchSessionPeriodGraphQLField("name")
     "Name of the period"
+    period_definition_id: "MatchSessionPeriodGraphQLField" = (
+        MatchSessionPeriodGraphQLField("periodDefinitionId")
+    )
+    "Identifier of the period definition this period follows"
 
     @classmethod
     def segment_participations(cls) -> "SegmentParticipationFields":
@@ -19931,6 +20864,30 @@ class MatchSessionPeriodMetricSetFields(GraphQLField):
         "avgNinetyPercentOfRawMaxSpeedEvents"
     )
     "Average number of ninety percent of raw max speed events"
+    avg_ninety_percent_of_raw_short_dwell_max_speed_distance_m: "MatchSessionPeriodMetricSetGraphQLField" = MatchSessionPeriodMetricSetGraphQLField(
+        "avgNinetyPercentOfRawShortDwellMaxSpeedDistanceM"
+    )
+    "Average ninety percent of raw short dwell max speed distance in metres"
+    avg_ninety_percent_of_raw_short_dwell_max_speed_duration_s: "MatchSessionPeriodMetricSetGraphQLField" = MatchSessionPeriodMetricSetGraphQLField(
+        "avgNinetyPercentOfRawShortDwellMaxSpeedDurationS"
+    )
+    "Average ninety percent of raw short dwell max speed duration in seconds"
+    avg_ninety_percent_of_raw_short_dwell_max_speed_events: "MatchSessionPeriodMetricSetGraphQLField" = MatchSessionPeriodMetricSetGraphQLField(
+        "avgNinetyPercentOfRawShortDwellMaxSpeedEvents"
+    )
+    "Average number of ninety percent of raw short dwell max speed events"
+    avg_ninety_percent_of_short_dwell_max_speed_distance_m: "MatchSessionPeriodMetricSetGraphQLField" = MatchSessionPeriodMetricSetGraphQLField(
+        "avgNinetyPercentOfShortDwellMaxSpeedDistanceM"
+    )
+    "Average ninety percent of short dwell max speed distance in metres"
+    avg_ninety_percent_of_short_dwell_max_speed_duration_s: "MatchSessionPeriodMetricSetGraphQLField" = MatchSessionPeriodMetricSetGraphQLField(
+        "avgNinetyPercentOfShortDwellMaxSpeedDurationS"
+    )
+    "Average ninety percent of short dwell max speed duration in seconds"
+    avg_ninety_percent_of_short_dwell_max_speed_events: "MatchSessionPeriodMetricSetGraphQLField" = MatchSessionPeriodMetricSetGraphQLField(
+        "avgNinetyPercentOfShortDwellMaxSpeedEvents"
+    )
+    "Average number of ninety percent of short dwell max speed events"
     avg_pass_distance_m: "MatchSessionPeriodMetricSetGraphQLField" = (
         MatchSessionPeriodMetricSetGraphQLField("avgPassDistanceM")
     )
@@ -20842,6 +21799,30 @@ class MatchSessionPeriodMetricSetFields(GraphQLField):
         "totalNinetyPercentOfRawMaxSpeedEvents"
     )
     "Total number of ninety percent of raw max speed events"
+    total_ninety_percent_of_raw_short_dwell_max_speed_distance_m: "MatchSessionPeriodMetricSetGraphQLField" = MatchSessionPeriodMetricSetGraphQLField(
+        "totalNinetyPercentOfRawShortDwellMaxSpeedDistanceM"
+    )
+    "Total ninety percent of raw short dwell max speed distance in metres"
+    total_ninety_percent_of_raw_short_dwell_max_speed_duration_s: "MatchSessionPeriodMetricSetGraphQLField" = MatchSessionPeriodMetricSetGraphQLField(
+        "totalNinetyPercentOfRawShortDwellMaxSpeedDurationS"
+    )
+    "Total ninety percent of raw short dwell max speed duration in seconds"
+    total_ninety_percent_of_raw_short_dwell_max_speed_events: "MatchSessionPeriodMetricSetGraphQLField" = MatchSessionPeriodMetricSetGraphQLField(
+        "totalNinetyPercentOfRawShortDwellMaxSpeedEvents"
+    )
+    "Total number of ninety percent of raw short dwell max speed events"
+    total_ninety_percent_of_short_dwell_max_speed_distance_m: "MatchSessionPeriodMetricSetGraphQLField" = MatchSessionPeriodMetricSetGraphQLField(
+        "totalNinetyPercentOfShortDwellMaxSpeedDistanceM"
+    )
+    "Total ninety percent of short dwell max speed distance in metres"
+    total_ninety_percent_of_short_dwell_max_speed_duration_s: "MatchSessionPeriodMetricSetGraphQLField" = MatchSessionPeriodMetricSetGraphQLField(
+        "totalNinetyPercentOfShortDwellMaxSpeedDurationS"
+    )
+    "Total ninety percent of short dwell max speed duration in seconds"
+    total_ninety_percent_of_short_dwell_max_speed_events: "MatchSessionPeriodMetricSetGraphQLField" = MatchSessionPeriodMetricSetGraphQLField(
+        "totalNinetyPercentOfShortDwellMaxSpeedEvents"
+    )
+    "Total number of ninety percent of short dwell max speed events"
     total_pass_events: "MatchSessionPeriodMetricSetGraphQLField" = (
         MatchSessionPeriodMetricSetGraphQLField("totalPassEvents")
     )
@@ -21647,6 +22628,10 @@ class ParticipationsMetricsSummaryFields(GraphQLField):
         """Configured metrics for the participation summary"""
         return ConfiguredMetricsFields("configuredMetrics")
 
+    max_max_short_dwell_speed_kph: "ParticipationsMetricsSummaryGraphQLField" = (
+        ParticipationsMetricsSummaryGraphQLField("maxMaxShortDwellSpeedKph")
+    )
+    "Maximum speed held for 0.2 seconds in kph across sessions"
     max_max_speed_kph: "ParticipationsMetricsSummaryGraphQLField" = (
         ParticipationsMetricsSummaryGraphQLField("maxMaxSpeedKph")
     )
@@ -21806,11 +22791,35 @@ class PendingMemberFields(GraphQLField):
         return self
 
 
+class PeopleExtraParamsFields(GraphQLField):
+    """Extra parameters for a Person grant or revoke bulk action"""
+
+    role_name: "PeopleExtraParamsGraphQLField" = PeopleExtraParamsGraphQLField(
+        "roleName"
+    )
+    "The role granted or revoked"
+
+    def fields(
+        self, *subfields: PeopleExtraParamsGraphQLField
+    ) -> "PeopleExtraParamsFields":
+        """Subfields should come from the PeopleExtraParamsFields class"""
+        self._subfields.extend(subfields)
+        return self
+
+    def alias(self, alias: str) -> "PeopleExtraParamsFields":
+        self._alias = alias
+        return self
+
+
 class PeriodFields(GraphQLField):
     contribute_to_totals: "PeriodGraphQLField" = PeriodGraphQLField(
         "contributeToTotals"
     )
     "Whether this period counts towards match totals"
+    default_length_minutes: "PeriodGraphQLField" = PeriodGraphQLField(
+        "defaultLengthMinutes"
+    )
+    "Length in minutes of an optional period when it is first added"
     id: "PeriodGraphQLField" = PeriodGraphQLField("id")
     "Unique identifier for this period"
     name: "PeriodGraphQLField" = PeriodGraphQLField("name")
@@ -22094,6 +23103,17 @@ class PersonFields(GraphQLField):
             "matchSessionParticipations", arguments=cleared_arguments
         )
 
+    @classmethod
+    def memberships(cls, club_id: str) -> "MemberFields":
+        """The person's club-level and organisation-level memberships covering the given club"""
+        arguments: dict[str, dict[str, Any]] = {
+            "clubId": {"type": "ID!", "value": club_id}
+        }
+        cleared_arguments = {
+            key: value for key, value in arguments.items() if value["value"] is not None
+        }
+        return MemberFields("memberships", arguments=cleared_arguments)
+
     minimum_app_version: "PersonGraphQLField" = PersonGraphQLField("minimumAppVersion")
     "The minimum app version currently supported"
     name: "PersonGraphQLField" = PersonGraphQLField("name")
@@ -22112,6 +23132,8 @@ class PersonFields(GraphQLField):
         }
         return MemberFields("orgMemberships", arguments=cleared_arguments)
 
+    pending_email: "PersonGraphQLField" = PersonGraphQLField("pendingEmail")
+    "A new email address waiting to be confirmed before it replaces the person's\nemail; null when none is waiting or you do not have permission to view the email"
     player_data_staff: "PersonGraphQLField" = PersonGraphQLField("playerDataStaff")
     "Whether the person is a PlayerData staff member"
 
@@ -22122,10 +23144,15 @@ class PersonFields(GraphQLField):
 
     @classmethod
     def session_blueprints(
-        cls, *, limit: Optional[int] = None, offset: Optional[int] = None
+        cls,
+        *,
+        ended: Optional[bool] = None,
+        limit: Optional[int] = None,
+        offset: Optional[int] = None,
     ) -> "SessionBlueprintFields":
         """Session blueprints for the person used for recurring sessions"""
         arguments: dict[str, dict[str, Any]] = {
+            "ended": {"type": "Boolean", "value": ended},
             "limit": {"type": "Int", "value": limit},
             "offset": {"type": "Int", "value": offset},
         }
@@ -22134,10 +23161,18 @@ class PersonFields(GraphQLField):
         }
         return SessionBlueprintFields("sessionBlueprints", arguments=cleared_arguments)
 
-    session_blueprints_count: "PersonGraphQLField" = PersonGraphQLField(
-        "sessionBlueprintsCount"
-    )
-    "Count of session blueprints for the person"
+    @classmethod
+    def session_blueprints_count(
+        cls, *, ended: Optional[bool] = None
+    ) -> "PersonGraphQLField":
+        """Count of session blueprints for the person"""
+        arguments: dict[str, dict[str, Any]] = {
+            "ended": {"type": "Boolean", "value": ended}
+        }
+        cleared_arguments = {
+            key: value for key, value in arguments.items() if value["value"] is not None
+        }
+        return PersonGraphQLField("sessionBlueprintsCount", arguments=cleared_arguments)
 
     @classmethod
     def session_participations(
@@ -22160,6 +23195,24 @@ class PersonFields(GraphQLField):
         }
         return SessionParticipationInterface(
             "sessionParticipations", arguments=cleared_arguments
+        )
+
+    @classmethod
+    def session_participations_in_range(
+        cls, from_: Any, to: Any, *, filter_: Optional[SessionsSessionBaseFilter] = None
+    ) -> "SessionParticipationInterface":
+        """Each session participation of the person for a session that starts in the
+        range, from the earliest. The range has a maximum length of seven weeks"""
+        arguments: dict[str, dict[str, Any]] = {
+            "filter": {"type": "SessionsSessionBaseFilter", "value": filter_},
+            "from": {"type": "ISO8601DateTime!", "value": from_},
+            "to": {"type": "ISO8601DateTime!", "value": to},
+        }
+        cleared_arguments = {
+            key: value for key, value in arguments.items() if value["value"] is not None
+        }
+        return SessionParticipationInterface(
+            "sessionParticipationsInRange", arguments=cleared_arguments
         )
 
     @classmethod
@@ -22188,6 +23241,19 @@ class PersonFields(GraphQLField):
         return SessionParticipationInterface(
             "sessionParticipationsWithData", arguments=cleared_arguments
         )
+
+    @classmethod
+    def sessions_count(
+        cls, *, filter_: Optional[SessionsSessionBaseFilter] = None
+    ) -> "PersonGraphQLField":
+        """Count of the person's sessions that match the filter and that the requestor can see"""
+        arguments: dict[str, dict[str, Any]] = {
+            "filter": {"type": "SessionsSessionBaseFilter", "value": filter_}
+        }
+        cleared_arguments = {
+            key: value for key, value in arguments.items() if value["value"] is not None
+        }
+        return PersonGraphQLField("sessionsCount", arguments=cleared_arguments)
 
     @classmethod
     def settings(cls) -> "SettingsFields":
@@ -22456,6 +23522,10 @@ class PersonSessionsSummaryMetricsFields(GraphQLField):
         """Configured metrics for the participation summary"""
         return ConfiguredMetricsFields("configuredMetrics")
 
+    max_max_short_dwell_speed_kph: "PersonSessionsSummaryMetricsGraphQLField" = (
+        PersonSessionsSummaryMetricsGraphQLField("maxMaxShortDwellSpeedKph")
+    )
+    "Maximum speed held for 0.2 seconds in kph across sessions"
     max_max_speed_kph: "PersonSessionsSummaryMetricsGraphQLField" = (
         PersonSessionsSummaryMetricsGraphQLField("maxMaxSpeedKph")
     )
@@ -23942,6 +25012,36 @@ class ResendConfirmationEmailPayloadFields(GraphQLField):
         return self
 
 
+class ResendPendingEmailConfirmationPayloadFields(GraphQLField):
+    """Autogenerated return type of ResendPendingEmailConfirmation."""
+
+    @classmethod
+    def errors(cls) -> "ValidationErrorFields":
+        """Validation errors that occurred while performing the mutation"""
+        return ValidationErrorFields("errors")
+
+    @classmethod
+    def person(cls) -> "PersonFields":
+        """The person"""
+        return PersonFields("person")
+
+    def fields(
+        self,
+        *subfields: Union[
+            ResendPendingEmailConfirmationPayloadGraphQLField,
+            "PersonFields",
+            "ValidationErrorFields",
+        ],
+    ) -> "ResendPendingEmailConfirmationPayloadFields":
+        """Subfields should come from the ResendPendingEmailConfirmationPayloadFields class"""
+        self._subfields.extend(subfields)
+        return self
+
+    def alias(self, alias: str) -> "ResendPendingEmailConfirmationPayloadFields":
+        self._alias = alias
+        return self
+
+
 class ResendReportPayloadFields(GraphQLField):
     """Autogenerated return type of ResendReport."""
 
@@ -24207,6 +25307,39 @@ class RotateLiveDataKeysPayloadFields(GraphQLField):
         return self
 
 
+class RotateSecretPayloadFields(GraphQLField):
+    """Autogenerated return type of RotateSecret."""
+
+    @classmethod
+    def endpoint(cls) -> "EndpointFields":
+        """The endpoint"""
+        return EndpointFields("endpoint")
+
+    @classmethod
+    def errors(cls) -> "ValidationErrorFields":
+        """Validation errors that occurred while performing the mutation"""
+        return ValidationErrorFields("errors")
+
+    secret: "RotateSecretPayloadGraphQLField" = RotateSecretPayloadGraphQLField(
+        "secret"
+    )
+    "The new signing secret. Shown only in this response - store it."
+
+    def fields(
+        self,
+        *subfields: Union[
+            RotateSecretPayloadGraphQLField, "EndpointFields", "ValidationErrorFields"
+        ],
+    ) -> "RotateSecretPayloadFields":
+        """Subfields should come from the RotateSecretPayloadFields class"""
+        self._subfields.extend(subfields)
+        return self
+
+    def alias(self, alias: str) -> "RotateSecretPayloadFields":
+        self._alias = alias
+        return self
+
+
 class SegmentFields(GraphQLField):
     """A session segment"""
 
@@ -24219,7 +25352,8 @@ class SegmentFields(GraphQLField):
     def configured_agg_metrics(
         cls, *, requested_json_keys: Optional[list[str]] = None
     ) -> "ConfiguredAggMetricsFields":
-        """Aggregated metrics for the segment, limited to the club's configured metrics"""
+        """Aggregated metrics for the segment, limited to the club's configured metrics.
+        Null on a clip's segment unless the requester is PlayerData staff or has view_sessions"""
         arguments: dict[str, dict[str, Any]] = {
             "requestedJsonKeys": {"type": "[String!]", "value": requested_json_keys}
         }
@@ -24649,6 +25783,8 @@ class SessionInterface(GraphQLField):
 
     data_processing: "SessionGraphQLField" = SessionGraphQLField("dataProcessing")
     "Whether the session's data is still being processed"
+    data_types: "SessionGraphQLField" = SessionGraphQLField("dataTypes")
+    "The kinds of data recorded during the session"
     description: "SessionGraphQLField" = SessionGraphQLField("description")
     "Free-text description of the session"
 
@@ -24842,6 +25978,12 @@ class SessionInterface(GraphQLField):
             "sessionParticipationsCount", arguments=cleared_arguments
         )
 
+    @classmethod
+    def session_target_template(cls) -> "TargetTemplateFields":
+        """The target template applied to the session. Null if no template is applied, or
+        if the requestor cannot view target templates"""
+        return TargetTemplateFields("sessionTargetTemplate")
+
     session_target_template_id: "SessionGraphQLField" = SessionGraphQLField(
         "sessionTargetTemplateId"
     )
@@ -24859,6 +26001,8 @@ class SessionInterface(GraphQLField):
 
     start_time: "SessionGraphQLField" = SessionGraphQLField("startTime")
     "The time the session starts"
+    status: "SessionGraphQLField" = SessionGraphQLField("status")
+    "Where the session is between its plan and its data. Null for a session in\nprogress that is not live, for an ended session with EDGE, video or ball data,\nand for a started session with no end time"
 
     @classmethod
     def survey_distribution(cls) -> "SurveyDistributionFields":
@@ -24920,7 +26064,7 @@ class SessionInterface(GraphQLField):
 
     @classmethod
     def video_annotations_url(cls) -> "VideoAnnotationsUrlFields":
-        """Signed URL for the annotations file associated with this session"""
+        """Signed URL for the annotations file of the video recording"""
         return VideoAnnotationsUrlFields("videoAnnotationsUrl")
 
     @classmethod
@@ -24938,7 +26082,7 @@ class SessionInterface(GraphQLField):
 
     @classmethod
     def video_stream(cls) -> "VideoStreamFields":
-        """HLS stream information for the video associated with this session"""
+        """HLS stream information for the video recording"""
         return VideoStreamFields("videoStream")
 
     @classmethod
@@ -24977,6 +26121,7 @@ class SessionInterface(GraphQLField):
             "SettingsFields",
             "SurveyAssignmentFields",
             "SurveyDistributionFields",
+            "TargetTemplateFields",
             "UserSegmentFields",
             "VideoAnnotationsUrlFields",
             "VideoClipFields",
@@ -25481,6 +26626,11 @@ class SessionParticipationInterface(GraphQLField):
         """The data recordings captured for the participation"""
         return DataRecordingFields("dataRecordings")
 
+    data_types: "SessionParticipationGraphQLField" = SessionParticipationGraphQLField(
+        "dataTypes"
+    )
+    "The kinds of data that the EDGE of the participant recorded during the session"
+
     @classmethod
     def datafiles(cls) -> "EdgeDataFileFields":
         """The data recordings captured for the participation"""
@@ -25512,9 +26662,19 @@ class SessionParticipationInterface(GraphQLField):
         return ConfiguredMetricsFields("lastSevenDaysMetrics")
 
     @classmethod
-    def participant_annotations_url(cls) -> "VideoAnnotationsUrlFields":
-        """Signed URL for this participation's annotations file on the session's video recording"""
-        return VideoAnnotationsUrlFields("participantAnnotationsUrl")
+    def participant_annotations_url(
+        cls, *, video_recording_id: Optional[str] = None
+    ) -> "VideoAnnotationsUrlFields":
+        """Signed URL for this participation's annotations file on a recording of the session"""
+        arguments: dict[str, dict[str, Any]] = {
+            "videoRecordingId": {"type": "ID", "value": video_recording_id}
+        }
+        cleared_arguments = {
+            key: value for key, value in arguments.items() if value["value"] is not None
+        }
+        return VideoAnnotationsUrlFields(
+            "participantAnnotationsUrl", arguments=cleared_arguments
+        )
 
     @classmethod
     def personal_best_metrics(cls) -> "ConfiguredMetricsFields":
@@ -25697,6 +26857,20 @@ class SessionVideoFields(GraphQLField):
         """The video recording for the session, if one overlaps the session's time window"""
         return VideoRecordingFields("videoRecording")
 
+    @classmethod
+    def video_recordings(
+        cls, *, limit: Optional[int] = None, offset: Optional[int] = None
+    ) -> "VideoRecordingFields":
+        """Every video recording of the camera that overlaps the session's time window, in start order"""
+        arguments: dict[str, dict[str, Any]] = {
+            "limit": {"type": "Int", "value": limit},
+            "offset": {"type": "Int", "value": offset},
+        }
+        cleared_arguments = {
+            key: value for key, value in arguments.items() if value["value"] is not None
+        }
+        return VideoRecordingFields("videoRecordings", arguments=cleared_arguments)
+
     def fields(
         self,
         *subfields: Union[
@@ -25853,6 +27027,8 @@ class SettingsFields(GraphQLField):
 
     metric_version: "SettingsGraphQLField" = SettingsGraphQLField("metricVersion")
     "Current metric version of the club"
+    no_imu_syncs: "SettingsGraphQLField" = SettingsGraphQLField("noIMUSyncs")
+    "Whether EDGE syncs skip IMU data"
     opponent_names: "SettingsGraphQLField" = SettingsGraphQLField("opponentNames")
     "All previous match session opponent names"
 
@@ -26335,13 +27511,26 @@ class StoredClipFields(GraphQLField):
         """A signed URL to the annotations of the stored copy, when it has one"""
         return SignedUrlFields("annotationsUrl")
 
+    @classmethod
+    def hero_still(cls) -> "VideoThumbnailFields":
+        """A large still of the frame at the clip start, cut from the stored copy, when it has one"""
+        return VideoThumbnailFields("heroStill")
+
     status: "StoredClipGraphQLField" = StoredClipGraphQLField("status")
     "The state of the stored copy"
     stream_url: "StoredClipGraphQLField" = StoredClipGraphQLField("streamUrl")
     "The HLS manifest URL of the stored copy on the clip CDN, when it is stored"
 
+    @classmethod
+    def thumbnail(cls) -> "VideoThumbnailFields":
+        """A still frame representing this video, if one has been generated"""
+        return VideoThumbnailFields("thumbnail")
+
     def fields(
-        self, *subfields: Union[StoredClipGraphQLField, "SignedUrlFields"]
+        self,
+        *subfields: Union[
+            StoredClipGraphQLField, "SignedUrlFields", "VideoThumbnailFields"
+        ],
     ) -> "StoredClipFields":
         """Subfields should come from the StoredClipFields class"""
         self._subfields.extend(subfields)
@@ -27481,6 +28670,8 @@ class TrainingSessionFields(GraphQLField):
         "dataProcessing"
     )
     "Whether the session's data is still being processed"
+    data_types: "TrainingSessionGraphQLField" = TrainingSessionGraphQLField("dataTypes")
+    "The kinds of data recorded during the session"
     description: "TrainingSessionGraphQLField" = TrainingSessionGraphQLField(
         "description"
     )
@@ -27709,6 +28900,12 @@ class TrainingSessionFields(GraphQLField):
             "sessionParticipationsCount", arguments=cleared_arguments
         )
 
+    @classmethod
+    def session_target_template(cls) -> "TargetTemplateFields":
+        """The target template applied to the session. Null if no template is applied, or
+        if the requestor cannot view target templates"""
+        return TargetTemplateFields("sessionTargetTemplate")
+
     session_target_template_id: "TrainingSessionGraphQLField" = (
         TrainingSessionGraphQLField("sessionTargetTemplateId")
     )
@@ -27756,6 +28953,8 @@ class TrainingSessionFields(GraphQLField):
 
     start_time: "TrainingSessionGraphQLField" = TrainingSessionGraphQLField("startTime")
     "The time the session starts"
+    status: "TrainingSessionGraphQLField" = TrainingSessionGraphQLField("status")
+    "Where the session is between its plan and its data. Null for a session in\nprogress that is not live, for an ended session with EDGE, video or ball data,\nand for a started session with no end time"
 
     @classmethod
     def survey_distribution(cls) -> "SurveyDistributionFields":
@@ -27826,7 +29025,7 @@ class TrainingSessionFields(GraphQLField):
 
     @classmethod
     def video_annotations_url(cls) -> "VideoAnnotationsUrlFields":
-        """Signed URL for the annotations file associated with this session"""
+        """Signed URL for the annotations file of the video recording"""
         return VideoAnnotationsUrlFields("videoAnnotationsUrl")
 
     @classmethod
@@ -27844,7 +29043,7 @@ class TrainingSessionFields(GraphQLField):
 
     @classmethod
     def video_stream(cls) -> "VideoStreamFields":
-        """HLS stream information for the video associated with this session"""
+        """HLS stream information for the video recording"""
         return VideoStreamFields("videoStream")
 
     @classmethod
@@ -27886,6 +29085,7 @@ class TrainingSessionFields(GraphQLField):
             "SmartBallEventFields",
             "SurveyAssignmentFields",
             "SurveyDistributionFields",
+            "TargetTemplateFields",
             "TrainingSessionFields",
             "TrainingSessionMetricSetFields",
             "UserSegmentFields",
@@ -28738,6 +29938,10 @@ class TrainingSessionAthleteMetricSetFields(GraphQLField):
         TrainingSessionAthleteMetricSetGraphQLField("maxJumpHeightCm")
     )
     "Maximum jump height in centimetres"
+    max_short_dwell_speed_kph: "TrainingSessionAthleteMetricSetGraphQLField" = (
+        TrainingSessionAthleteMetricSetGraphQLField("maxShortDwellSpeedKph")
+    )
+    "Maximum speed held for 0.2 seconds, in kilometres per hour"
     max_speed_kph: "TrainingSessionAthleteMetricSetGraphQLField" = (
         TrainingSessionAthleteMetricSetGraphQLField("maxSpeedKph")
     )
@@ -28782,10 +29986,38 @@ class TrainingSessionAthleteMetricSetFields(GraphQLField):
         "ninetyPercentOfRawMaxSpeedEvents"
     )
     "Number of ninety percent of raw max speed events"
+    ninety_percent_of_raw_short_dwell_max_speed_distance_m: "TrainingSessionAthleteMetricSetGraphQLField" = TrainingSessionAthleteMetricSetGraphQLField(
+        "ninetyPercentOfRawShortDwellMaxSpeedDistanceM"
+    )
+    "Ninety percent of raw short dwell max speed distance in metres"
+    ninety_percent_of_raw_short_dwell_max_speed_duration_s: "TrainingSessionAthleteMetricSetGraphQLField" = TrainingSessionAthleteMetricSetGraphQLField(
+        "ninetyPercentOfRawShortDwellMaxSpeedDurationS"
+    )
+    "Ninety percent of raw short dwell max speed duration in seconds"
+    ninety_percent_of_raw_short_dwell_max_speed_events: "TrainingSessionAthleteMetricSetGraphQLField" = TrainingSessionAthleteMetricSetGraphQLField(
+        "ninetyPercentOfRawShortDwellMaxSpeedEvents"
+    )
+    "Number of ninety percent of raw short dwell max speed events"
+    ninety_percent_of_short_dwell_max_speed_distance_m: "TrainingSessionAthleteMetricSetGraphQLField" = TrainingSessionAthleteMetricSetGraphQLField(
+        "ninetyPercentOfShortDwellMaxSpeedDistanceM"
+    )
+    "Ninety percent of short dwell max speed distance in metres"
+    ninety_percent_of_short_dwell_max_speed_duration_s: "TrainingSessionAthleteMetricSetGraphQLField" = TrainingSessionAthleteMetricSetGraphQLField(
+        "ninetyPercentOfShortDwellMaxSpeedDurationS"
+    )
+    "Ninety percent of short dwell max speed duration in seconds"
+    ninety_percent_of_short_dwell_max_speed_events: "TrainingSessionAthleteMetricSetGraphQLField" = TrainingSessionAthleteMetricSetGraphQLField(
+        "ninetyPercentOfShortDwellMaxSpeedEvents"
+    )
+    "Number of ninety percent of short dwell max speed events"
     pass_events: "TrainingSessionAthleteMetricSetGraphQLField" = (
         TrainingSessionAthleteMetricSetGraphQLField("passEvents")
     )
     "Number of pass events"
+    percentage_max_short_dwell_speed_kph: "TrainingSessionAthleteMetricSetGraphQLField" = TrainingSessionAthleteMetricSetGraphQLField(
+        "percentageMaxShortDwellSpeedKph"
+    )
+    "Percentage of personal best maximum speed held for 0.2 seconds"
     percentage_max_speed_kph: "TrainingSessionAthleteMetricSetGraphQLField" = (
         TrainingSessionAthleteMetricSetGraphQLField("percentageMaxSpeedKph")
     )
@@ -29828,6 +31060,30 @@ class TrainingSessionMetricSetFields(GraphQLField):
         "avgNinetyPercentOfRawMaxSpeedEvents"
     )
     "Average number of ninety percent of raw max speed events"
+    avg_ninety_percent_of_raw_short_dwell_max_speed_distance_m: "TrainingSessionMetricSetGraphQLField" = TrainingSessionMetricSetGraphQLField(
+        "avgNinetyPercentOfRawShortDwellMaxSpeedDistanceM"
+    )
+    "Average ninety percent of raw short dwell max speed distance in metres"
+    avg_ninety_percent_of_raw_short_dwell_max_speed_duration_s: "TrainingSessionMetricSetGraphQLField" = TrainingSessionMetricSetGraphQLField(
+        "avgNinetyPercentOfRawShortDwellMaxSpeedDurationS"
+    )
+    "Average ninety percent of raw short dwell max speed duration in seconds"
+    avg_ninety_percent_of_raw_short_dwell_max_speed_events: "TrainingSessionMetricSetGraphQLField" = TrainingSessionMetricSetGraphQLField(
+        "avgNinetyPercentOfRawShortDwellMaxSpeedEvents"
+    )
+    "Average number of ninety percent of raw short dwell max speed events"
+    avg_ninety_percent_of_short_dwell_max_speed_distance_m: "TrainingSessionMetricSetGraphQLField" = TrainingSessionMetricSetGraphQLField(
+        "avgNinetyPercentOfShortDwellMaxSpeedDistanceM"
+    )
+    "Average ninety percent of short dwell max speed distance in metres"
+    avg_ninety_percent_of_short_dwell_max_speed_duration_s: "TrainingSessionMetricSetGraphQLField" = TrainingSessionMetricSetGraphQLField(
+        "avgNinetyPercentOfShortDwellMaxSpeedDurationS"
+    )
+    "Average ninety percent of short dwell max speed duration in seconds"
+    avg_ninety_percent_of_short_dwell_max_speed_events: "TrainingSessionMetricSetGraphQLField" = TrainingSessionMetricSetGraphQLField(
+        "avgNinetyPercentOfShortDwellMaxSpeedEvents"
+    )
+    "Average number of ninety percent of short dwell max speed events"
     avg_pass_distance_m: "TrainingSessionMetricSetGraphQLField" = (
         TrainingSessionMetricSetGraphQLField("avgPassDistanceM")
     )
@@ -30759,6 +32015,30 @@ class TrainingSessionMetricSetFields(GraphQLField):
         "totalNinetyPercentOfRawMaxSpeedEvents"
     )
     "Total number of ninety percent of raw max speed events"
+    total_ninety_percent_of_raw_short_dwell_max_speed_distance_m: "TrainingSessionMetricSetGraphQLField" = TrainingSessionMetricSetGraphQLField(
+        "totalNinetyPercentOfRawShortDwellMaxSpeedDistanceM"
+    )
+    "Total ninety percent of raw short dwell max speed distance in metres"
+    total_ninety_percent_of_raw_short_dwell_max_speed_duration_s: "TrainingSessionMetricSetGraphQLField" = TrainingSessionMetricSetGraphQLField(
+        "totalNinetyPercentOfRawShortDwellMaxSpeedDurationS"
+    )
+    "Total ninety percent of raw short dwell max speed duration in seconds"
+    total_ninety_percent_of_raw_short_dwell_max_speed_events: "TrainingSessionMetricSetGraphQLField" = TrainingSessionMetricSetGraphQLField(
+        "totalNinetyPercentOfRawShortDwellMaxSpeedEvents"
+    )
+    "Total number of ninety percent of raw short dwell max speed events"
+    total_ninety_percent_of_short_dwell_max_speed_distance_m: "TrainingSessionMetricSetGraphQLField" = TrainingSessionMetricSetGraphQLField(
+        "totalNinetyPercentOfShortDwellMaxSpeedDistanceM"
+    )
+    "Total ninety percent of short dwell max speed distance in metres"
+    total_ninety_percent_of_short_dwell_max_speed_duration_s: "TrainingSessionMetricSetGraphQLField" = TrainingSessionMetricSetGraphQLField(
+        "totalNinetyPercentOfShortDwellMaxSpeedDurationS"
+    )
+    "Total ninety percent of short dwell max speed duration in seconds"
+    total_ninety_percent_of_short_dwell_max_speed_events: "TrainingSessionMetricSetGraphQLField" = TrainingSessionMetricSetGraphQLField(
+        "totalNinetyPercentOfShortDwellMaxSpeedEvents"
+    )
+    "Total number of ninety percent of short dwell max speed events"
     total_pass_events: "TrainingSessionMetricSetGraphQLField" = (
         TrainingSessionMetricSetGraphQLField("totalPassEvents")
     )
@@ -30880,6 +32160,11 @@ class TrainingSessionParticipationFields(GraphQLField):
         """The data recordings captured for the participation"""
         return DataRecordingFields("dataRecordings")
 
+    data_types: "TrainingSessionParticipationGraphQLField" = (
+        TrainingSessionParticipationGraphQLField("dataTypes")
+    )
+    "The kinds of data that the EDGE of the participant recorded during the session"
+
     @classmethod
     def datafiles(cls) -> "EdgeDataFileFields":
         """The data recordings captured for the participation"""
@@ -30913,9 +32198,19 @@ class TrainingSessionParticipationFields(GraphQLField):
         return ConfiguredMetricsFields("lastSevenDaysMetrics")
 
     @classmethod
-    def participant_annotations_url(cls) -> "VideoAnnotationsUrlFields":
-        """Signed URL for this participation's annotations file on the session's video recording"""
-        return VideoAnnotationsUrlFields("participantAnnotationsUrl")
+    def participant_annotations_url(
+        cls, *, video_recording_id: Optional[str] = None
+    ) -> "VideoAnnotationsUrlFields":
+        """Signed URL for this participation's annotations file on a recording of the session"""
+        arguments: dict[str, dict[str, Any]] = {
+            "videoRecordingId": {"type": "ID", "value": video_recording_id}
+        }
+        cleared_arguments = {
+            key: value for key, value in arguments.items() if value["value"] is not None
+        }
+        return VideoAnnotationsUrlFields(
+            "participantAnnotationsUrl", arguments=cleared_arguments
+        )
 
     @classmethod
     def personal_best_metrics(cls) -> "ConfiguredMetricsFields":
@@ -31831,6 +33126,10 @@ class TrainingSessionSegmentAthleteMetricSetFields(GraphQLField):
         TrainingSessionSegmentAthleteMetricSetGraphQLField("maxJumpHeightCm")
     )
     "Maximum jump height in centimetres"
+    max_short_dwell_speed_kph: "TrainingSessionSegmentAthleteMetricSetGraphQLField" = (
+        TrainingSessionSegmentAthleteMetricSetGraphQLField("maxShortDwellSpeedKph")
+    )
+    "Maximum speed held for 0.2 seconds, in kilometres per hour"
     max_speed_kph: "TrainingSessionSegmentAthleteMetricSetGraphQLField" = (
         TrainingSessionSegmentAthleteMetricSetGraphQLField("maxSpeedKph")
     )
@@ -31875,10 +33174,38 @@ class TrainingSessionSegmentAthleteMetricSetFields(GraphQLField):
         "ninetyPercentOfRawMaxSpeedEvents"
     )
     "Number of ninety percent of raw max speed events"
+    ninety_percent_of_raw_short_dwell_max_speed_distance_m: "TrainingSessionSegmentAthleteMetricSetGraphQLField" = TrainingSessionSegmentAthleteMetricSetGraphQLField(
+        "ninetyPercentOfRawShortDwellMaxSpeedDistanceM"
+    )
+    "Ninety percent of raw short dwell max speed distance in metres"
+    ninety_percent_of_raw_short_dwell_max_speed_duration_s: "TrainingSessionSegmentAthleteMetricSetGraphQLField" = TrainingSessionSegmentAthleteMetricSetGraphQLField(
+        "ninetyPercentOfRawShortDwellMaxSpeedDurationS"
+    )
+    "Ninety percent of raw short dwell max speed duration in seconds"
+    ninety_percent_of_raw_short_dwell_max_speed_events: "TrainingSessionSegmentAthleteMetricSetGraphQLField" = TrainingSessionSegmentAthleteMetricSetGraphQLField(
+        "ninetyPercentOfRawShortDwellMaxSpeedEvents"
+    )
+    "Number of ninety percent of raw short dwell max speed events"
+    ninety_percent_of_short_dwell_max_speed_distance_m: "TrainingSessionSegmentAthleteMetricSetGraphQLField" = TrainingSessionSegmentAthleteMetricSetGraphQLField(
+        "ninetyPercentOfShortDwellMaxSpeedDistanceM"
+    )
+    "Ninety percent of short dwell max speed distance in metres"
+    ninety_percent_of_short_dwell_max_speed_duration_s: "TrainingSessionSegmentAthleteMetricSetGraphQLField" = TrainingSessionSegmentAthleteMetricSetGraphQLField(
+        "ninetyPercentOfShortDwellMaxSpeedDurationS"
+    )
+    "Ninety percent of short dwell max speed duration in seconds"
+    ninety_percent_of_short_dwell_max_speed_events: "TrainingSessionSegmentAthleteMetricSetGraphQLField" = TrainingSessionSegmentAthleteMetricSetGraphQLField(
+        "ninetyPercentOfShortDwellMaxSpeedEvents"
+    )
+    "Number of ninety percent of short dwell max speed events"
     pass_events: "TrainingSessionSegmentAthleteMetricSetGraphQLField" = (
         TrainingSessionSegmentAthleteMetricSetGraphQLField("passEvents")
     )
     "Number of pass events"
+    percentage_max_short_dwell_speed_kph: "TrainingSessionSegmentAthleteMetricSetGraphQLField" = TrainingSessionSegmentAthleteMetricSetGraphQLField(
+        "percentageMaxShortDwellSpeedKph"
+    )
+    "Percentage of personal best maximum speed held for 0.2 seconds"
     percentage_max_speed_kph: "TrainingSessionSegmentAthleteMetricSetGraphQLField" = (
         TrainingSessionSegmentAthleteMetricSetGraphQLField("percentageMaxSpeedKph")
     )
@@ -32867,6 +34194,30 @@ class TrainingSessionSegmentMetricSetFields(GraphQLField):
         "avgNinetyPercentOfRawMaxSpeedEvents"
     )
     "Average number of ninety percent of raw max speed events"
+    avg_ninety_percent_of_raw_short_dwell_max_speed_distance_m: "TrainingSessionSegmentMetricSetGraphQLField" = TrainingSessionSegmentMetricSetGraphQLField(
+        "avgNinetyPercentOfRawShortDwellMaxSpeedDistanceM"
+    )
+    "Average ninety percent of raw short dwell max speed distance in metres"
+    avg_ninety_percent_of_raw_short_dwell_max_speed_duration_s: "TrainingSessionSegmentMetricSetGraphQLField" = TrainingSessionSegmentMetricSetGraphQLField(
+        "avgNinetyPercentOfRawShortDwellMaxSpeedDurationS"
+    )
+    "Average ninety percent of raw short dwell max speed duration in seconds"
+    avg_ninety_percent_of_raw_short_dwell_max_speed_events: "TrainingSessionSegmentMetricSetGraphQLField" = TrainingSessionSegmentMetricSetGraphQLField(
+        "avgNinetyPercentOfRawShortDwellMaxSpeedEvents"
+    )
+    "Average number of ninety percent of raw short dwell max speed events"
+    avg_ninety_percent_of_short_dwell_max_speed_distance_m: "TrainingSessionSegmentMetricSetGraphQLField" = TrainingSessionSegmentMetricSetGraphQLField(
+        "avgNinetyPercentOfShortDwellMaxSpeedDistanceM"
+    )
+    "Average ninety percent of short dwell max speed distance in metres"
+    avg_ninety_percent_of_short_dwell_max_speed_duration_s: "TrainingSessionSegmentMetricSetGraphQLField" = TrainingSessionSegmentMetricSetGraphQLField(
+        "avgNinetyPercentOfShortDwellMaxSpeedDurationS"
+    )
+    "Average ninety percent of short dwell max speed duration in seconds"
+    avg_ninety_percent_of_short_dwell_max_speed_events: "TrainingSessionSegmentMetricSetGraphQLField" = TrainingSessionSegmentMetricSetGraphQLField(
+        "avgNinetyPercentOfShortDwellMaxSpeedEvents"
+    )
+    "Average number of ninety percent of short dwell max speed events"
     avg_pass_distance_m: "TrainingSessionSegmentMetricSetGraphQLField" = (
         TrainingSessionSegmentMetricSetGraphQLField("avgPassDistanceM")
     )
@@ -33778,6 +35129,30 @@ class TrainingSessionSegmentMetricSetFields(GraphQLField):
         "totalNinetyPercentOfRawMaxSpeedEvents"
     )
     "Total number of ninety percent of raw max speed events"
+    total_ninety_percent_of_raw_short_dwell_max_speed_distance_m: "TrainingSessionSegmentMetricSetGraphQLField" = TrainingSessionSegmentMetricSetGraphQLField(
+        "totalNinetyPercentOfRawShortDwellMaxSpeedDistanceM"
+    )
+    "Total ninety percent of raw short dwell max speed distance in metres"
+    total_ninety_percent_of_raw_short_dwell_max_speed_duration_s: "TrainingSessionSegmentMetricSetGraphQLField" = TrainingSessionSegmentMetricSetGraphQLField(
+        "totalNinetyPercentOfRawShortDwellMaxSpeedDurationS"
+    )
+    "Total ninety percent of raw short dwell max speed duration in seconds"
+    total_ninety_percent_of_raw_short_dwell_max_speed_events: "TrainingSessionSegmentMetricSetGraphQLField" = TrainingSessionSegmentMetricSetGraphQLField(
+        "totalNinetyPercentOfRawShortDwellMaxSpeedEvents"
+    )
+    "Total number of ninety percent of raw short dwell max speed events"
+    total_ninety_percent_of_short_dwell_max_speed_distance_m: "TrainingSessionSegmentMetricSetGraphQLField" = TrainingSessionSegmentMetricSetGraphQLField(
+        "totalNinetyPercentOfShortDwellMaxSpeedDistanceM"
+    )
+    "Total ninety percent of short dwell max speed distance in metres"
+    total_ninety_percent_of_short_dwell_max_speed_duration_s: "TrainingSessionSegmentMetricSetGraphQLField" = TrainingSessionSegmentMetricSetGraphQLField(
+        "totalNinetyPercentOfShortDwellMaxSpeedDurationS"
+    )
+    "Total ninety percent of short dwell max speed duration in seconds"
+    total_ninety_percent_of_short_dwell_max_speed_events: "TrainingSessionSegmentMetricSetGraphQLField" = TrainingSessionSegmentMetricSetGraphQLField(
+        "totalNinetyPercentOfShortDwellMaxSpeedEvents"
+    )
+    "Total number of ninety percent of short dwell max speed events"
     total_pass_events: "TrainingSessionSegmentMetricSetGraphQLField" = (
         TrainingSessionSegmentMetricSetGraphQLField("totalPassEvents")
     )
@@ -34291,6 +35666,34 @@ class UpdateDevicePayloadFields(GraphQLField):
         return self
 
     def alias(self, alias: str) -> "UpdateDevicePayloadFields":
+        self._alias = alias
+        return self
+
+
+class UpdateEndpointPayloadFields(GraphQLField):
+    """Autogenerated return type of UpdateEndpoint."""
+
+    @classmethod
+    def endpoint(cls) -> "EndpointFields":
+        """The updated endpoint"""
+        return EndpointFields("endpoint")
+
+    @classmethod
+    def errors(cls) -> "ValidationErrorFields":
+        """Validation errors that occurred while performing the mutation"""
+        return ValidationErrorFields("errors")
+
+    def fields(
+        self,
+        *subfields: Union[
+            UpdateEndpointPayloadGraphQLField, "EndpointFields", "ValidationErrorFields"
+        ],
+    ) -> "UpdateEndpointPayloadFields":
+        """Subfields should come from the UpdateEndpointPayloadFields class"""
+        self._subfields.extend(subfields)
+        return self
+
+    def alias(self, alias: str) -> "UpdateEndpointPayloadFields":
         self._alias = alias
         return self
 
@@ -35283,7 +36686,8 @@ class UserSegmentFields(GraphQLField):
     def configured_agg_metrics(
         cls, *, requested_json_keys: Optional[list[str]] = None
     ) -> "ConfiguredAggMetricsFields":
-        """Aggregated metrics for the segment, limited to the club's configured metrics"""
+        """Aggregated metrics for the segment, limited to the club's configured metrics.
+        Null on a clip's segment unless the requester is PlayerData staff or has view_sessions"""
         arguments: dict[str, dict[str, Any]] = {
             "requestedJsonKeys": {"type": "[String!]", "value": requested_json_keys}
         }
@@ -35448,6 +36852,16 @@ class VideoClipFields(GraphQLField):
     """A video clip"""
 
     @classmethod
+    def athletes(cls) -> "AthleteFields":
+        """The athletes in the clip that the requester may see, ordered by surname"""
+        return AthleteFields("athletes")
+
+    @classmethod
+    def can(cls) -> "ClipPermissionsFields":
+        """What the requester may do with the clip"""
+        return ClipPermissionsFields("can")
+
+    @classmethod
     def creator(cls) -> "AthleteOrStaffInterface":
         """The athlete or staff who created the clip"""
         return AthleteOrStaffInterface("creator")
@@ -35478,12 +36892,25 @@ class VideoClipFields(GraphQLField):
 
     playback_speed: "VideoClipGraphQLField" = VideoClipGraphQLField("playbackSpeed")
     "The playback speed of the clip (e.g., 1.0 for normal speed, 0.5 for half speed)"
+    recording_start_time: "VideoClipGraphQLField" = VideoClipGraphQLField(
+        "recordingStartTime"
+    )
+    "The start time of the clip in seconds from the start of the video recording that holds it, when there is one"
 
     @classmethod
-    def related_clips(cls, *, limit: Optional[int] = None) -> "VideoClipFields":
-        """Other clips in the same session that share an athlete, a tag or a match event, newest first"""
+    def related_clips(
+        cls,
+        *,
+        include_other_sessions: Optional[bool] = None,
+        limit: Optional[int] = None,
+    ) -> "VideoClipFields":
+        """Clips in the same session that share an athlete, a tag or a match event, newest first"""
         arguments: dict[str, dict[str, Any]] = {
-            "limit": {"type": "Int", "value": limit}
+            "includeOtherSessions": {
+                "type": "Boolean",
+                "value": include_other_sessions,
+            },
+            "limit": {"type": "Int", "value": limit},
         }
         cleared_arguments = {
             key: value for key, value in arguments.items() if value["value"] is not None
@@ -35494,6 +36921,11 @@ class VideoClipFields(GraphQLField):
     def segment(cls) -> "UserSegmentFields":
         """The segment holding the clip's times, athletes, tags and metrics, when it has one"""
         return UserSegmentFields("segment")
+
+    @classmethod
+    def session(cls) -> "SessionInterface":
+        """The session the clip belongs to"""
+        return SessionInterface("session")
 
     start_time: "VideoClipGraphQLField" = VideoClipGraphQLField("startTime")
     "The start time of the clip in seconds"
@@ -35526,18 +36958,27 @@ class VideoClipFields(GraphQLField):
     )
     "The participation ID of the participant being tracked in the clip"
 
+    @classmethod
+    def video_recording(cls) -> "VideoRecordingFields":
+        """The video recording that holds the start of the clip, when there is one"""
+        return VideoRecordingFields("videoRecording")
+
     def fields(
         self,
         *subfields: Union[
             VideoClipGraphQLField,
+            "AthleteFields",
             "AthleteOrStaffInterface",
+            "ClipPermissionsFields",
             "EventInterface",
+            "SessionInterface",
             "StoredClipFields",
             "TagDefinitionFields",
             "UserSegmentFields",
             "VideoClipFields",
             "VideoClipOverlayFields",
             "VideoClipTelestrationFields",
+            "VideoRecordingFields",
             "VideoThumbnailFields",
         ],
     ) -> "VideoClipFields":
@@ -35822,6 +37263,11 @@ class VideoRecordingFields(GraphQLField):
         return SignedUrlFields("trackerStateSignedUrl")
 
     @classmethod
+    def video_annotations_url(cls) -> "VideoAnnotationsUrlFields":
+        """Signed URL for the annotations file of the video recording"""
+        return VideoAnnotationsUrlFields("videoAnnotationsUrl")
+
+    @classmethod
     def video_fragments(
         cls, *, limit: Optional[int] = None, offset: Optional[int] = None
     ) -> "VideoFragmentFields":
@@ -35834,6 +37280,11 @@ class VideoRecordingFields(GraphQLField):
             key: value for key, value in arguments.items() if value["value"] is not None
         }
         return VideoFragmentFields("videoFragments", arguments=cleared_arguments)
+
+    @classmethod
+    def video_stream(cls) -> "VideoStreamFields":
+        """HLS stream information for the video recording"""
+        return VideoStreamFields("videoStream")
 
     @classmethod
     def video_variants(
@@ -35857,7 +37308,9 @@ class VideoRecordingFields(GraphQLField):
             "PoseSectionFields",
             "SessionInterface",
             "SignedUrlFields",
+            "VideoAnnotationsUrlFields",
             "VideoFragmentFields",
+            "VideoStreamFields",
             "VideoThumbnailFields",
             "VideoVariantFields",
         ],
