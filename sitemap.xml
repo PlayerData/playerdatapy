@@ -133,6 +133,14 @@
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
+         <loc>https://playerdata.github.io/playerdatapy/reference/enums/ClipGrouping/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
+         <loc>https://playerdata.github.io/playerdatapy/reference/enums/ClipSort/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
          <loc>https://playerdata.github.io/playerdatapy/reference/enums/ClipTeam/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
@@ -173,6 +181,10 @@
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
+         <loc>https://playerdata.github.io/playerdatapy/reference/enums/DeliveryHealthEnum/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
          <loc>https://playerdata.github.io/playerdatapy/reference/enums/DetectedMatchEventState/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
@@ -202,6 +214,10 @@
     </url>
     <url>
          <loc>https://playerdata.github.io/playerdatapy/reference/enums/EdgeOwnerType/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
+         <loc>https://playerdata.github.io/playerdatapy/reference/enums/EventAthleteCountEnum/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
@@ -249,6 +265,10 @@
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
+         <loc>https://playerdata.github.io/playerdatapy/reference/enums/InvitedEmailStatusEnum/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
          <loc>https://playerdata.github.io/playerdatapy/reference/enums/LabelPositionEnum/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
@@ -290,6 +310,10 @@
     </url>
     <url>
          <loc>https://playerdata.github.io/playerdatapy/reference/enums/OwnerEnum/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
+         <loc>https://playerdata.github.io/playerdatapy/reference/enums/PageRejectionEnum/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
@@ -365,6 +389,10 @@
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
+         <loc>https://playerdata.github.io/playerdatapy/reference/enums/RoleGrantActionEnum/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
          <loc>https://playerdata.github.io/playerdatapy/reference/enums/SegmentTypeFilter/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
@@ -378,6 +406,10 @@
     </url>
     <url>
          <loc>https://playerdata.github.io/playerdatapy/reference/enums/SessionParticipationWarningCodes/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
+         <loc>https://playerdata.github.io/playerdatapy/reference/enums/SessionStatusEnum/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
@@ -545,6 +577,10 @@
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
+         <loc>https://playerdata.github.io/playerdatapy/reference/fields/AcuteChronicLoadPendingAthleteFields/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
          <loc>https://playerdata.github.io/playerdatapy/reference/fields/AddAthleteGroupPayloadFields/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
@@ -621,6 +657,10 @@
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
+         <loc>https://playerdata.github.io/playerdatapy/reference/fields/AthleteGroupMembershipsExtraParamsFields/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
          <loc>https://playerdata.github.io/playerdatapy/reference/fields/AthleteLabelledAccelzonesFields/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
@@ -642,6 +682,10 @@
     </url>
     <url>
          <loc>https://playerdata.github.io/playerdatapy/reference/fields/AthleteLabelledSpeedzonesFields/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
+         <loc>https://playerdata.github.io/playerdatapy/reference/fields/AthleteLoadBandFields/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
@@ -705,6 +749,10 @@
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
+         <loc>https://playerdata.github.io/playerdatapy/reference/fields/BulkGrantOrRevokeOrganisationRolePayloadFields/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
          <loc>https://playerdata.github.io/playerdatapy/reference/fields/BulkOperationRowResultFields/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
@@ -718,6 +766,10 @@
     </url>
     <url>
          <loc>https://playerdata.github.io/playerdatapy/reference/fields/CameraOwnershipFields/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
+         <loc>https://playerdata.github.io/playerdatapy/reference/fields/CancelPendingEmailChangePayloadFields/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
@@ -738,6 +790,26 @@
     </url>
     <url>
          <loc>https://playerdata.github.io/playerdatapy/reference/fields/ClaimPersonPayloadFields/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
+         <loc>https://playerdata.github.io/playerdatapy/reference/fields/ClipGroupFields/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
+         <loc>https://playerdata.github.io/playerdatapy/reference/fields/ClipGroupPageFields/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
+         <loc>https://playerdata.github.io/playerdatapy/reference/fields/ClipLibraryFields/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
+         <loc>https://playerdata.github.io/playerdatapy/reference/fields/ClipPageFields/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
+         <loc>https://playerdata.github.io/playerdatapy/reference/fields/ClipPermissionsFields/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
@@ -837,11 +909,19 @@
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
+         <loc>https://playerdata.github.io/playerdatapy/reference/fields/CreateDevicePagesPayloadFields/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
          <loc>https://playerdata.github.io/playerdatapy/reference/fields/CreateDeviceSyncPayloadFields/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
          <loc>https://playerdata.github.io/playerdatapy/reference/fields/CreateEdgeNamePayloadFields/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
+         <loc>https://playerdata.github.io/playerdatapy/reference/fields/CreateEndpointPayloadFields/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
@@ -870,10 +950,6 @@
     </url>
     <url>
          <loc>https://playerdata.github.io/playerdatapy/reference/fields/CreatePitchPayloadFields/</loc>
-         <lastmod>2026-12-14</lastmod>
-    </url>
-    <url>
-         <loc>https://playerdata.github.io/playerdatapy/reference/fields/CreatePredictedSessionPayloadFields/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
@@ -945,6 +1021,10 @@
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
+         <loc>https://playerdata.github.io/playerdatapy/reference/fields/CreatedPageResultFields/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
          <loc>https://playerdata.github.io/playerdatapy/reference/fields/CryptoCharacteristicMismatchFields/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
@@ -1010,6 +1090,10 @@
     </url>
     <url>
          <loc>https://playerdata.github.io/playerdatapy/reference/fields/DeleteDecelzonesPayloadFields/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
+         <loc>https://playerdata.github.io/playerdatapy/reference/fields/DeleteEndpointPayloadFields/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
@@ -1181,6 +1265,14 @@
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
+         <loc>https://playerdata.github.io/playerdatapy/reference/fields/EndpointFields/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
+         <loc>https://playerdata.github.io/playerdatapy/reference/fields/EventColourFields/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
          <loc>https://playerdata.github.io/playerdatapy/reference/fields/EventInterface/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
@@ -1286,6 +1378,10 @@
     </url>
     <url>
          <loc>https://playerdata.github.io/playerdatapy/reference/fields/IntMetricValueFields/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
+         <loc>https://playerdata.github.io/playerdatapy/reference/fields/InvitedEmailStatusFields/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
@@ -1461,6 +1557,10 @@
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
+         <loc>https://playerdata.github.io/playerdatapy/reference/fields/PeopleExtraParamsFields/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
          <loc>https://playerdata.github.io/playerdatapy/reference/fields/PeriodFields/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
@@ -1633,6 +1733,10 @@
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
+         <loc>https://playerdata.github.io/playerdatapy/reference/fields/ResendPendingEmailConfirmationPayloadFields/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
          <loc>https://playerdata.github.io/playerdatapy/reference/fields/ResendReportPayloadFields/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
@@ -1666,6 +1770,10 @@
     </url>
     <url>
          <loc>https://playerdata.github.io/playerdatapy/reference/fields/RotateLiveDataKeysPayloadFields/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
+         <loc>https://playerdata.github.io/playerdatapy/reference/fields/RotateSecretPayloadFields/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
@@ -2013,6 +2121,10 @@
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
+         <loc>https://playerdata.github.io/playerdatapy/reference/fields/UpdateEndpointPayloadFields/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
          <loc>https://playerdata.github.io/playerdatapy/reference/fields/UpdateFlexibleReportChartPayloadFields/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
@@ -2249,6 +2361,10 @@
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
+         <loc>https://playerdata.github.io/playerdatapy/reference/input-types/AthleteClipsFilterInput/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
          <loc>https://playerdata.github.io/playerdatapy/reference/input-types/AthleteDecelzoneAttributes/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
@@ -2317,6 +2433,10 @@
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
+         <loc>https://playerdata.github.io/playerdatapy/reference/input-types/ClipLibraryFilterInput/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
          <loc>https://playerdata.github.io/playerdatapy/reference/input-types/ClubBaseFilter/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
@@ -2341,7 +2461,15 @@
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
+         <loc>https://playerdata.github.io/playerdatapy/reference/input-types/CreateDevicePagesInput/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
          <loc>https://playerdata.github.io/playerdatapy/reference/input-types/CreateDeviceSyncInput/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
+         <loc>https://playerdata.github.io/playerdatapy/reference/input-types/CreateEndpointAttributes/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
@@ -2350,10 +2478,6 @@
     </url>
     <url>
          <loc>https://playerdata.github.io/playerdatapy/reference/input-types/CreateImportInput/</loc>
-         <lastmod>2026-12-14</lastmod>
-    </url>
-    <url>
-         <loc>https://playerdata.github.io/playerdatapy/reference/input-types/CreatePredictedSessionAttributes/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
@@ -2386,6 +2510,10 @@
     </url>
     <url>
          <loc>https://playerdata.github.io/playerdatapy/reference/input-types/DeviceAttributes/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
+         <loc>https://playerdata.github.io/playerdatapy/reference/input-types/DevicePageUploadInput/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
@@ -2657,6 +2785,10 @@
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
+         <loc>https://playerdata.github.io/playerdatapy/reference/input-types/UpdateEndpointAttributes/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
          <loc>https://playerdata.github.io/playerdatapy/reference/input-types/UpdateFlexibleReportAttributes/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
@@ -2805,6 +2937,14 @@
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
+         <loc>https://playerdata.github.io/playerdatapy/schema/enums/ClipGrouping/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
+         <loc>https://playerdata.github.io/playerdatapy/schema/enums/ClipSort/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
          <loc>https://playerdata.github.io/playerdatapy/schema/enums/ClipTeam/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
@@ -2845,6 +2985,10 @@
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
+         <loc>https://playerdata.github.io/playerdatapy/schema/enums/DeliveryHealthEnum/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
          <loc>https://playerdata.github.io/playerdatapy/schema/enums/DetectedMatchEventState/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
@@ -2874,6 +3018,10 @@
     </url>
     <url>
          <loc>https://playerdata.github.io/playerdatapy/schema/enums/EdgeOwnerType/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
+         <loc>https://playerdata.github.io/playerdatapy/schema/enums/EventAthleteCountEnum/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
@@ -2921,6 +3069,10 @@
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
+         <loc>https://playerdata.github.io/playerdatapy/schema/enums/InvitedEmailStatusEnum/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
          <loc>https://playerdata.github.io/playerdatapy/schema/enums/LabelPositionEnum/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
@@ -2962,6 +3114,10 @@
     </url>
     <url>
          <loc>https://playerdata.github.io/playerdatapy/schema/enums/OwnerEnum/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
+         <loc>https://playerdata.github.io/playerdatapy/schema/enums/PageRejectionEnum/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
@@ -3037,6 +3193,10 @@
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
+         <loc>https://playerdata.github.io/playerdatapy/schema/enums/RoleGrantActionEnum/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
          <loc>https://playerdata.github.io/playerdatapy/schema/enums/SegmentTypeFilter/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
@@ -3050,6 +3210,10 @@
     </url>
     <url>
          <loc>https://playerdata.github.io/playerdatapy/schema/enums/SessionParticipationWarningCodes/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
+         <loc>https://playerdata.github.io/playerdatapy/schema/enums/SessionStatusEnum/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
@@ -3173,6 +3337,10 @@
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
+         <loc>https://playerdata.github.io/playerdatapy/schema/inputs/AthleteClipsFilterInput/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
          <loc>https://playerdata.github.io/playerdatapy/schema/inputs/AthleteDecelzoneAttributes/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
@@ -3241,6 +3409,10 @@
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
+         <loc>https://playerdata.github.io/playerdatapy/schema/inputs/ClipLibraryFilterInput/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
          <loc>https://playerdata.github.io/playerdatapy/schema/inputs/ClubBaseFilter/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
@@ -3265,7 +3437,15 @@
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
+         <loc>https://playerdata.github.io/playerdatapy/schema/inputs/CreateDevicePagesInput/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
          <loc>https://playerdata.github.io/playerdatapy/schema/inputs/CreateDeviceSyncInput/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
+         <loc>https://playerdata.github.io/playerdatapy/schema/inputs/CreateEndpointAttributes/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
@@ -3274,10 +3454,6 @@
     </url>
     <url>
          <loc>https://playerdata.github.io/playerdatapy/schema/inputs/CreateImportInput/</loc>
-         <lastmod>2026-12-14</lastmod>
-    </url>
-    <url>
-         <loc>https://playerdata.github.io/playerdatapy/schema/inputs/CreatePredictedSessionAttributes/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
@@ -3310,6 +3486,10 @@
     </url>
     <url>
          <loc>https://playerdata.github.io/playerdatapy/schema/inputs/DeviceAttributes/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
+         <loc>https://playerdata.github.io/playerdatapy/schema/inputs/DevicePageUploadInput/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
@@ -3581,6 +3761,10 @@
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
+         <loc>https://playerdata.github.io/playerdatapy/schema/inputs/UpdateEndpointAttributes/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
          <loc>https://playerdata.github.io/playerdatapy/schema/inputs/UpdateFlexibleReportAttributes/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
@@ -3833,6 +4017,14 @@
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
+         <loc>https://playerdata.github.io/playerdatapy/schema/mutations/bulkGrantOrRevokeOrganisationRole/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
+         <loc>https://playerdata.github.io/playerdatapy/schema/mutations/cancelPendingEmailChange/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
          <loc>https://playerdata.github.io/playerdatapy/schema/mutations/claimPerson/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
@@ -3881,6 +4073,10 @@
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
+         <loc>https://playerdata.github.io/playerdatapy/schema/mutations/createDevicePages/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
          <loc>https://playerdata.github.io/playerdatapy/schema/mutations/createDeviceSync/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
@@ -3910,10 +4106,6 @@
     </url>
     <url>
          <loc>https://playerdata.github.io/playerdatapy/schema/mutations/createPitch/</loc>
-         <lastmod>2026-12-14</lastmod>
-    </url>
-    <url>
-         <loc>https://playerdata.github.io/playerdatapy/schema/mutations/createPredictedSession/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
@@ -3981,6 +4173,10 @@
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
+         <loc>https://playerdata.github.io/playerdatapy/schema/mutations/createWebhookEndpoint/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
          <loc>https://playerdata.github.io/playerdatapy/schema/mutations/deleteCustomBaselineTargets/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
@@ -3994,6 +4190,10 @@
     </url>
     <url>
          <loc>https://playerdata.github.io/playerdatapy/schema/mutations/deleteVideoClip/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
+         <loc>https://playerdata.github.io/playerdatapy/schema/mutations/deleteWebhookEndpoint/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
@@ -4141,6 +4341,10 @@
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
+         <loc>https://playerdata.github.io/playerdatapy/schema/mutations/resendPendingEmailConfirmation/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
          <loc>https://playerdata.github.io/playerdatapy/schema/mutations/resendPendingMemberConfirmationEmail/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
@@ -4170,6 +4374,10 @@
     </url>
     <url>
          <loc>https://playerdata.github.io/playerdatapy/schema/mutations/rotateLiveDataKeys/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
+         <loc>https://playerdata.github.io/playerdatapy/schema/mutations/rotateWebhookSecret/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
@@ -4345,6 +4553,10 @@
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
+         <loc>https://playerdata.github.io/playerdatapy/schema/mutations/updateWebhookEndpoint/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
          <loc>https://playerdata.github.io/playerdatapy/schema/mutations/uploadDeviceMetaEvents/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
@@ -4394,6 +4606,10 @@
     </url>
     <url>
          <loc>https://playerdata.github.io/playerdatapy/schema/objects/AcuteChronicLoadBand/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
+         <loc>https://playerdata.github.io/playerdatapy/schema/objects/AcuteChronicLoadPendingAthlete/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
@@ -4473,6 +4689,10 @@
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
+         <loc>https://playerdata.github.io/playerdatapy/schema/objects/AthleteGroupMembershipsExtraParams/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
          <loc>https://playerdata.github.io/playerdatapy/schema/objects/AthleteLabelledAccelzones/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
@@ -4494,6 +4714,10 @@
     </url>
     <url>
          <loc>https://playerdata.github.io/playerdatapy/schema/objects/AthleteLabelledSpeedzones/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
+         <loc>https://playerdata.github.io/playerdatapy/schema/objects/AthleteLoadBand/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
@@ -4573,6 +4797,10 @@
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
+         <loc>https://playerdata.github.io/playerdatapy/schema/objects/BulkGrantOrRevokeOrganisationRolePayload/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
          <loc>https://playerdata.github.io/playerdatapy/schema/objects/BulkOperationRowResult/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
@@ -4593,6 +4821,10 @@
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
+         <loc>https://playerdata.github.io/playerdatapy/schema/objects/CancelPendingEmailChangePayload/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
          <loc>https://playerdata.github.io/playerdatapy/schema/objects/CellRange/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
@@ -4610,6 +4842,26 @@
     </url>
     <url>
          <loc>https://playerdata.github.io/playerdatapy/schema/objects/ClaimPersonPayload/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
+         <loc>https://playerdata.github.io/playerdatapy/schema/objects/ClipGroup/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
+         <loc>https://playerdata.github.io/playerdatapy/schema/objects/ClipGroupPage/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
+         <loc>https://playerdata.github.io/playerdatapy/schema/objects/ClipLibrary/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
+         <loc>https://playerdata.github.io/playerdatapy/schema/objects/ClipPage/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
+         <loc>https://playerdata.github.io/playerdatapy/schema/objects/ClipPermissions/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
@@ -4701,11 +4953,19 @@
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
+         <loc>https://playerdata.github.io/playerdatapy/schema/objects/CreateDevicePagesPayload/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
          <loc>https://playerdata.github.io/playerdatapy/schema/objects/CreateDeviceSyncPayload/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
          <loc>https://playerdata.github.io/playerdatapy/schema/objects/CreateEdgeNamePayload/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
+         <loc>https://playerdata.github.io/playerdatapy/schema/objects/CreateEndpointPayload/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
@@ -4734,10 +4994,6 @@
     </url>
     <url>
          <loc>https://playerdata.github.io/playerdatapy/schema/objects/CreatePitchPayload/</loc>
-         <lastmod>2026-12-14</lastmod>
-    </url>
-    <url>
-         <loc>https://playerdata.github.io/playerdatapy/schema/objects/CreatePredictedSessionPayload/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
@@ -4809,6 +5065,10 @@
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
+         <loc>https://playerdata.github.io/playerdatapy/schema/objects/CreatedPageResult/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
          <loc>https://playerdata.github.io/playerdatapy/schema/objects/CryptoCharacteristicMismatch/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
@@ -4870,6 +5130,10 @@
     </url>
     <url>
          <loc>https://playerdata.github.io/playerdatapy/schema/objects/DeleteDecelzonesPayload/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
+         <loc>https://playerdata.github.io/playerdatapy/schema/objects/DeleteEndpointPayload/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
@@ -5033,6 +5297,14 @@
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
+         <loc>https://playerdata.github.io/playerdatapy/schema/objects/Endpoint/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
+         <loc>https://playerdata.github.io/playerdatapy/schema/objects/EventColour/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
          <loc>https://playerdata.github.io/playerdatapy/schema/objects/ExamplePrompt/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
@@ -5134,6 +5406,10 @@
     </url>
     <url>
          <loc>https://playerdata.github.io/playerdatapy/schema/objects/IntMetricValue/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
+         <loc>https://playerdata.github.io/playerdatapy/schema/objects/InvitedEmailStatus/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
@@ -5314,6 +5590,10 @@
     </url>
     <url>
          <loc>https://playerdata.github.io/playerdatapy/schema/objects/PendingMemberCreatedSubscriptionPayload/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
+         <loc>https://playerdata.github.io/playerdatapy/schema/objects/PeopleExtraParams/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
@@ -5501,6 +5781,10 @@
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
+         <loc>https://playerdata.github.io/playerdatapy/schema/objects/ResendPendingEmailConfirmationPayload/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
          <loc>https://playerdata.github.io/playerdatapy/schema/objects/ResendReportPayload/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
@@ -5534,6 +5818,10 @@
     </url>
     <url>
          <loc>https://playerdata.github.io/playerdatapy/schema/objects/RotateLiveDataKeysPayload/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
+         <loc>https://playerdata.github.io/playerdatapy/schema/objects/RotateSecretPayload/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
@@ -5885,6 +6173,10 @@
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
+         <loc>https://playerdata.github.io/playerdatapy/schema/objects/UpdateEndpointPayload/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
          <loc>https://playerdata.github.io/playerdatapy/schema/objects/UpdateFlexibleReportChartPayload/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
@@ -6157,6 +6449,10 @@
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
+         <loc>https://playerdata.github.io/playerdatapy/schema/queries/customEventTypeColours/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
          <loc>https://playerdata.github.io/playerdatapy/schema/queries/datasets/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
@@ -6178,6 +6474,10 @@
     </url>
     <url>
          <loc>https://playerdata.github.io/playerdatapy/schema/queries/edges/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
+         <loc>https://playerdata.github.io/playerdatapy/schema/queries/enabledFeatures/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
@@ -6317,6 +6617,14 @@
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
+         <loc>https://playerdata.github.io/playerdatapy/schema/queries/videoClip/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
+         <loc>https://playerdata.github.io/playerdatapy/schema/queries/videoClipMaxDuration/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
          <loc>https://playerdata.github.io/playerdatapy/schema/queries/videoRecording/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
@@ -6326,6 +6634,10 @@
     </url>
     <url>
          <loc>https://playerdata.github.io/playerdatapy/schema/queries/videoRecordingSignedUrl/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
+         <loc>https://playerdata.github.io/playerdatapy/schema/queries/webhookEndpoints/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>

@@ -886,6 +886,16 @@
       
         
       
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
     
     
     
@@ -1278,6 +1288,20 @@
       
         
       
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
     
     
     
@@ -1336,6 +1360,46 @@
       
         
           
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
         
       
         
@@ -3101,6 +3165,16 @@
       
         
       
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
     
     
     
@@ -3159,6 +3233,22 @@
       
         
           
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
         
       
         
@@ -3895,6 +3985,9 @@
 <h3 id="dataprocessing"><code>dataProcessing</code><a class="headerlink" href="#dataprocessing" title="Permanent link">&para;</a></h3>
 <p>Whether the session's data is still being processed</p>
 <p><strong>Returns:</strong> <a href="../../scalars/Boolean/"><code>Boolean</code></a>!</p>
+<h3 id="datatypes"><code>dataTypes</code><a class="headerlink" href="#datatypes" title="Permanent link">&para;</a></h3>
+<p>The kinds of data recorded during the session</p>
+<p><strong>Returns:</strong> [<a href="../../enums/DataTypeEnum/"><code>DataTypeEnum</code></a>!]!</p>
 <h3 id="description"><code>description</code><a class="headerlink" href="#description" title="Permanent link">&para;</a></h3>
 <p>Free-text description of the session</p>
 <p><strong>Returns:</strong> <a href="../../scalars/String/"><code>String</code></a></p>
@@ -4125,6 +4218,10 @@ person's own participation when athleteId is omitted.</p>
 </tr>
 </tbody>
 </table>
+<h3 id="sessiontargettemplate"><code>sessionTargetTemplate</code><a class="headerlink" href="#sessiontargettemplate" title="Permanent link">&para;</a></h3>
+<p>The target template applied to the session. Null if no template is applied, or
+if the requestor cannot view target templates</p>
+<p><strong>Returns:</strong> <a href="../../objects/TargetTemplate/"><code>TargetTemplate</code></a></p>
 <h3 id="sessiontargettemplateid"><code>sessionTargetTemplateId</code><a class="headerlink" href="#sessiontargettemplateid" title="Permanent link">&para;</a></h3>
 <p>The ID of the target template applied to the session, or null if no template is applied</p>
 <p><strong>Returns:</strong> <a href="../../scalars/ID/"><code>ID</code></a></p>
@@ -4137,6 +4234,11 @@ person's own participation when athleteId is omitted.</p>
 <h3 id="starttime"><code>startTime</code><a class="headerlink" href="#starttime" title="Permanent link">&para;</a></h3>
 <p>The time the session starts</p>
 <p><strong>Returns:</strong> <a href="../../scalars/ISO8601DateTime/"><code>ISO8601DateTime</code></a>!</p>
+<h3 id="status"><code>status</code><a class="headerlink" href="#status" title="Permanent link">&para;</a></h3>
+<p>Where the session is between its plan and its data. Null for a session in
+progress that is not live, for an ended session with EDGE, video or ball data,
+and for a started session with no end time</p>
+<p><strong>Returns:</strong> <a href="../../enums/SessionStatusEnum/"><code>SessionStatusEnum</code></a></p>
 <h3 id="surveydistribution"><code>surveyDistribution</code><a class="headerlink" href="#surveydistribution" title="Permanent link">&para;</a></h3>
 <p>The survey distributed to the session's participants</p>
 <p><strong>Returns:</strong> <a href="../../objects/SurveyDistribution/"><code>SurveyDistribution</code></a></p>
@@ -4216,7 +4318,7 @@ instants; apply this to render or reason about the session's local clock time</p
 </tbody>
 </table>
 <h3 id="videoannotationsurl"><code>videoAnnotationsUrl</code><a class="headerlink" href="#videoannotationsurl" title="Permanent link">&para;</a></h3>
-<p>Signed URL for the annotations file associated with this session</p>
+<p>Signed URL for the annotations file of the video recording</p>
 <p><strong>Returns:</strong> <a href="../../objects/VideoAnnotationsUrl/"><code>VideoAnnotationsUrl</code></a></p>
 <h3 id="videosignedurls"><code>videoSignedUrls</code><a class="headerlink" href="#videosignedurls" title="Permanent link">&para;</a></h3>
 <p>Signed URLs for the video variants associated with this session</p>
@@ -4239,7 +4341,7 @@ instants; apply this to render or reason about the session's local clock time</p
 </tbody>
 </table>
 <h3 id="videostream"><code>videoStream</code><a class="headerlink" href="#videostream" title="Permanent link">&para;</a></h3>
-<p>HLS stream information for the video associated with this session</p>
+<p>HLS stream information for the video recording</p>
 <p><strong>Returns:</strong> <a href="../../objects/VideoStream/"><code>VideoStream</code></a></p>
 <h3 id="warnings"><code>warnings</code><a class="headerlink" href="#warnings" title="Permanent link">&para;</a></h3>
 <p>Displays warnings as to why the session does not yet have metrics</p>

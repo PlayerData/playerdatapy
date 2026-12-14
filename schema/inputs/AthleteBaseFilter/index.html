@@ -886,6 +886,16 @@
       
         
       
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
     
     
     
@@ -1278,6 +1288,20 @@
       
         
       
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
     
     
     
@@ -1336,6 +1360,46 @@
       
         
           
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
         
       
         
@@ -2662,6 +2726,16 @@
       
         
       
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
     
     
     
@@ -2875,6 +2949,34 @@
     
   
     AthleteClippedTimesInput
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../AthleteClipsFilterInput/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AthleteClipsFilterInput
   
 
     
@@ -3371,6 +3473,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../ClipLibraryFilterInput/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ClipLibraryFilterInput
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../ClubBaseFilter/" class="md-nav__link">
         
   
@@ -3539,6 +3669,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../CreateDevicePagesInput/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CreateDevicePagesInput
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../CreateDeviceSyncInput/" class="md-nav__link">
         
   
@@ -3547,6 +3705,34 @@
     
   
     CreateDeviceSyncInput
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../CreateEndpointAttributes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CreateEndpointAttributes
   
 
     
@@ -3603,34 +3789,6 @@
     
   
     CreateImportInput
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../CreatePredictedSessionAttributes/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    CreatePredictedSessionAttributes
   
 
     
@@ -3855,6 +4013,34 @@
     
   
     DeviceAttributes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DevicePageUploadInput/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DevicePageUploadInput
   
 
     
@@ -5751,6 +5937,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../UpdateEndpointAttributes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UpdateEndpointAttributes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../UpdateFlexibleReportAttributes/" class="md-nav__link">
         
   
@@ -6385,6 +6599,22 @@
       
         
       
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
     
     
     
@@ -6695,6 +6925,11 @@
 <td>Filter by archived status. Omit for active athletes only (default). null = all, true = archived only, false = active only.</td>
 </tr>
 <tr>
+<td><code>idIn</code></td>
+<td>[<a href="../../scalars/ID/"><code>ID</code></a>!]</td>
+<td>Restrict to these athlete IDs (at most 100)</td>
+</tr>
+<tr>
 <td><code>identityEmailCont</code></td>
 <td><a href="../../scalars/String/"><code>String</code></a></td>
 <td>Case-insensitive search on the linked person's login email</td>
@@ -6702,7 +6937,7 @@
 <tr>
 <td><code>personNameCont</code></td>
 <td><a href="../../scalars/String/"><code>String</code></a></td>
-<td>Case-insensitive search on athlete name (direct or linked person)</td>
+<td>Case-insensitive search on athlete name, the person's own name first. Can differ from <code>search</code> on Club.athletes when the club renames an athlete</td>
 </tr>
 <tr>
 <td><code>positionEq</code></td>

@@ -886,6 +886,16 @@
       
         
       
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
     
     
     
@@ -1278,6 +1288,20 @@
       
         
       
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
     
     
     
@@ -1336,6 +1360,46 @@
       
         
           
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
         
       
         
@@ -3101,6 +3165,16 @@
       
         
       
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
     
     
     
@@ -3159,6 +3233,22 @@
       
         
           
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
         
       
         
@@ -3687,6 +3777,9 @@
 <h3 id="datarecordings"><code>dataRecordings</code><a class="headerlink" href="#datarecordings" title="Permanent link">&para;</a></h3>
 <p>The data recordings captured for the participation</p>
 <p><strong>Returns:</strong> [<a href="../../objects/DataRecording/"><code>DataRecording</code></a>!]!</p>
+<h3 id="datatypes"><code>dataTypes</code><a class="headerlink" href="#datatypes" title="Permanent link">&para;</a></h3>
+<p>The kinds of data that the EDGE of the participant recorded during the session</p>
+<p><strong>Returns:</strong> [<a href="../../enums/DataTypeEnum/"><code>DataTypeEnum</code></a>!]!</p>
 <h3 id="datafiles"><code>datafiles</code><a class="headerlink" href="#datafiles" title="Permanent link">&para;</a></h3>
 <p>The data recordings captured for the participation</p>
 <p><strong>Returns:</strong> [<a href="../../objects/EdgeDataFile/"><code>EdgeDataFile</code></a>!]!</p>
@@ -3709,8 +3802,25 @@ acceleration load metrics, and by contributing seconds for all other metrics.
 Null when there are no such sessions</p>
 <p><strong>Returns:</strong> <a href="../../objects/ConfiguredMetrics/"><code>ConfiguredMetrics</code></a></p>
 <h3 id="participantannotationsurl"><code>participantAnnotationsUrl</code><a class="headerlink" href="#participantannotationsurl" title="Permanent link">&para;</a></h3>
-<p>Signed URL for this participation's annotations file on the session's video recording</p>
+<p>Signed URL for this participation's annotations file on a recording of the session</p>
 <p><strong>Returns:</strong> <a href="../../objects/VideoAnnotationsUrl/"><code>VideoAnnotationsUrl</code></a></p>
+<p><strong>Arguments:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>videoRecordingId</code></td>
+<td><a href="../../scalars/ID/"><code>ID</code></a></td>
+<td>The recording to read the annotations of. Defaults to the session's primary recording</td>
+</tr>
+</tbody>
+</table>
 <h3 id="personalbestmetrics"><code>personalBestMetrics</code><a class="headerlink" href="#personalbestmetrics" title="Permanent link">&para;</a></h3>
 <p>The athlete's all-time best for each configured metric, over all session types
 in the club that the viewer can see. A metric without a personal best has no value</p>
