@@ -3108,7 +3108,7 @@ class AthleteFields(GraphQLField):
     id: "AthleteGraphQLField" = AthleteGraphQLField("id")
     "Unique identifier"
     initials: "AthleteGraphQLField" = AthleteGraphQLField("initials")
-    "Initials derived from the name"
+    "Initials derived from the athlete's name"
 
     @classmethod
     def labelled_accelzones_lower_bounds_ms_2(cls) -> "AthleteLabelledAccelzonesFields":
@@ -4278,7 +4278,7 @@ class CameraFields(GraphQLField):
     hardware_version: "CameraGraphQLField" = CameraGraphQLField("hardwareVersion")
     "The hardware version of the Camera"
     id: "CameraGraphQLField" = CameraGraphQLField("id")
-    "The device's full ID"
+    "The ID of the Camera"
     owner: "DeviceOwnerUnion" = DeviceOwnerUnion("owner")
     "The owner of this device"
     serial_number: "CameraGraphQLField" = CameraGraphQLField("serialNumber")
@@ -4375,7 +4375,7 @@ class ChargebeeSubscriptionFields(GraphQLField):
     )
     "When the subscription was cancelled"
     id: "ChargebeeSubscriptionGraphQLField" = ChargebeeSubscriptionGraphQLField("id")
-    "The subscription's unique identifier"
+    "Unique identifier for the Chargebee subscription"
     subscription_portal_url: "ChargebeeSubscriptionGraphQLField" = (
         ChargebeeSubscriptionGraphQLField("subscriptionPortalUrl")
     )
@@ -11762,13 +11762,13 @@ class EventInterface(GraphQLField):
     """Common fields shared by user- and period-derived session segments"""
 
     created_at: "EventGraphQLField" = EventGraphQLField("createdAt")
-    "The time the segment was created"
+    "The time the event was created"
     end_time: "EventGraphQLField" = EventGraphQLField("endTime")
     "The time the segment ends"
     event_type_id: "EventGraphQLField" = EventGraphQLField("eventTypeId")
     "Identifier of the event type definition"
     id: "EventGraphQLField" = EventGraphQLField("id")
-    "Unique identifier for the segment"
+    "Unique identifier for the event"
     involving_team: "EventGraphQLField" = EventGraphQLField("involvingTeam")
     "Which team the event involves: our team, the opposing team, or both teams"
     match_minute: "EventGraphQLField" = EventGraphQLField("matchMinute")
@@ -11789,9 +11789,9 @@ class EventInterface(GraphQLField):
         return SportDefinitionFields("sportDefinition")
 
     start_time: "EventGraphQLField" = EventGraphQLField("startTime")
-    "The time the segment starts"
+    "When the event started"
     updated_at: "EventGraphQLField" = EventGraphQLField("updatedAt")
-    "The time the segment was last updated"
+    "The time the event was last updated"
 
     def fields(
         self,
@@ -12095,7 +12095,7 @@ class GatewayFields(GraphQLField):
     firmware_version: "GatewayGraphQLField" = GatewayGraphQLField("firmwareVersion")
     "The firmware version the Gateway is running"
     id: "GatewayGraphQLField" = GatewayGraphQLField("id")
-    "The device's full ID"
+    "The ID of the Gateway"
     owner: "DeviceOwnerUnion" = DeviceOwnerUnion("owner")
     "The owner of this device"
     serial_number: "GatewayGraphQLField" = GatewayGraphQLField("serialNumber")
@@ -12563,7 +12563,7 @@ class HubspotSubscriptionFields(GraphQLField):
     )
     "The subscription's status as last synced from Hubspot"
     id: "HubspotSubscriptionGraphQLField" = HubspotSubscriptionGraphQLField("id")
-    "The subscription's unique identifier"
+    "The id of the subscription"
     subscription_portal_url: "HubspotSubscriptionGraphQLField" = (
         HubspotSubscriptionGraphQLField("subscriptionPortalUrl")
     )
@@ -12799,7 +12799,7 @@ class ManualSubscriptionFields(GraphQLField):
     )
     "When the subscription was cancelled"
     id: "ManualSubscriptionGraphQLField" = ManualSubscriptionGraphQLField("id")
-    "The subscription's unique identifier"
+    "The id of the subscription"
     subscription_portal_url: "ManualSubscriptionGraphQLField" = (
         ManualSubscriptionGraphQLField("subscriptionPortalUrl")
     )
@@ -12948,13 +12948,13 @@ class MatchDefinitionFields(GraphQLField):
 
 class MatchEventFields(GraphQLField):
     created_at: "MatchEventGraphQLField" = MatchEventGraphQLField("createdAt")
-    "The time the segment was created"
+    "The time the event was created"
     end_time: "MatchEventGraphQLField" = MatchEventGraphQLField("endTime")
     "The time the segment ends"
     event_type_id: "MatchEventGraphQLField" = MatchEventGraphQLField("eventTypeId")
     "Identifier of the event type definition"
     id: "MatchEventGraphQLField" = MatchEventGraphQLField("id")
-    "Unique identifier for the segment"
+    "Unique identifier for the event"
     involving_team: "MatchEventGraphQLField" = MatchEventGraphQLField("involvingTeam")
     "Which team the event involves: our team, the opposing team, or both teams"
     match_event_type_id: "MatchEventGraphQLField" = MatchEventGraphQLField(
@@ -12992,9 +12992,9 @@ class MatchEventFields(GraphQLField):
         return SportDefinitionFields("sportDefinition")
 
     start_time: "MatchEventGraphQLField" = MatchEventGraphQLField("startTime")
-    "The time the segment starts"
+    "When the event started"
     updated_at: "MatchEventGraphQLField" = MatchEventGraphQLField("updatedAt")
-    "The time the segment was last updated"
+    "The time the event was last updated"
 
     def fields(
         self,
@@ -13303,7 +13303,7 @@ class MatchSessionFields(GraphQLField):
     )
     "Whether the current user has a survey to answer for the session"
     id: "MatchSessionGraphQLField" = MatchSessionGraphQLField("id")
-    "Unique identifier for the timeline item"
+    "Unique identifier for the session"
     is_live_session: "MatchSessionGraphQLField" = MatchSessionGraphQLField(
         "isLiveSession"
     )
@@ -13530,8 +13530,8 @@ class MatchSessionFields(GraphQLField):
         limit: Optional[int] = None,
         offset: Optional[int] = None,
         with_data: Optional[bool] = None,
-    ) -> "SessionParticipationInterface":
-        """The athletes participating in the session"""
+    ) -> "MatchSessionParticipationFields":
+        """Athlete participations in the match session"""
         arguments: dict[str, dict[str, Any]] = {
             "limit": {"type": "Int", "value": limit},
             "offset": {"type": "Int", "value": offset},
@@ -13540,7 +13540,7 @@ class MatchSessionFields(GraphQLField):
         cleared_arguments = {
             key: value for key, value in arguments.items() if value["value"] is not None
         }
-        return SessionParticipationInterface(
+        return MatchSessionParticipationFields(
             "sessionParticipations", arguments=cleared_arguments
         )
 
@@ -13696,6 +13696,7 @@ class MatchSessionFields(GraphQLField):
             "MatchEventFields",
             "MatchSessionFields",
             "MatchSessionMetricSetFields",
+            "MatchSessionParticipationFields",
             "MatchSessionPeriodFields",
             "MetricExplanationsFields",
             "PitchCoordinateSetFields",
@@ -15706,11 +15707,11 @@ class MatchSessionAthletePeriodMetricSetFields(GraphQLField):
     sampled_acceleration_magnitude_over_time: "MatchSessionAthletePeriodMetricSetGraphQLField" = MatchSessionAthletePeriodMetricSetGraphQLField(
         "sampledAccelerationMagnitudeOverTime"
     )
-    "Sampled acceleration magnitude over time"
+    "Deprecated: sampled acceleration magnitude over time"
     sampled_speed_kph_over_time: "MatchSessionAthletePeriodMetricSetGraphQLField" = (
         MatchSessionAthletePeriodMetricSetGraphQLField("sampledSpeedKphOverTime")
     )
-    "Sampled speed in kilometres per hour over time"
+    "Deprecated: sampled speed in kilometres per hour over time"
     short_pass_events: "MatchSessionAthletePeriodMetricSetGraphQLField" = (
         MatchSessionAthletePeriodMetricSetGraphQLField("shortPassEvents")
     )
@@ -19043,7 +19044,7 @@ class MatchSessionPeriodFields(GraphQLField):
     end_time: "MatchSessionPeriodGraphQLField" = MatchSessionPeriodGraphQLField(
         "endTime"
     )
-    "The time the segment ends"
+    "When the period ended"
     id: "MatchSessionPeriodGraphQLField" = MatchSessionPeriodGraphQLField("id")
     "Unique identifier for the segment"
 
@@ -19082,7 +19083,7 @@ class MatchSessionPeriodFields(GraphQLField):
     start_time: "MatchSessionPeriodGraphQLField" = MatchSessionPeriodGraphQLField(
         "startTime"
     )
-    "The time the segment starts"
+    "When the period started"
     updated_at: "MatchSessionPeriodGraphQLField" = MatchSessionPeriodGraphQLField(
         "updatedAt"
     )
@@ -22706,15 +22707,15 @@ class PhaseMatchEventFields(GraphQLField):
     """A phase-of-play event detected in a match session, spanning an interval"""
 
     created_at: "PhaseMatchEventGraphQLField" = PhaseMatchEventGraphQLField("createdAt")
-    "The time the segment was created"
+    "The time the event was created"
     end_time: "PhaseMatchEventGraphQLField" = PhaseMatchEventGraphQLField("endTime")
-    "The time the segment ends"
+    "When the phase ended"
     event_type_id: "PhaseMatchEventGraphQLField" = PhaseMatchEventGraphQLField(
         "eventTypeId"
     )
     "Identifier of the event type definition"
     id: "PhaseMatchEventGraphQLField" = PhaseMatchEventGraphQLField("id")
-    "Unique identifier for the segment"
+    "Unique identifier for the event"
     involving_team: "PhaseMatchEventGraphQLField" = PhaseMatchEventGraphQLField(
         "involvingTeam"
     )
@@ -22741,9 +22742,9 @@ class PhaseMatchEventFields(GraphQLField):
         return SportDefinitionFields("sportDefinition")
 
     start_time: "PhaseMatchEventGraphQLField" = PhaseMatchEventGraphQLField("startTime")
-    "The time the segment starts"
+    "When the event started"
     updated_at: "PhaseMatchEventGraphQLField" = PhaseMatchEventGraphQLField("updatedAt")
-    "The time the segment was last updated"
+    "The time the event was last updated"
 
     def fields(
         self,
@@ -24253,9 +24254,20 @@ class SegmentFields(GraphQLField):
         )
 
     @classmethod
-    def segment_participations(cls) -> "SegmentParticipationFields":
-        """Athlete participations within this segment"""
-        return SegmentParticipationFields("segmentParticipations")
+    def segment_participations(
+        cls, *, limit: Optional[int] = None, offset: Optional[int] = None
+    ) -> "SegmentParticipationFields":
+        """The segment participations"""
+        arguments: dict[str, dict[str, Any]] = {
+            "limit": {"type": "Int", "value": limit},
+            "offset": {"type": "Int", "value": offset},
+        }
+        cleared_arguments = {
+            key: value for key, value in arguments.items() if value["value"] is not None
+        }
+        return SegmentParticipationFields(
+            "segmentParticipations", arguments=cleared_arguments
+        )
 
     @classmethod
     def session(cls) -> "SessionInterface":
@@ -26358,7 +26370,7 @@ class StripeSubscriptionFields(GraphQLField):
     )
     "When the subscription was cancelled"
     id: "StripeSubscriptionGraphQLField" = StripeSubscriptionGraphQLField("id")
-    "The subscription's unique identifier"
+    "Unique identifier for the Stripe subscription"
     status: "StripeSubscriptionGraphQLField" = StripeSubscriptionGraphQLField("status")
     "Current status of the subscription"
     stripe_product_name: "StripeSubscriptionGraphQLField" = (
@@ -26499,7 +26511,7 @@ class SurveyAssignmentFields(GraphQLField):
     )
     "When the survey was distributed to the athlete"
     id: "SurveyAssignmentGraphQLField" = SurveyAssignmentGraphQLField("id")
-    "Unique identifier for the timeline item"
+    "The unique identifier for the survey assignment"
 
     @classmethod
     def survey(cls) -> "SurveyFields":
@@ -26568,7 +26580,7 @@ class SurveyDistributionFields(GraphQLField):
     )
     "When the survey is distributed to athletes"
     id: "SurveyDistributionGraphQLField" = SurveyDistributionGraphQLField("id")
-    "Unique identifier for the timeline item"
+    "The unique identifier for the survey distribution"
 
     @classmethod
     def session(cls) -> "SessionInterface":
@@ -27508,7 +27520,7 @@ class TrainingSessionFields(GraphQLField):
     )
     "Whether the current user has a survey to answer for the session"
     id: "TrainingSessionGraphQLField" = TrainingSessionGraphQLField("id")
-    "Unique identifier for the timeline item"
+    "Unique identifier for the session"
     is_live_session: "TrainingSessionGraphQLField" = TrainingSessionGraphQLField(
         "isLiveSession"
     )
@@ -27680,8 +27692,8 @@ class TrainingSessionFields(GraphQLField):
         limit: Optional[int] = None,
         offset: Optional[int] = None,
         with_data: Optional[bool] = None,
-    ) -> "SessionParticipationInterface":
-        """The athletes participating in the session"""
+    ) -> "TrainingSessionParticipationFields":
+        """The athletes participating in the training session"""
         arguments: dict[str, dict[str, Any]] = {
             "limit": {"type": "Int", "value": limit},
             "offset": {"type": "Int", "value": offset},
@@ -27690,7 +27702,7 @@ class TrainingSessionFields(GraphQLField):
         cleared_arguments = {
             key: value for key, value in arguments.items() if value["value"] is not None
         }
-        return SessionParticipationInterface(
+        return TrainingSessionParticipationFields(
             "sessionParticipations", arguments=cleared_arguments
         )
 
@@ -27888,6 +27900,7 @@ class TrainingSessionFields(GraphQLField):
             "SurveyDistributionFields",
             "TrainingSessionFields",
             "TrainingSessionMetricSetFields",
+            "TrainingSessionParticipationFields",
             "UserSegmentFields",
             "VideoAnnotationsUrlFields",
             "VideoClipFields",
@@ -31918,11 +31931,11 @@ class TrainingSessionSegmentAthleteMetricSetFields(GraphQLField):
     sampled_acceleration_magnitude_over_time: "TrainingSessionSegmentAthleteMetricSetGraphQLField" = TrainingSessionSegmentAthleteMetricSetGraphQLField(
         "sampledAccelerationMagnitudeOverTime"
     )
-    "Sampled acceleration magnitude over time"
+    "Deprecated: sampled acceleration magnitude over time"
     sampled_speed_kph_over_time: "TrainingSessionSegmentAthleteMetricSetGraphQLField" = TrainingSessionSegmentAthleteMetricSetGraphQLField(
         "sampledSpeedKphOverTime"
     )
-    "Sampled speed in kilometres per hour over time"
+    "Deprecated: sampled speed in kilometres per hour over time"
     short_pass_events: "TrainingSessionSegmentAthleteMetricSetGraphQLField" = (
         TrainingSessionSegmentAthleteMetricSetGraphQLField("shortPassEvents")
     )
@@ -35317,9 +35330,20 @@ class UserSegmentFields(GraphQLField):
         )
 
     @classmethod
-    def segment_participations(cls) -> "SegmentParticipationFields":
-        """Athlete participations within this segment"""
-        return SegmentParticipationFields("segmentParticipations")
+    def segment_participations(
+        cls, *, limit: Optional[int] = None, offset: Optional[int] = None
+    ) -> "SegmentParticipationFields":
+        """The segment participations"""
+        arguments: dict[str, dict[str, Any]] = {
+            "limit": {"type": "Int", "value": limit},
+            "offset": {"type": "Int", "value": offset},
+        }
+        cleared_arguments = {
+            key: value for key, value in arguments.items() if value["value"] is not None
+        }
+        return SegmentParticipationFields(
+            "segmentParticipations", arguments=cleared_arguments
+        )
 
     start_time: "UserSegmentGraphQLField" = UserSegmentGraphQLField("startTime")
     "The time the segment starts"
