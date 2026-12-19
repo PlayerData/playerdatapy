@@ -837,6 +837,16 @@ type AggregatedSessionMetricSet implements CommonAggregatedMetrics {
   avgClubZoneTwoPlusDecelerationEvents: Float
 
   """
+  Average coefficient of effort
+  """
+  avgCoefficientOfEffort: Float
+
+  """
+  Average coefficient of effort per minute
+  """
+  avgCoefficientOfEffortPerMinute: Float
+
+  """
   Average number of deceleration events
   """
   avgDecelerationEvents: Float
@@ -855,6 +865,11 @@ type AggregatedSessionMetricSet implements CommonAggregatedMetrics {
   Average number of dive events
   """
   avgDiveEvents: Float
+
+  """
+  Average distance above eighty five percent of max speed in metres
+  """
+  avgEightyFivePercentOfMaxSpeedDistanceM: Float
 
   """
   Average explosive distance in metres
@@ -910,6 +925,11 @@ type AggregatedSessionMetricSet implements CommonAggregatedMetrics {
   Average number of high metabolic load events
   """
   avgHighMetabolicLoadEvents: Float
+
+  """
+  Average distance above 20 W/kg metabolic power in metres
+  """
+  avgHighMetabolicPowerTwentyDistanceM: Float
 
   """
   Average high speed run distance in metres
@@ -1492,6 +1512,11 @@ type AggregatedSessionMetricSet implements CommonAggregatedMetrics {
   avgRightLowDiveEvents: Float
 
   """
+  Average distance above seventy percent of max speed in metres
+  """
+  avgSeventyPercentOfMaxSpeedDistanceM: Float
+
+  """
   Average number of short pass events
   """
   avgShortPassEvents: Float
@@ -2032,6 +2057,11 @@ type AggregatedSessionMetricSet implements CommonAggregatedMetrics {
   totalClubZoneTwoPlusDecelerationEvents: Int
 
   """
+  Total coefficient of effort
+  """
+  totalCoefficientOfEffort: Float
+
+  """
   Total number of deceleration events
   """
   totalDecelerationEvents: Float
@@ -2045,6 +2075,11 @@ type AggregatedSessionMetricSet implements CommonAggregatedMetrics {
   Total number of dive events
   """
   totalDiveEvents: Int
+
+  """
+  Total distance above eighty five percent of max speed in metres
+  """
+  totalEightyFivePercentOfMaxSpeedDistanceM: Float
 
   """
   Total explosive distance in metres
@@ -2090,6 +2125,11 @@ type AggregatedSessionMetricSet implements CommonAggregatedMetrics {
   Total number of high metabolic load events
   """
   totalHighMetabolicLoadEvents: Int
+
+  """
+  Total distance above 20 W/kg metabolic power in metres
+  """
+  totalHighMetabolicPowerTwentyDistanceM: Float
 
   """
   Total high speed run distance in metres
@@ -2630,6 +2670,11 @@ type AggregatedSessionMetricSet implements CommonAggregatedMetrics {
   Total number of right low dive events
   """
   totalRightLowDiveEvents: Int
+
+  """
+  Total distance above seventy percent of max speed in metres
+  """
+  totalSeventyPercentOfMaxSpeedDistanceM: Float
 
   """
   Total number of short pass events
@@ -4573,6 +4618,11 @@ type BulkAthleteImportSubscriptionPayload {
 A single athlete row for bulk import
 """
 input BulkAthleteRowInput {
+  """
+  Groups that the athlete joins when this row creates it
+  """
+  athleteGroupIds: [ID!]
+
   """
   The athlete's date of birth
   """
@@ -6911,6 +6961,16 @@ interface CommonAggregatedMetrics {
   avgClubZoneTwoPlusDecelerationEvents: Float
 
   """
+  Average coefficient of effort
+  """
+  avgCoefficientOfEffort: Float
+
+  """
+  Average coefficient of effort per minute
+  """
+  avgCoefficientOfEffortPerMinute: Float
+
+  """
   Average number of deceleration events
   """
   avgDecelerationEvents: Float
@@ -6929,6 +6989,11 @@ interface CommonAggregatedMetrics {
   Average number of dive events
   """
   avgDiveEvents: Float
+
+  """
+  Average distance above eighty five percent of max speed in metres
+  """
+  avgEightyFivePercentOfMaxSpeedDistanceM: Float
 
   """
   Average explosive distance in metres
@@ -6984,6 +7049,11 @@ interface CommonAggregatedMetrics {
   Average number of high metabolic load events
   """
   avgHighMetabolicLoadEvents: Float
+
+  """
+  Average distance above 20 W/kg metabolic power in metres
+  """
+  avgHighMetabolicPowerTwentyDistanceM: Float
 
   """
   Average high speed run distance in metres
@@ -7566,6 +7636,11 @@ interface CommonAggregatedMetrics {
   avgRightLowDiveEvents: Float
 
   """
+  Average distance above seventy percent of max speed in metres
+  """
+  avgSeventyPercentOfMaxSpeedDistanceM: Float
+
+  """
   Average number of short pass events
   """
   avgShortPassEvents: Float
@@ -8106,6 +8181,11 @@ interface CommonAggregatedMetrics {
   totalClubZoneTwoPlusDecelerationEvents: Int
 
   """
+  Total coefficient of effort
+  """
+  totalCoefficientOfEffort: Float
+
+  """
   Total number of deceleration events
   """
   totalDecelerationEvents: Float
@@ -8119,6 +8199,11 @@ interface CommonAggregatedMetrics {
   Total number of dive events
   """
   totalDiveEvents: Int
+
+  """
+  Total distance above eighty five percent of max speed in metres
+  """
+  totalEightyFivePercentOfMaxSpeedDistanceM: Float
 
   """
   Total explosive distance in metres
@@ -8164,6 +8249,11 @@ interface CommonAggregatedMetrics {
   Total number of high metabolic load events
   """
   totalHighMetabolicLoadEvents: Int
+
+  """
+  Total distance above 20 W/kg metabolic power in metres
+  """
+  totalHighMetabolicPowerTwentyDistanceM: Float
 
   """
   Total high speed run distance in metres
@@ -8706,6 +8796,11 @@ interface CommonAggregatedMetrics {
   totalRightLowDiveEvents: Int
 
   """
+  Total distance above seventy percent of max speed in metres
+  """
+  totalSeventyPercentOfMaxSpeedDistanceM: Float
+
+  """
   Total number of short pass events
   """
   totalShortPassEvents: Int
@@ -9233,6 +9328,16 @@ interface CommonAthleteMetrics {
   clubZoneTwoPlusDecelerationEvents: Int
 
   """
+  Coefficient of effort
+  """
+  coefficientOfEffort: Float
+
+  """
+  Coefficient of effort per minute
+  """
+  coefficientOfEffortPerMinute: Float
+
+  """
   Time ranges of data contributing to the metric set
   """
   contributingDataTimes: [TimeRangeData!]
@@ -9256,6 +9361,11 @@ interface CommonAthleteMetrics {
   Number of dive events
   """
   diveEvents: Int
+
+  """
+  Distance above eighty five percent of max speed in metres
+  """
+  eightyFivePercentOfMaxSpeedDistanceM: Float
 
   """
   Explosive distance in metres
@@ -9301,6 +9411,11 @@ interface CommonAthleteMetrics {
   Number of high metabolic load events
   """
   highMetabolicLoadEvents: Int
+
+  """
+  Distance above 20 W/kg metabolic power in metres
+  """
+  highMetabolicPowerTwentyDistanceM: Float
 
   """
   High speed run distance in metres
@@ -9931,6 +10046,11 @@ interface CommonAthleteMetrics {
   Sampled speed in kilometres per hour over time
   """
   sampledSpeedKphOverTime: [TimeValue!]!
+
+  """
+  Distance above seventy percent of max speed in metres
+  """
+  seventyPercentOfMaxSpeedDistanceM: Float
 
   """
   Number of short pass events
@@ -12375,6 +12495,21 @@ type DuplicateSurveyPayload {
 }
 
 """
+Autogenerated return type of DuplicateVideoClip.
+"""
+type DuplicateVideoClipPayload {
+  """
+  Validation errors that occurred while performing the mutation
+  """
+  errors: [ValidationError!]!
+
+  """
+  The new copy of the video clip
+  """
+  videoClip: VideoClip
+}
+
+"""
 An Edge device
 """
 type Edge implements DeviceInterface {
@@ -12738,6 +12873,86 @@ type EventColour {
 }
 
 """
+Minimum dwell times (in ms) before an event is registered, per metric family
+"""
+type EventDwellMs {
+  """
+  Dwell above an acceleration zone before a GPS acceleration event, in ms
+  """
+  accelerationMs: Int!
+
+  """
+  Dwell above a deceleration zone before a GPS deceleration event, in ms
+  """
+  decelerationMs: Int!
+
+  """
+  Dwell above an IMU acceleration zone before an acceleration event, in ms
+  """
+  imuAccelerationMs: Int!
+
+  """
+  Dwell above an IMU deceleration zone before a deceleration event, in ms
+  """
+  imuDecelerationMs: Int!
+
+  """
+  Rolling window used for the max speed metric, in ms
+  """
+  maxSpeedMs: Int!
+
+  """
+  Dwell above 90% of max speed before an event, in ms
+  """
+  ninetyPercentMaxSpeedMs: Int!
+
+  """
+  Dwell above a speed zone before a speedzone event, in ms
+  """
+  speedzoneMs: Int!
+}
+
+"""
+Per-family event dwell times in ms. Omit a family to leave it untouched.
+"""
+input EventDwellMsInput {
+  """
+  Dwell above an acceleration zone before a GPS acceleration event is registered, in ms
+  """
+  accelerationMs: Int
+
+  """
+  Dwell above a deceleration zone before a GPS deceleration event is registered, in ms
+  """
+  decelerationMs: Int
+
+  """
+  Dwell above an IMU acceleration zone before an acceleration event is registered, in ms
+  """
+  imuAccelerationMs: Int
+
+  """
+  Dwell above an IMU deceleration zone before a deceleration event is registered, in ms
+  """
+  imuDecelerationMs: Int
+
+  """
+  Rolling window used for the max speed metric, in ms
+  """
+  maxSpeedMs: Int
+
+  """
+  Dwell above 90% of max speed before an event is registered, in ms
+  """
+  ninetyPercentMaxSpeedMs: Int
+
+  """
+  Dwell above a speed zone before a speedzone event is registered, in ms
+  """
+  speedzoneMs: Int
+}
+
+"""
 Display group a timeline event category belongs to
 """
 enum EventGroupEnum {
@@ -12954,6 +13169,12 @@ enum FeatureNameEnum {
   Enables configurable metric comparisons
   """
   configurable_comparison
+
+  """
+  Sends each club's configured event-dwell times to analysis-services
+  and re-detects events when a club's speed zones change
+  """
+  configurable_dwell_time
 
   """
   *Deprecated* Enables scoped metric display by club
@@ -13237,6 +13458,12 @@ enum FeatureNameEnum {
   Enables the Video Library section
   """
   video_library
+
+  """
+  Asks the video transcode to also cut each fragment of the club's sessions
+  into video tiles, so the web player can stream only the tiles in view.
+  """
+  video_tiles
 
   """
   Enables warmup match session definitions
@@ -14807,7 +15034,7 @@ type MatchSession implements Session & TimelineItem {
   """
   The cameras available to record the session
   """
-  availableCameraOwnerships(limit: Int!, offset: Int!): [CameraOwnership!]!
+  availableCameraOwnerships(filter: VideoCameraOwnershipAvailableCameraOwnershipsFilter, limit: Int!, offset: Int!): [CameraOwnership!]!
 
   """
   The edges available to assign to the session
@@ -15733,6 +15960,16 @@ type MatchSessionAthleteMetricSet implements CommonAthleteMetrics {
   clubZoneTwoPlusDecelerationEvents: Int
 
   """
+  Coefficient of effort
+  """
+  coefficientOfEffort: Float
+
+  """
+  Coefficient of effort per minute
+  """
+  coefficientOfEffortPerMinute: Float
+
+  """
   Time ranges of data contributing to the metric set
   """
   contributingDataTimes: [TimeRangeData!]
@@ -15756,6 +15993,11 @@ type MatchSessionAthleteMetricSet implements CommonAthleteMetrics {
   Number of dive events
   """
   diveEvents: Int
+
+  """
+  Distance above eighty five percent of max speed in metres
+  """
+  eightyFivePercentOfMaxSpeedDistanceM: Float
 
   """
   Explosive distance in metres
@@ -15801,6 +16043,11 @@ type MatchSessionAthleteMetricSet implements CommonAthleteMetrics {
   Number of high metabolic load events
   """
   highMetabolicLoadEvents: Int
+
+  """
+  Distance above 20 W/kg metabolic power in metres
+  """
+  highMetabolicPowerTwentyDistanceM: Float
 
   """
   High speed run distance in metres
@@ -16433,6 +16680,11 @@ type MatchSessionAthleteMetricSet implements CommonAthleteMetrics {
   sampledSpeedKphOverTime: [TimeValue!]!
 
   """
+  Distance above seventy percent of max speed in metres
+  """
+  seventyPercentOfMaxSpeedDistanceM: Float
+
+  """
   Number of short pass events
   """
   shortPassEvents: Int
@@ -17025,6 +17277,16 @@ type MatchSessionAthletePeriodMetricSet implements CommonAthleteMetrics {
   clubZoneTwoPlusDecelerationEvents: Int
 
   """
+  Coefficient of effort
+  """
+  coefficientOfEffort: Float
+
+  """
+  Coefficient of effort per minute
+  """
+  coefficientOfEffortPerMinute: Float
+
+  """
   The configured metrics for the metric set
   """
   configuredMetrics(
@@ -17058,6 +17320,11 @@ type MatchSessionAthletePeriodMetricSet implements CommonAthleteMetrics {
   Number of dive events
   """
   diveEvents: Int
+
+  """
+  Distance above eighty five percent of max speed in metres
+  """
+  eightyFivePercentOfMaxSpeedDistanceM: Float
 
   """
   Explosive distance in metres
@@ -17108,6 +17375,11 @@ type MatchSessionAthletePeriodMetricSet implements CommonAthleteMetrics {
   Number of high metabolic load events
   """
   highMetabolicLoadEvents: Int
+
+  """
+  Distance above 20 W/kg metabolic power in metres
+  """
+  highMetabolicPowerTwentyDistanceM: Float
 
   """
   High speed run distance in metres
@@ -17755,6 +18027,11 @@ type MatchSessionAthletePeriodMetricSet implements CommonAthleteMetrics {
   sampledSpeedKphOverTime: [TimeValue!]! @deprecated(reason: "No longer produced at the period level. Read the participation-level metric set and window the series to the period's start and end times instead.")
 
   """
+  Distance above seventy percent of max speed in metres
+  """
+  seventyPercentOfMaxSpeedDistanceM: Float
+
+  """
   Number of short pass events
   """
   shortPassEvents: Int
@@ -18342,6 +18619,16 @@ type MatchSessionMetricSet implements CommonAggregatedMetrics {
   avgClubZoneTwoPlusDecelerationEvents: Float
 
   """
+  Average coefficient of effort
+  """
+  avgCoefficientOfEffort: Float
+
+  """
+  Average coefficient of effort per minute
+  """
+  avgCoefficientOfEffortPerMinute: Float
+
+  """
   Average number of deceleration events
   """
   avgDecelerationEvents: Float
@@ -18360,6 +18647,11 @@ type MatchSessionMetricSet implements CommonAggregatedMetrics {
   Average number of dive events
   """
   avgDiveEvents: Float
+
+  """
+  Average distance above eighty five percent of max speed in metres
+  """
+  avgEightyFivePercentOfMaxSpeedDistanceM: Float
 
   """
   Average explosive distance in metres
@@ -18415,6 +18707,11 @@ type MatchSessionMetricSet implements CommonAggregatedMetrics {
   Average number of high metabolic load events
   """
   avgHighMetabolicLoadEvents: Float
+
+  """
+  Average distance above 20 W/kg metabolic power in metres
+  """
+  avgHighMetabolicPowerTwentyDistanceM: Float
 
   """
   Average high speed run distance in metres
@@ -18997,6 +19294,11 @@ type MatchSessionMetricSet implements CommonAggregatedMetrics {
   avgRightLowDiveEvents: Float
 
   """
+  Average distance above seventy percent of max speed in metres
+  """
+  avgSeventyPercentOfMaxSpeedDistanceM: Float
+
+  """
   Average number of short pass events
   """
   avgShortPassEvents: Float
@@ -19542,6 +19844,11 @@ type MatchSessionMetricSet implements CommonAggregatedMetrics {
   totalClubZoneTwoPlusDecelerationEvents: Int
 
   """
+  Total coefficient of effort
+  """
+  totalCoefficientOfEffort: Float
+
+  """
   Total number of deceleration events
   """
   totalDecelerationEvents: Float
@@ -19555,6 +19862,11 @@ type MatchSessionMetricSet implements CommonAggregatedMetrics {
   Total number of dive events
   """
   totalDiveEvents: Int
+
+  """
+  Total distance above eighty five percent of max speed in metres
+  """
+  totalEightyFivePercentOfMaxSpeedDistanceM: Float
 
   """
   Total explosive distance in metres
@@ -19600,6 +19912,11 @@ type MatchSessionMetricSet implements CommonAggregatedMetrics {
   Total number of high metabolic load events
   """
   totalHighMetabolicLoadEvents: Int
+
+  """
+  Total distance above 20 W/kg metabolic power in metres
+  """
+  totalHighMetabolicPowerTwentyDistanceM: Float
 
   """
   Total high speed run distance in metres
@@ -20140,6 +20457,11 @@ type MatchSessionMetricSet implements CommonAggregatedMetrics {
   Total number of right low dive events
   """
   totalRightLowDiveEvents: Int
+
+  """
+  Total distance above seventy percent of max speed in metres
+  """
+  totalSeventyPercentOfMaxSpeedDistanceM: Float
 
   """
   Total number of short pass events
@@ -20918,6 +21240,16 @@ type MatchSessionParticipationPartMetricSet implements CommonAthleteMetrics {
   clubZoneTwoPlusDecelerationEvents: Int
 
   """
+  Coefficient of effort
+  """
+  coefficientOfEffort: Float
+
+  """
+  Coefficient of effort per minute
+  """
+  coefficientOfEffortPerMinute: Float
+
+  """
   Time ranges of data contributing to the metric set
   """
   contributingDataTimes: [TimeRangeData!]
@@ -20941,6 +21273,11 @@ type MatchSessionParticipationPartMetricSet implements CommonAthleteMetrics {
   Number of dive events
   """
   diveEvents: Int
+
+  """
+  Distance above eighty five percent of max speed in metres
+  """
+  eightyFivePercentOfMaxSpeedDistanceM: Float
 
   """
   Explosive distance in metres
@@ -20986,6 +21323,11 @@ type MatchSessionParticipationPartMetricSet implements CommonAthleteMetrics {
   Number of high metabolic load events
   """
   highMetabolicLoadEvents: Int
+
+  """
+  Distance above 20 W/kg metabolic power in metres
+  """
+  highMetabolicPowerTwentyDistanceM: Float
 
   """
   High speed run distance in metres
@@ -21616,6 +21958,11 @@ type MatchSessionParticipationPartMetricSet implements CommonAthleteMetrics {
   Sampled speed in kilometres per hour over time
   """
   sampledSpeedKphOverTime: [TimeValue!]!
+
+  """
+  Distance above seventy percent of max speed in metres
+  """
+  seventyPercentOfMaxSpeedDistanceM: Float
 
   """
   Number of short pass events
@@ -22252,6 +22599,16 @@ type MatchSessionPeriodMetricSet implements CommonAggregatedMetrics {
   avgClubZoneTwoPlusDecelerationEvents: Float
 
   """
+  Average coefficient of effort
+  """
+  avgCoefficientOfEffort: Float
+
+  """
+  Average coefficient of effort per minute
+  """
+  avgCoefficientOfEffortPerMinute: Float
+
+  """
   Average number of deceleration events
   """
   avgDecelerationEvents: Float
@@ -22270,6 +22627,11 @@ type MatchSessionPeriodMetricSet implements CommonAggregatedMetrics {
   Average number of dive events
   """
   avgDiveEvents: Float
+
+  """
+  Average distance above eighty five percent of max speed in metres
+  """
+  avgEightyFivePercentOfMaxSpeedDistanceM: Float
 
   """
   Average explosive distance in metres
@@ -22325,6 +22687,11 @@ type MatchSessionPeriodMetricSet implements CommonAggregatedMetrics {
   Average number of high metabolic load events
   """
   avgHighMetabolicLoadEvents: Float
+
+  """
+  Average distance above 20 W/kg metabolic power in metres
+  """
+  avgHighMetabolicPowerTwentyDistanceM: Float
 
   """
   Average high speed run distance in metres
@@ -22907,6 +23274,11 @@ type MatchSessionPeriodMetricSet implements CommonAggregatedMetrics {
   avgRightLowDiveEvents: Float
 
   """
+  Average distance above seventy percent of max speed in metres
+  """
+  avgSeventyPercentOfMaxSpeedDistanceM: Float
+
+  """
   Average number of short pass events
   """
   avgShortPassEvents: Float
@@ -23452,6 +23824,11 @@ type MatchSessionPeriodMetricSet implements CommonAggregatedMetrics {
   totalClubZoneTwoPlusDecelerationEvents: Int
 
   """
+  Total coefficient of effort
+  """
+  totalCoefficientOfEffort: Float
+
+  """
   Total number of deceleration events
   """
   totalDecelerationEvents: Float
@@ -23465,6 +23842,11 @@ type MatchSessionPeriodMetricSet implements CommonAggregatedMetrics {
   Total number of dive events
   """
   totalDiveEvents: Int
+
+  """
+  Total distance above eighty five percent of max speed in metres
+  """
+  totalEightyFivePercentOfMaxSpeedDistanceM: Float
 
   """
   Total explosive distance in metres
@@ -23510,6 +23892,11 @@ type MatchSessionPeriodMetricSet implements CommonAggregatedMetrics {
   Total number of high metabolic load events
   """
   totalHighMetabolicLoadEvents: Int
+
+  """
+  Total distance above 20 W/kg metabolic power in metres
+  """
+  totalHighMetabolicPowerTwentyDistanceM: Float
 
   """
   Total high speed run distance in metres
@@ -24050,6 +24437,11 @@ type MatchSessionPeriodMetricSet implements CommonAggregatedMetrics {
   Total number of right low dive events
   """
   totalRightLowDiveEvents: Int
+
+  """
+  Total distance above seventy percent of max speed in metres
+  """
+  totalSeventyPercentOfMaxSpeedDistanceM: Float
 
   """
   Total number of short pass events
@@ -25735,6 +26127,16 @@ type Mutation {
     """
     id: ID!
   ): DuplicateSurveyPayload
+
+  """
+  Creates a copy of a video clip in the same session
+  """
+  duplicateVideoClip(
+    """
+    The ID of the video clip to copy
+    """
+    id: ID!
+  ): DuplicateVideoClipPayload
 
   """
   Ends an edge's current ownership
@@ -27570,6 +27972,7 @@ enum PermissionEnum {
   approve_pending_members
   backdate_edge_ownerships
   bulk_reprocess_sessions
+  change_athlete_email
   create_athlete_groups
   create_athletes
   create_custom_event_types
@@ -27812,7 +28215,7 @@ type Person {
 
   """
   A new email address waiting to be confirmed before it replaces the person's
-  email; null when none is waiting or you do not have permission to view the email
+  email; null when none is waiting or you may neither view nor change the email
   """
   pendingEmail: String
 
@@ -30663,6 +31066,11 @@ type Segment implements SegmentInterface {
   id: ID!
 
   """
+  Whether the segment is one of a match's periods
+  """
+  isMatchPeriod: Boolean!
+
+  """
   A single athlete's participation in the segment
   """
   segmentParticipation(athleteId: ID!): SegmentParticipation
@@ -31030,7 +31438,7 @@ interface Session {
   """
   The cameras available to record the session
   """
-  availableCameraOwnerships(limit: Int!, offset: Int!): [CameraOwnership!]!
+  availableCameraOwnerships(filter: VideoCameraOwnershipAvailableCameraOwnershipsFilter, limit: Int!, offset: Int!): [CameraOwnership!]!
 
   """
   The edges available to assign to the session
@@ -32635,6 +33043,11 @@ type Settings {
   Whether Coachmate AI features are enabled
   """
   coachmateEnabled: Boolean!
+
+  """
+  Minimum event dwell times, per metric family, in ms
+  """
+  eventDwellMs: EventDwellMs!
 
   """
   Heart rate zone boundaries as percentages
@@ -34548,7 +34961,7 @@ type TrainingSession implements Session & TimelineItem {
   """
   The cameras available to record the session
   """
-  availableCameraOwnerships(limit: Int!, offset: Int!): [CameraOwnership!]!
+  availableCameraOwnerships(filter: VideoCameraOwnershipAvailableCameraOwnershipsFilter, limit: Int!, offset: Int!): [CameraOwnership!]!
 
   """
   The edges available to assign to the session
@@ -35430,6 +35843,16 @@ type TrainingSessionAthleteMetricSet implements CommonAthleteMetrics {
   clubZoneTwoPlusDecelerationEvents: Int
 
   """
+  Coefficient of effort
+  """
+  coefficientOfEffort: Float
+
+  """
+  Coefficient of effort per minute
+  """
+  coefficientOfEffortPerMinute: Float
+
+  """
   Time ranges of data contributing to the metric set
   """
   contributingDataTimes: [TimeRangeData!]
@@ -35458,6 +35881,11 @@ type TrainingSessionAthleteMetricSet implements CommonAthleteMetrics {
   Number of dive events
   """
   diveEvents: Int
+
+  """
+  Distance above eighty five percent of max speed in metres
+  """
+  eightyFivePercentOfMaxSpeedDistanceM: Float
 
   """
   Explosive distance in metres
@@ -35508,6 +35936,11 @@ type TrainingSessionAthleteMetricSet implements CommonAthleteMetrics {
   Number of high metabolic load events
   """
   highMetabolicLoadEvents: Int
+
+  """
+  Distance above 20 W/kg metabolic power in metres
+  """
+  highMetabolicPowerTwentyDistanceM: Float
 
   """
   High speed run distance in metres
@@ -36140,6 +36573,11 @@ type TrainingSessionAthleteMetricSet implements CommonAthleteMetrics {
   sampledSpeedKphOverTime: [TimeValue!]!
 
   """
+  Distance above seventy percent of max speed in metres
+  """
+  seventyPercentOfMaxSpeedDistanceM: Float
+
+  """
   Number of short pass events
   """
   shortPassEvents: Int
@@ -36737,6 +37175,16 @@ type TrainingSessionMetricSet implements CommonAggregatedMetrics {
   avgClubZoneTwoPlusDecelerationEvents: Float
 
   """
+  Average coefficient of effort
+  """
+  avgCoefficientOfEffort: Float
+
+  """
+  Average coefficient of effort per minute
+  """
+  avgCoefficientOfEffortPerMinute: Float
+
+  """
   Average number of deceleration events
   """
   avgDecelerationEvents: Float
@@ -36765,6 +37213,11 @@ type TrainingSessionMetricSet implements CommonAggregatedMetrics {
   Average number of dive events
   """
   avgDiveEvents: Float
+
+  """
+  Average distance above eighty five percent of max speed in metres
+  """
+  avgEightyFivePercentOfMaxSpeedDistanceM: Float
 
   """
   Average explosive distance in metres
@@ -36825,6 +37278,11 @@ type TrainingSessionMetricSet implements CommonAggregatedMetrics {
   Average number of high metabolic load events
   """
   avgHighMetabolicLoadEvents: Float
+
+  """
+  Average distance above 20 W/kg metabolic power in metres
+  """
+  avgHighMetabolicPowerTwentyDistanceM: Float
 
   """
   Average high speed run distance in metres
@@ -37407,6 +37865,11 @@ type TrainingSessionMetricSet implements CommonAggregatedMetrics {
   avgRightLowDiveEvents: Float
 
   """
+  Average distance above seventy percent of max speed in metres
+  """
+  avgSeventyPercentOfMaxSpeedDistanceM: Float
+
+  """
   Average number of short pass events
   """
   avgShortPassEvents: Float
@@ -37977,6 +38440,11 @@ type TrainingSessionMetricSet implements CommonAggregatedMetrics {
   totalClubZoneTwoPlusDecelerationEvents: Int
 
   """
+  Total coefficient of effort
+  """
+  totalCoefficientOfEffort: Float
+
+  """
   Total number of deceleration events
   """
   totalDecelerationEvents: Float
@@ -37990,6 +38458,11 @@ type TrainingSessionMetricSet implements CommonAggregatedMetrics {
   Total number of dive events
   """
   totalDiveEvents: Int
+
+  """
+  Total distance above eighty five percent of max speed in metres
+  """
+  totalEightyFivePercentOfMaxSpeedDistanceM: Float
 
   """
   Total explosive distance in metres
@@ -38035,6 +38508,11 @@ type TrainingSessionMetricSet implements CommonAggregatedMetrics {
   Total number of high metabolic load events
   """
   totalHighMetabolicLoadEvents: Int
+
+  """
+  Total distance above 20 W/kg metabolic power in metres
+  """
+  totalHighMetabolicPowerTwentyDistanceM: Float
 
   """
   Total high speed run distance in metres
@@ -38575,6 +39053,11 @@ type TrainingSessionMetricSet implements CommonAggregatedMetrics {
   Total number of right low dive events
   """
   totalRightLowDiveEvents: Int
+
+  """
+  Total distance above seventy percent of max speed in metres
+  """
+  totalSeventyPercentOfMaxSpeedDistanceM: Float
 
   """
   Total number of short pass events
@@ -39250,6 +39733,16 @@ type TrainingSessionSegmentAthleteMetricSet implements CommonAthleteMetrics {
   clubZoneTwoPlusDecelerationEvents: Int
 
   """
+  Coefficient of effort
+  """
+  coefficientOfEffort: Float
+
+  """
+  Coefficient of effort per minute
+  """
+  coefficientOfEffortPerMinute: Float
+
+  """
   Time ranges of data contributing to the metric set
   """
   contributingDataTimes: [TimeRangeData!]
@@ -39273,6 +39766,11 @@ type TrainingSessionSegmentAthleteMetricSet implements CommonAthleteMetrics {
   Number of dive events
   """
   diveEvents: Int
+
+  """
+  Distance above eighty five percent of max speed in metres
+  """
+  eightyFivePercentOfMaxSpeedDistanceM: Float
 
   """
   Explosive distance in metres
@@ -39323,6 +39821,11 @@ type TrainingSessionSegmentAthleteMetricSet implements CommonAthleteMetrics {
   Number of high metabolic load events
   """
   highMetabolicLoadEvents: Int
+
+  """
+  Distance above 20 W/kg metabolic power in metres
+  """
+  highMetabolicPowerTwentyDistanceM: Float
 
   """
   High speed run distance in metres
@@ -39955,6 +40458,11 @@ type TrainingSessionSegmentAthleteMetricSet implements CommonAthleteMetrics {
   sampledSpeedKphOverTime: [TimeValue!]! @deprecated(reason: "No longer produced at the segment level. Read the participation-level metric set and window the series to the segment's start and end times instead.")
 
   """
+  Distance above seventy percent of max speed in metres
+  """
+  seventyPercentOfMaxSpeedDistanceM: Float
+
+  """
   Number of short pass events
   """
   shortPassEvents: Int
@@ -40507,6 +41015,16 @@ type TrainingSessionSegmentMetricSet implements CommonAggregatedMetrics {
   avgClubZoneTwoPlusDecelerationEvents: Float
 
   """
+  Average coefficient of effort
+  """
+  avgCoefficientOfEffort: Float
+
+  """
+  Average coefficient of effort per minute
+  """
+  avgCoefficientOfEffortPerMinute: Float
+
+  """
   Average number of deceleration events
   """
   avgDecelerationEvents: Float
@@ -40525,6 +41043,11 @@ type TrainingSessionSegmentMetricSet implements CommonAggregatedMetrics {
   Average number of dive events
   """
   avgDiveEvents: Float
+
+  """
+  Average distance above eighty five percent of max speed in metres
+  """
+  avgEightyFivePercentOfMaxSpeedDistanceM: Float
 
   """
   Average explosive distance in metres
@@ -40585,6 +41108,11 @@ type TrainingSessionSegmentMetricSet implements CommonAggregatedMetrics {
   Average number of high metabolic load events
   """
   avgHighMetabolicLoadEvents: Float
+
+  """
+  Average distance above 20 W/kg metabolic power in metres
+  """
+  avgHighMetabolicPowerTwentyDistanceM: Float
 
   """
   Average high speed run distance in metres
@@ -41167,6 +41695,11 @@ type TrainingSessionSegmentMetricSet implements CommonAggregatedMetrics {
   avgRightLowDiveEvents: Float
 
   """
+  Average distance above seventy percent of max speed in metres
+  """
+  avgSeventyPercentOfMaxSpeedDistanceM: Float
+
+  """
   Average number of short pass events
   """
   avgShortPassEvents: Float
@@ -41712,6 +42245,11 @@ type TrainingSessionSegmentMetricSet implements CommonAggregatedMetrics {
   totalClubZoneTwoPlusDecelerationEvents: Int
 
   """
+  Total coefficient of effort
+  """
+  totalCoefficientOfEffort: Float
+
+  """
   Total number of deceleration events
   """
   totalDecelerationEvents: Float
@@ -41725,6 +42263,11 @@ type TrainingSessionSegmentMetricSet implements CommonAggregatedMetrics {
   Total number of dive events
   """
   totalDiveEvents: Int
+
+  """
+  Total distance above eighty five percent of max speed in metres
+  """
+  totalEightyFivePercentOfMaxSpeedDistanceM: Float
 
   """
   Total explosive distance in metres
@@ -41770,6 +42313,11 @@ type TrainingSessionSegmentMetricSet implements CommonAggregatedMetrics {
   Total number of high metabolic load events
   """
   totalHighMetabolicLoadEvents: Int
+
+  """
+  Total distance above 20 W/kg metabolic power in metres
+  """
+  totalHighMetabolicPowerTwentyDistanceM: Float
 
   """
   Total high speed run distance in metres
@@ -42312,6 +42860,11 @@ type TrainingSessionSegmentMetricSet implements CommonAggregatedMetrics {
   totalRightLowDiveEvents: Int
 
   """
+  Total distance above seventy percent of max speed in metres
+  """
+  totalSeventyPercentOfMaxSpeedDistanceM: Float
+
+  """
   Total number of short pass events
   """
   totalShortPassEvents: Int
@@ -42662,6 +43215,7 @@ Attributes for updating a Club's Settings
 input UpdateClubSettingsAttributes {
   autoEdgeAssignment: Boolean @deprecated(reason: "setting no longer used")
   coachmateEnabled: Boolean
+  eventDwellMs: EventDwellMsInput
   labelledAccelzonesLowerBoundsMs2: AccelzoneLowerBoundsInput
   labelledBandedJumpZonesLowerBoundsCm: BandedJumpZoneLowerBoundsInput
   labelledDecelzonesLowerBoundsMs2: DecelzoneLowerBoundsInput
@@ -43702,6 +44256,10 @@ type VideoAnnotationsUrl {
   The signed URL
   """
   signedUrl: String!
+}
+
+input VideoCameraOwnershipAvailableCameraOwnershipsFilter {
+  nameCont: String
 }
 
 input VideoCameraOwnershipCamerasCurrentlyOwnedFilter {
