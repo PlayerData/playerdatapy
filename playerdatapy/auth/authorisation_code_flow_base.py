@@ -1,6 +1,6 @@
 import webbrowser
 from pathlib import Path
-from typing import Optional, Union
+from typing import Literal, Optional, Union
 from requests_oauthlib import OAuth2Session
 
 from .base_flow import BaseAuthFlow
@@ -9,6 +9,13 @@ from .server import Server
 
 class AuthorisationCodeFlowBase(BaseAuthFlow):
     """Base class for OAuth2 authorization code flows with token management."""
+
+    pkce: Optional[Literal["S256", "plain"]] = None
+    """PKCE code challenge method sent with the authorize request, or None to skip PKCE.
+
+    When set, the session also sends the matching code verifier with the token
+    exchange, so subclasses need no PKCE handling in `_fetch_token`.
+    """
 
     def __init__(
         self,
@@ -25,7 +32,9 @@ class AuthorisationCodeFlowBase(BaseAuthFlow):
     def authenticate(self, redirect_uri):
         print("Logging you into the GraphQL API")
 
-        self.oauth_session = OAuth2Session(self.client_id, redirect_uri=redirect_uri)
+        self.oauth_session = OAuth2Session(
+            self.client_id, redirect_uri=redirect_uri, pkce=self.pkce
+        )
 
         self.server.start()
 

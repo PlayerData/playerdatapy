@@ -76,6 +76,8 @@ Four OAuth2 flows supported via `playerdatapy.gqlauth.AuthenticationType`:
 | `CLIENT_CREDENTIALS_FLOW` | Backend-to-backend |
 | `DEVICE_FLOW` | Headless machines with no local browser — user approves on another device |
 
+Both authorisation code flows send an S256 PKCE challenge; `AUTHORISATION_CODE_FLOW` also sends the client secret on the token exchange.
+
 Contact `support@playerdata.com` to request credentials.
 
 ## Client credentials — raw HTTP

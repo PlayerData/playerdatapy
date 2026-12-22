@@ -1,8 +1,12 @@
 from pathlib import Path
 from unittest.mock import MagicMock, patch
+from urllib.parse import parse_qs, urlparse
 
+from requests_oauthlib import OAuth2Session
 
 from playerdatapy.auth.authorisation_code_flow_pcke import AuthorisationCodeFlowPCKE
+
+from .oauth_helpers import s256_challenge, token_response
 
 
 class TestAuthorisationCodeFlowPCKE:
@@ -52,3 +56,33 @@ class TestAuthorisationCodeFlowPCKE:
             )
             assert "client_secret" not in call_kwargs
             assert result == {"access_token": "test_token"}
+
+    @patch("playerdatapy.auth.authorisation_code_flow_base.webbrowser")
+    @patch("playerdatapy.auth.authorisation_code_flow_base.Server")
+    def test_authenticate_sends_s256_challenge_and_matching_verifier(
+        self, mock_server_class, mock_webbrowser, tmp_path
+    ):
+        """The authorise URL carries an S256 challenge and the token request
+        carries the verifier it was derived from."""
+        mock_server_class.return_value.wait_for_callback.return_value = "test_code"
+        flow = AuthorisationCodeFlowPCKE(
+            client_id="test_client", port=8080, token_file=tmp_path / "token.json"
+        )
+
+        with (
+            patch.object(
+                OAuth2Session, "request", return_value=token_response()
+            ) as mock_request,
+            patch("builtins.print"),
+        ):
+            flow.authenticate(redirect_uri="http://localhost:8080/callback")
+
+        authorize_query = parse_qs(
+            urlparse(mock_webbrowser.open.call_args.args[0]).query
+        )
+        token_body = mock_request.call_args.kwargs["data"]
+
+        assert authorize_query["code_challenge_method"] == ["S256"]
+        assert authorize_query["code_challenge"] == [
+            s256_challenge(token_body["code_verifier"])
+        ]
