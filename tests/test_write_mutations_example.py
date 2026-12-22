@@ -74,6 +74,25 @@ def sent_operations(monkeypatch, schema):
     return sent
 
 
+def attributes_sent(sent, operation_name):
+    (variables,) = [v for name, v in sent if name == operation_name]
+    (attributes,) = [v for key, v in variables.items() if key.startswith("attributes")]
+    return attributes
+
+
+def assert_sent_the_inputs_that_matter(sent):
+    session = attributes_sent(sent, "CreateSession")
+    assert set(session) == {
+        "clubId",
+        "sessionType",
+        "startTime",
+        "endTime",
+        "athleteIds",
+    }
+    (recording,) = attributes_sent(sent, "UpsertDataRecordings")
+    assert set(recording) == {"athleteId", "edgeId"}
+
+
 def test_docs_section_has_four_code_blocks():
     assert len(python_blocks()) == 4
 
@@ -88,6 +107,7 @@ def test_typed_example_runs_and_sends_valid_mutations(sent_operations):
         "UpsertDataRecordings",
     ]
     assert sent_operations[1][1]["sessionId_0"] == "SESSION_ID"
+    assert_sent_the_inputs_that_matter(sent_operations)
 
 
 def test_direct_example_runs_and_sends_valid_mutations(sent_operations):
@@ -98,6 +118,7 @@ def test_direct_example_runs_and_sends_valid_mutations(sent_operations):
         "CreateSession",
         "UpsertDataRecordings",
     ]
+    assert_sent_the_inputs_that_matter(sent_operations)
 
 
 @pytest.mark.parametrize(

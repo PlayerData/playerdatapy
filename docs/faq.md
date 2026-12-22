@@ -90,7 +90,7 @@ A null means *"not recorded"*. A zero means *"recorded, and the value was zero"*
 | `invalid_client` from `/oauth/token` | Wrong client ID or secret, or the client is not provisioned for the grant type you asked for | Confirm the credentials, then confirm the client is enabled for that grant — a client provisioned for authorisation code will reject `grant_type=client_credentials` |
 | `200` with `{"data": {"organisations": []}}` | The service account authenticated, but has not been granted access to any organisation | Access is granted by PlayerData, not self-served. Contact `support@playerdata.com` with your client ID and the organisation you need |
 | `200` with `errors[].extensions.permissionError: true` | Under the authorisation code grant, the signed-in user is not staff on the club you queried. Under client credentials, the service account has not been granted access to that organisation | This is the expected error shape, not a bug. See [Permissions](auth.md#permissions) for which applies to your grant |
-| Empty `500` on a mutation, with a client-credentials token | Client credentials cannot write | Use the [authorisation code grant](auth.md#choosing-a-grant-type) for anything that mutates. Contact support if you need to change your credential type |
+| `200` with `errors[].extensions.permissionError: true` on a mutation, with a client-credentials token | Client credentials cannot write | Use the [authorisation code grant](auth.md#choosing-a-grant-type) for anything that mutates. Contact support if you need to change your credential type |
 
 Authenticating successfully tells you nothing about whether you can see a given club's data — the two are separate checks.
 
