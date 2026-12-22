@@ -17,7 +17,7 @@ For the exact response shapes, see [Troubleshooting](#troubleshooting) below.
 
 Yes, but only under the Authorisation Code Grant. Client credentials cannot write under any configuration.
 
-Note that `createSession` only creates the session record — attaching data needs a second call to `upsertDataRecordings`.
+Note that `createSession` only creates the session record — attaching data needs a second call to `upsertDataRecordings`. For a worked example of both calls, see [Create a session and attach data](examples.md#create-a-session-and-attach-data).
 
 ### Is the GraphiQL Playground safe to use?
 
