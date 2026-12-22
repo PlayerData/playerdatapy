@@ -4,12 +4,20 @@ import tempfile
 from unittest.mock import MagicMock, patch
 
 from pathlib import Path
-from typing import Literal, get_args, get_type_hints
+from typing import get_args, get_type_hints
 
 import pytest
 from requests_oauthlib import OAuth2Session
 
+from playerdatapy.auth.authorisation_code_flow import AuthorisationCodeFlow
 from playerdatapy.auth.authorisation_code_flow_base import AuthorisationCodeFlowBase
+from playerdatapy.auth.authorisation_code_flow_pcke import AuthorisationCodeFlowPCKE
+
+
+def _declared_pkce_methods() -> tuple:
+    """Return every value the base flow's pkce annotation admits."""
+    literal_methods, _ = get_args(get_type_hints(AuthorisationCodeFlowBase)["pkce"])
+    return (*get_args(literal_methods), None)
 
 
 class TestAuthorisationCodeFlowBase:
@@ -135,13 +143,18 @@ class TestAuthorisationCodeFlowBase:
             mock_print.assert_called_once()
             assert authorization_url in mock_print.call_args[0][0]
 
-    def test_pkce_is_typed_as_the_methods_oauth2session_accepts(self):
-        """Test the pkce annotation only admits values OAuth2Session accepts."""
-        declared_methods = get_args(get_type_hints(AuthorisationCodeFlowBase)["pkce"])
+    @pytest.mark.parametrize("method", _declared_pkce_methods())
+    def test_declared_pkce_method_is_accepted_by_oauth2session(self, method):
+        """Test every value the pkce annotation admits is one OAuth2Session accepts."""
+        OAuth2Session("test_client", pkce=method)
 
-        assert declared_methods == (Literal["S256", "plain"], type(None))
-        for method in ("S256", "plain", None):
-            OAuth2Session("test_client", pkce=method)
+    @pytest.mark.parametrize(
+        "flow_class",
+        [AuthorisationCodeFlowBase, AuthorisationCodeFlow, AuthorisationCodeFlowPCKE],
+    )
+    def test_flow_pkce_is_a_declared_method(self, flow_class):
+        """Test each flow's actual pkce value is one the annotation admits."""
+        assert flow_class.pkce in _declared_pkce_methods()
 
     def test_fetch_token_not_implemented(self):
         """Test that _fetch_token raises NotImplementedError in base class."""
