@@ -97,7 +97,7 @@ For the typed/pydantic equivalent, see [`examples/pydantic/quick_start.py`](http
 Writing data takes two mutations: `createSession` creates the session record, then `upsertDataRecordings` attaches each athlete's data recording to it.
 
 !!! warning "Mutations write real data"
-    These mutations change real data in the account you sign in with. Try them with a test session first,. The IDs below (`CLUB_ID`, `ATHLETE_ID`, `EDGE_ID`) are placeholders for your own.
+    These mutations change real data in the account you sign in with. Try them with a test session first. The IDs below (`CLUB_ID`, `ATHLETE_ID`, `EDGE_ID`) are placeholders for your own.
 
 ### 1. Authenticate with the authorisation code flow
 
