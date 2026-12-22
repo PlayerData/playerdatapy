@@ -97,7 +97,7 @@ For the typed/pydantic equivalent, see [`examples/pydantic/quick_start.py`](http
 Writing data takes two mutations: `createSession` creates the session record, then `upsertDataRecordings` attaches each athlete's data recording to it.
 
 !!! warning "Mutations write real data"
-    Mutations run against whichever environment you point at. Try them against a preview or staging environment first (see [Pointing at a different environment](auth.md#pointing-at-a-different-environment)). The IDs below (`CLUB_ID`, `ATHLETE_ID`, `EDGE_ID`) are placeholders for your own.
+    These mutations change real data in the account you sign in with. Try them with a test session first,. The IDs below (`CLUB_ID`, `ATHLETE_ID`, `EDGE_ID`) are placeholders for your own.
 
 ### 1. Authenticate with the authorisation code flow
 
@@ -115,10 +115,9 @@ api = PlayerDataAPI(
 
 ### 2. Create the session (typed client)
 
-`Mutation.create_session()` takes a `MutateSessionAttributes`. A training session needs at least a club, a session type, and start and end times. Add `athlete_ids` to list the participating athletes.
+`Mutation.create_session()` takes a `MutateSessionAttributes`. A training session needs a club, a session type, and start and end times. Also pass `athlete_ids`: the next step only attaches data for athletes who are in the session.
 
 ```python
-import asyncio
 from datetime import datetime, timezone
 
 from playerdatapy.custom_fields import (
@@ -145,6 +144,48 @@ create_session = Mutation.create_session(
     ),
     CreateSessionPayloadFields.errors().fields(ValidationErrorFields.full_messages),
 )
+```
+
+For a match, use `SessionTypeEnum.MatchSession` and also set `matchTypeId` and `periods`. Validation fails without them. Dates are ISO 8601 strings. The other optional inputs are listed in the [schema reference](schema/index.md).
+
+Input names are not checked when you build the model, so a misspelt name is silently dropped. Check the spelling against the schema reference.
+
+### 3. Attach data with `upsertDataRecordings`
+
+`upsertDataRecordings` is on the typed client too, through `Mutation.upsert_data_recordings()`. It takes the session ID and a list of `UpsertDataRecordingsAttributes`, one per athlete. Each needs an `athleteId` and an `edgeId`, the EDGE that recorded the athlete.
+
+!!! warning "Always send `edgeId`"
+    The schema marks `edgeId` as optional, but leaving it out removes that athlete's existing recording from the session. The same happens if the EDGE had no owner at the session's start time. When you resend an athlete, send their `edgeId` again.
+
+This script runs steps 2 and 3 in one event loop, reusing `api` and `create_session` from above:
+
+```python
+import asyncio
+
+from playerdatapy.custom_fields import (
+    AthleteFields,
+    DataRecordingFields,
+    EdgeFields,
+    UpsertDataRecordingsPayloadFields,
+)
+from playerdatapy.input_types import UpsertDataRecordingsAttributes
+
+
+def upsert_recordings(session_id):
+    return Mutation.upsert_data_recordings(
+        session_id=session_id,
+        attributes=[
+            UpsertDataRecordingsAttributes(athleteId="ATHLETE_ID", edgeId="EDGE_ID"),
+        ],
+    ).fields(
+        UpsertDataRecordingsPayloadFields.data_recordings().fields(
+            DataRecordingFields.athlete().fields(AthleteFields.id),
+            DataRecordingFields.edge().fields(EdgeFields.id),
+        ),
+        UpsertDataRecordingsPayloadFields.errors().fields(
+            ValidationErrorFields.full_messages
+        ),
+    )
 
 
 async def main():
@@ -155,45 +196,23 @@ async def main():
     session_id = payload["session"]["id"]
     print("Created session", session_id)
 
+    result = await api.run_mutations(
+        "UpsertDataRecordings", upsert_recordings(session_id)
+    )
+    payload = result["upsertDataRecordings"]
+    if payload is None:
+        raise RuntimeError("No recordings attached")
+    if payload["errors"]:
+        raise RuntimeError(payload["errors"])
+    print("Attached", len(payload["dataRecordings"]), "recordings")
+
 
 asyncio.run(main())
 ```
 
-Use `SessionTypeEnum.MatchSession` for a match. Dates are ISO 8601 strings. Other optional inputs, such as `description` and `opponent`, are listed in the [schema reference](schema/index.md).
+Afterwards, check that `dataRecordings` has one entry for each athlete you sent. The mutation is an upsert: sending the same athlete and EDGE again updates the recording rather than adding a second one.
 
-### 3. Attach data with `upsertDataRecordings`
-
-`upsertDataRecordings` is on the typed client too, through `Mutation.upsert_data_recordings()`. It takes the session ID and a list of `UpsertDataRecordingsAttributes`, one per recording. Each needs an `athleteId`. `edgeId` is optional and links the recording to an EDGE device.
-
-```python
-from playerdatapy.custom_fields import (
-    AthleteFields,
-    DataRecordingFields,
-    EdgeFields,
-    UpsertDataRecordingsPayloadFields,
-    ValidationErrorFields,
-)
-from playerdatapy.custom_mutations import Mutation
-from playerdatapy.input_types import UpsertDataRecordingsAttributes
-
-upsert_recordings = Mutation.upsert_data_recordings(
-    session_id=session_id,
-    attributes=[
-        UpsertDataRecordingsAttributes(athleteId="ATHLETE_ID", edgeId="EDGE_ID"),
-    ],
-).fields(
-    UpsertDataRecordingsPayloadFields.data_recordings().fields(
-        DataRecordingFields.athlete().fields(AthleteFields.id),
-        DataRecordingFields.edge().fields(EdgeFields.id),
-    ),
-    UpsertDataRecordingsPayloadFields.errors().fields(ValidationErrorFields.full_messages),
-)
-
-result = await api.run_mutations("UpsertDataRecordings", upsert_recordings)
-payload = result["upsertDataRecordings"]
-```
-
-Afterwards, check that `payload["errors"]` is empty and that `payload["dataRecordings"]` has one entry for each athlete you sent. The mutation is an upsert, so sending the same athlete again updates the recording rather than adding a second one.
+`upsertDataRecordings` can return `null` with no `errors`. That happens when none of the athletes you send are in the session, or none of their EDGEs were owned at the session's start time, so check for `None` before reading `errors`.
 
 ### 4. Direct GraphQL equivalent
 
@@ -254,6 +273,8 @@ async def main():
         },
     )
     payload = client.get_data(response)["createSession"]
+    if payload["errors"]:
+        raise RuntimeError(payload["errors"])
     session_id = payload["session"]["id"]
 
     response = await client.execute(
@@ -273,9 +294,10 @@ asyncio.run(main())
 
 | Symptom | Cause | Fix |
 |---------|-------|-----|
-| Empty `500` response on the mutation | The token came from the client credentials flow, which cannot write | Switch to an [authorisation code flow](auth.md#choosing-a-grant-type) |
-| `errors[].extensions.permissionError: true` | The signed-in user is not staff on the club | See [Permissions](auth.md#permissions) |
-| `400 Bad Request` naming a variable or input field | The query or variables don't match the schema, for example a misspelt input name | Check names against the [schema reference](schema/index.md). See [Errors](errors.md) |
-| `createSession` returns `session: null` with entries in `errors` | A validation failure, for example a missing club or time | Read `errors[].fullMessages`, fix the input and resend |
+| `errors[].extensions.permissionError: true` on `createSession` | The token came from the client credentials flow, which cannot write, or the signed-in user is not staff on the club | Use an [authorisation code flow](auth.md#choosing-a-grant-type) and see [Permissions](auth.md#permissions) |
+| `200 OK` with `errors` naming a variable or input field | The query or variables don't match the schema | Check names against the [schema reference](schema/index.md) |
+| `createSession` returns `session: null` with entries in `errors` | A validation failure, for example a missing club or time, or a match without `matchTypeId` and `periods` | Read `errors[].fullMessages`, fix the input and resend |
+| `upsertDataRecordings` returns `null` with no `errors` | None of the athletes are in the session, or none have an EDGE owned at its start time | Pass `athlete_ids` when you create the session, and check each `edgeId` |
+| An athlete's recording disappears after `upsertDataRecordings` | The athlete was sent without an `edgeId` | Send `edgeId` every time |
 
 A failed mutation can return `200 OK` with the details in the `errors` array, so check it every time. More in [Errors](errors.md) and the [FAQ](faq.md#can-i-write-or-update-data-mutate-via-the-api).
