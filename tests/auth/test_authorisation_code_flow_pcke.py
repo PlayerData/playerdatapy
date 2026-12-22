@@ -1,27 +1,12 @@
-import base64
-import hashlib
 from pathlib import Path
 from unittest.mock import MagicMock, patch
 from urllib.parse import parse_qs, urlparse
 
-import requests
 from requests_oauthlib import OAuth2Session
 
 from playerdatapy.auth.authorisation_code_flow_pcke import AuthorisationCodeFlowPCKE
 
-
-def s256_challenge(verifier: str) -> str:
-    digest = hashlib.sha256(verifier.encode("ascii")).digest()
-    return base64.urlsafe_b64encode(digest).rstrip(b"=").decode("ascii")
-
-
-def token_response() -> requests.Response:
-    response = requests.Response()
-    response.request = requests.PreparedRequest()
-    response.status_code = 200
-    response.headers["Content-Type"] = "application/json"
-    response._content = b'{"access_token": "test_token", "token_type": "Bearer"}'
-    return response
+from .oauth_helpers import s256_challenge, token_response
 
 
 class TestAuthorisationCodeFlowPCKE:

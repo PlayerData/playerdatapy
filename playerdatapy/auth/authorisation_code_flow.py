@@ -5,7 +5,9 @@ from .authorisation_code_flow_base import AuthorisationCodeFlowBase
 
 
 class AuthorisationCodeFlow(AuthorisationCodeFlowBase):
-    """Handles oauth2 authorisation code flow and token management."""
+    """Handles oauth2 authorisation code flow with PKCE and a client secret, and token management."""
+
+    pkce = "S256"
 
     def __init__(
         self,

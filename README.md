@@ -89,6 +89,7 @@ Authorisation code flow with PKCE is used to authenticate users with non_confide
 ### Authorisation Code Flow
 
 Authorisation code flow is used to authenticate users with confidential credentials.
+It also uses PKCE, alongside the client secret.
 
 ### Client Credentials Flow  
 
