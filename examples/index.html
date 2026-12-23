@@ -642,6 +642,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#create-a-session-and-attach-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Create a session and attach data
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -2743,6 +2754,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#create-a-session-and-attach-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Create a session and attach data
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -2842,6 +2864,221 @@
 <a id="__codelineno-1-63" name="__codelineno-1-63" href="#__codelineno-1-63"></a><span class="n">asyncio</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">main</span><span class="p">())</span>
 </code></pre></div>
 <p>For the typed/pydantic equivalent, see <a href="https://github.com/PlayerData/playerdatapy/blob/main/examples/pydantic/quick_start.py"><code>examples/pydantic/quick_start.py</code></a>.</p>
+<h2 id="create-a-session-and-attach-data">Create a session and attach data<a class="headerlink" href="#create-a-session-and-attach-data" title="Permanent link">&para;</a></h2>
+<p>Writing data takes two mutations: <code>createSession</code> creates the session record, then <code>upsertDataRecordings</code> attaches each athlete's data recording to it.</p>
+<div class="admonition warning">
+<p class="admonition-title">Mutations write real data</p>
+<p>These mutations change real data in the account you sign in with. Try them with a test session first. The IDs below (<code>CLUB_ID</code>, <code>ATHLETE_ID</code>, <code>EDGE_ID</code>) are placeholders for your own.</p>
+</div>
+<h3 id="1-authenticate-with-the-authorisation-code-flow">1. Authenticate with the authorisation code flow<a class="headerlink" href="#1-authenticate-with-the-authorisation-code-flow" title="Permanent link">&para;</a></h3>
+<p>Client credentials are read-only and cannot run mutations, so use an authorisation code flow. The signed-in user must also be staff on the club. See <a href="../auth/#choosing-a-grant-type">Authentication</a> for the flows and how to choose between them.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">playerdatapy.gqlauth</span><span class="w"> </span><span class="kn">import</span> <span class="n">AuthenticationType</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">playerdatapy.playerdata_api</span><span class="w"> </span><span class="kn">import</span> <span class="n">PlayerDataAPI</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="n">api</span> <span class="o">=</span> <span class="n">PlayerDataAPI</span><span class="p">(</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>    <span class="n">client_id</span><span class="o">=</span><span class="s2">&quot;...&quot;</span><span class="p">,</span>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>    <span class="n">authentication_type</span><span class="o">=</span><span class="n">AuthenticationType</span><span class="o">.</span><span class="n">AUTHORISATION_CODE_FLOW_PCKE</span><span class="p">,</span>
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="p">)</span>
+</code></pre></div>
+<h3 id="2-create-the-session-typed-client">2. Create the session (typed client)<a class="headerlink" href="#2-create-the-session-typed-client" title="Permanent link">&para;</a></h3>
+<p><code>Mutation.create_session()</code> takes a <code>MutateSessionAttributes</code>. A training session needs a club, a session type, and start and end times. Also pass <code>athlete_ids</code>: the next step only attaches data for athletes who are in the session.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="kn">import</span> <span class="n">datetime</span><span class="p">,</span> <span class="n">timezone</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="kn">from</span><span class="w"> </span><span class="nn">playerdatapy.custom_fields</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>    <span class="n">CreateSessionPayloadFields</span><span class="p">,</span>
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>    <span class="n">SessionInterface</span><span class="p">,</span>
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>    <span class="n">ValidationErrorFields</span><span class="p">,</span>
+<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="p">)</span>
+<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="kn">from</span><span class="w"> </span><span class="nn">playerdatapy.custom_mutations</span><span class="w"> </span><span class="kn">import</span> <span class="n">Mutation</span>
+<a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a><span class="kn">from</span><span class="w"> </span><span class="nn">playerdatapy.enums</span><span class="w"> </span><span class="kn">import</span> <span class="n">SessionTypeEnum</span>
+<a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a><span class="kn">from</span><span class="w"> </span><span class="nn">playerdatapy.input_types</span><span class="w"> </span><span class="kn">import</span> <span class="n">MutateSessionAttributes</span>
+<a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a>
+<a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a><span class="n">create_session</span> <span class="o">=</span> <span class="n">Mutation</span><span class="o">.</span><span class="n">create_session</span><span class="p">(</span>
+<a id="__codelineno-3-13" name="__codelineno-3-13" href="#__codelineno-3-13"></a>    <span class="n">MutateSessionAttributes</span><span class="p">(</span>
+<a id="__codelineno-3-14" name="__codelineno-3-14" href="#__codelineno-3-14"></a>        <span class="n">clubId</span><span class="o">=</span><span class="s2">&quot;CLUB_ID&quot;</span><span class="p">,</span>
+<a id="__codelineno-3-15" name="__codelineno-3-15" href="#__codelineno-3-15"></a>        <span class="n">sessionType</span><span class="o">=</span><span class="n">SessionTypeEnum</span><span class="o">.</span><span class="n">TrainingSession</span><span class="p">,</span>
+<a id="__codelineno-3-16" name="__codelineno-3-16" href="#__codelineno-3-16"></a>        <span class="n">startTime</span><span class="o">=</span><span class="n">datetime</span><span class="p">(</span><span class="mi">2026</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">tzinfo</span><span class="o">=</span><span class="n">timezone</span><span class="o">.</span><span class="n">utc</span><span class="p">)</span><span class="o">.</span><span class="n">isoformat</span><span class="p">(),</span>
+<a id="__codelineno-3-17" name="__codelineno-3-17" href="#__codelineno-3-17"></a>        <span class="n">endTime</span><span class="o">=</span><span class="n">datetime</span><span class="p">(</span><span class="mi">2026</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">11</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">tzinfo</span><span class="o">=</span><span class="n">timezone</span><span class="o">.</span><span class="n">utc</span><span class="p">)</span><span class="o">.</span><span class="n">isoformat</span><span class="p">(),</span>
+<a id="__codelineno-3-18" name="__codelineno-3-18" href="#__codelineno-3-18"></a>        <span class="n">athleteIds</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;ATHLETE_ID&quot;</span><span class="p">],</span>
+<a id="__codelineno-3-19" name="__codelineno-3-19" href="#__codelineno-3-19"></a>    <span class="p">)</span>
+<a id="__codelineno-3-20" name="__codelineno-3-20" href="#__codelineno-3-20"></a><span class="p">)</span><span class="o">.</span><span class="n">fields</span><span class="p">(</span>
+<a id="__codelineno-3-21" name="__codelineno-3-21" href="#__codelineno-3-21"></a>    <span class="n">CreateSessionPayloadFields</span><span class="o">.</span><span class="n">session</span><span class="p">()</span><span class="o">.</span><span class="n">fields</span><span class="p">(</span>
+<a id="__codelineno-3-22" name="__codelineno-3-22" href="#__codelineno-3-22"></a>        <span class="n">SessionInterface</span><span class="o">.</span><span class="n">id</span><span class="p">,</span>
+<a id="__codelineno-3-23" name="__codelineno-3-23" href="#__codelineno-3-23"></a>        <span class="n">SessionInterface</span><span class="o">.</span><span class="n">start_time</span><span class="p">,</span>
+<a id="__codelineno-3-24" name="__codelineno-3-24" href="#__codelineno-3-24"></a>    <span class="p">),</span>
+<a id="__codelineno-3-25" name="__codelineno-3-25" href="#__codelineno-3-25"></a>    <span class="n">CreateSessionPayloadFields</span><span class="o">.</span><span class="n">errors</span><span class="p">()</span><span class="o">.</span><span class="n">fields</span><span class="p">(</span><span class="n">ValidationErrorFields</span><span class="o">.</span><span class="n">full_messages</span><span class="p">),</span>
+<a id="__codelineno-3-26" name="__codelineno-3-26" href="#__codelineno-3-26"></a><span class="p">)</span>
+</code></pre></div>
+<p>For a match, use <code>SessionTypeEnum.MatchSession</code> and also set <code>matchTypeId</code> and <code>periods</code>. Validation fails without them. Dates are ISO 8601 strings. The other optional inputs are listed in the <a href="../schema/">schema reference</a>.</p>
+<p>Input names are not checked when you build the model, so a misspelt name is silently dropped. Check the spelling against the schema reference.</p>
+<h3 id="3-attach-data-with-upsertdatarecordings">3. Attach data with <code>upsertDataRecordings</code><a class="headerlink" href="#3-attach-data-with-upsertdatarecordings" title="Permanent link">&para;</a></h3>
+<p><code>upsertDataRecordings</code> is on the typed client too, through <code>Mutation.upsert_data_recordings()</code>. It takes the session ID and a list of <code>UpsertDataRecordingsAttributes</code>, one per athlete. Each needs an <code>athleteId</code> and an <code>edgeId</code>, the EDGE that recorded the athlete.</p>
+<div class="admonition warning">
+<p class="admonition-title">Always send <code>edgeId</code></p>
+<p>The schema marks <code>edgeId</code> as optional, but leaving it out removes that athlete's existing recording from the session. The same happens if the EDGE had no owner at the session's start time. When you resend an athlete, send their <code>edgeId</code> again.</p>
+</div>
+<p>This script runs steps 2 and 3 in one event loop, reusing <code>api</code> and <code>create_session</code> from above:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">asyncio</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="kn">from</span><span class="w"> </span><span class="nn">playerdatapy.custom_fields</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>    <span class="n">AthleteFields</span><span class="p">,</span>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>    <span class="n">DataRecordingFields</span><span class="p">,</span>
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>    <span class="n">EdgeFields</span><span class="p">,</span>
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>    <span class="n">UpsertDataRecordingsPayloadFields</span><span class="p">,</span>
+<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="p">)</span>
+<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a><span class="kn">from</span><span class="w"> </span><span class="nn">playerdatapy.input_types</span><span class="w"> </span><span class="kn">import</span> <span class="n">UpsertDataRecordingsAttributes</span>
+<a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a>
+<a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a>
+<a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a><span class="k">def</span><span class="w"> </span><span class="nf">upsert_recordings</span><span class="p">(</span><span class="n">session_id</span><span class="p">):</span>
+<a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a>    <span class="k">return</span> <span class="n">Mutation</span><span class="o">.</span><span class="n">upsert_data_recordings</span><span class="p">(</span>
+<a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a>        <span class="n">session_id</span><span class="o">=</span><span class="n">session_id</span><span class="p">,</span>
+<a id="__codelineno-4-15" name="__codelineno-4-15" href="#__codelineno-4-15"></a>        <span class="n">attributes</span><span class="o">=</span><span class="p">[</span>
+<a id="__codelineno-4-16" name="__codelineno-4-16" href="#__codelineno-4-16"></a>            <span class="n">UpsertDataRecordingsAttributes</span><span class="p">(</span><span class="n">athleteId</span><span class="o">=</span><span class="s2">&quot;ATHLETE_ID&quot;</span><span class="p">,</span> <span class="n">edgeId</span><span class="o">=</span><span class="s2">&quot;EDGE_ID&quot;</span><span class="p">),</span>
+<a id="__codelineno-4-17" name="__codelineno-4-17" href="#__codelineno-4-17"></a>        <span class="p">],</span>
+<a id="__codelineno-4-18" name="__codelineno-4-18" href="#__codelineno-4-18"></a>    <span class="p">)</span><span class="o">.</span><span class="n">fields</span><span class="p">(</span>
+<a id="__codelineno-4-19" name="__codelineno-4-19" href="#__codelineno-4-19"></a>        <span class="n">UpsertDataRecordingsPayloadFields</span><span class="o">.</span><span class="n">data_recordings</span><span class="p">()</span><span class="o">.</span><span class="n">fields</span><span class="p">(</span>
+<a id="__codelineno-4-20" name="__codelineno-4-20" href="#__codelineno-4-20"></a>            <span class="n">DataRecordingFields</span><span class="o">.</span><span class="n">athlete</span><span class="p">()</span><span class="o">.</span><span class="n">fields</span><span class="p">(</span><span class="n">AthleteFields</span><span class="o">.</span><span class="n">id</span><span class="p">),</span>
+<a id="__codelineno-4-21" name="__codelineno-4-21" href="#__codelineno-4-21"></a>            <span class="n">DataRecordingFields</span><span class="o">.</span><span class="n">edge</span><span class="p">()</span><span class="o">.</span><span class="n">fields</span><span class="p">(</span><span class="n">EdgeFields</span><span class="o">.</span><span class="n">id</span><span class="p">),</span>
+<a id="__codelineno-4-22" name="__codelineno-4-22" href="#__codelineno-4-22"></a>        <span class="p">),</span>
+<a id="__codelineno-4-23" name="__codelineno-4-23" href="#__codelineno-4-23"></a>        <span class="n">UpsertDataRecordingsPayloadFields</span><span class="o">.</span><span class="n">errors</span><span class="p">()</span><span class="o">.</span><span class="n">fields</span><span class="p">(</span>
+<a id="__codelineno-4-24" name="__codelineno-4-24" href="#__codelineno-4-24"></a>            <span class="n">ValidationErrorFields</span><span class="o">.</span><span class="n">full_messages</span>
+<a id="__codelineno-4-25" name="__codelineno-4-25" href="#__codelineno-4-25"></a>        <span class="p">),</span>
+<a id="__codelineno-4-26" name="__codelineno-4-26" href="#__codelineno-4-26"></a>    <span class="p">)</span>
+<a id="__codelineno-4-27" name="__codelineno-4-27" href="#__codelineno-4-27"></a>
+<a id="__codelineno-4-28" name="__codelineno-4-28" href="#__codelineno-4-28"></a>
+<a id="__codelineno-4-29" name="__codelineno-4-29" href="#__codelineno-4-29"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">():</span>
+<a id="__codelineno-4-30" name="__codelineno-4-30" href="#__codelineno-4-30"></a>    <span class="n">result</span> <span class="o">=</span> <span class="k">await</span> <span class="n">api</span><span class="o">.</span><span class="n">run_mutations</span><span class="p">(</span><span class="s2">&quot;CreateSession&quot;</span><span class="p">,</span> <span class="n">create_session</span><span class="p">)</span>
+<a id="__codelineno-4-31" name="__codelineno-4-31" href="#__codelineno-4-31"></a>    <span class="n">payload</span> <span class="o">=</span> <span class="n">result</span><span class="p">[</span><span class="s2">&quot;createSession&quot;</span><span class="p">]</span>
+<a id="__codelineno-4-32" name="__codelineno-4-32" href="#__codelineno-4-32"></a>    <span class="k">if</span> <span class="n">payload</span><span class="p">[</span><span class="s2">&quot;errors&quot;</span><span class="p">]:</span>
+<a id="__codelineno-4-33" name="__codelineno-4-33" href="#__codelineno-4-33"></a>        <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="n">payload</span><span class="p">[</span><span class="s2">&quot;errors&quot;</span><span class="p">])</span>
+<a id="__codelineno-4-34" name="__codelineno-4-34" href="#__codelineno-4-34"></a>    <span class="n">session_id</span> <span class="o">=</span> <span class="n">payload</span><span class="p">[</span><span class="s2">&quot;session&quot;</span><span class="p">][</span><span class="s2">&quot;id&quot;</span><span class="p">]</span>
+<a id="__codelineno-4-35" name="__codelineno-4-35" href="#__codelineno-4-35"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Created session&quot;</span><span class="p">,</span> <span class="n">session_id</span><span class="p">)</span>
+<a id="__codelineno-4-36" name="__codelineno-4-36" href="#__codelineno-4-36"></a>
+<a id="__codelineno-4-37" name="__codelineno-4-37" href="#__codelineno-4-37"></a>    <span class="n">result</span> <span class="o">=</span> <span class="k">await</span> <span class="n">api</span><span class="o">.</span><span class="n">run_mutations</span><span class="p">(</span>
+<a id="__codelineno-4-38" name="__codelineno-4-38" href="#__codelineno-4-38"></a>        <span class="s2">&quot;UpsertDataRecordings&quot;</span><span class="p">,</span> <span class="n">upsert_recordings</span><span class="p">(</span><span class="n">session_id</span><span class="p">)</span>
+<a id="__codelineno-4-39" name="__codelineno-4-39" href="#__codelineno-4-39"></a>    <span class="p">)</span>
+<a id="__codelineno-4-40" name="__codelineno-4-40" href="#__codelineno-4-40"></a>    <span class="n">payload</span> <span class="o">=</span> <span class="n">result</span><span class="p">[</span><span class="s2">&quot;upsertDataRecordings&quot;</span><span class="p">]</span>
+<a id="__codelineno-4-41" name="__codelineno-4-41" href="#__codelineno-4-41"></a>    <span class="k">if</span> <span class="n">payload</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+<a id="__codelineno-4-42" name="__codelineno-4-42" href="#__codelineno-4-42"></a>        <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">&quot;No recordings attached&quot;</span><span class="p">)</span>
+<a id="__codelineno-4-43" name="__codelineno-4-43" href="#__codelineno-4-43"></a>    <span class="k">if</span> <span class="n">payload</span><span class="p">[</span><span class="s2">&quot;errors&quot;</span><span class="p">]:</span>
+<a id="__codelineno-4-44" name="__codelineno-4-44" href="#__codelineno-4-44"></a>        <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="n">payload</span><span class="p">[</span><span class="s2">&quot;errors&quot;</span><span class="p">])</span>
+<a id="__codelineno-4-45" name="__codelineno-4-45" href="#__codelineno-4-45"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Attached&quot;</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">payload</span><span class="p">[</span><span class="s2">&quot;dataRecordings&quot;</span><span class="p">]),</span> <span class="s2">&quot;recordings&quot;</span><span class="p">)</span>
+<a id="__codelineno-4-46" name="__codelineno-4-46" href="#__codelineno-4-46"></a>
+<a id="__codelineno-4-47" name="__codelineno-4-47" href="#__codelineno-4-47"></a>
+<a id="__codelineno-4-48" name="__codelineno-4-48" href="#__codelineno-4-48"></a><span class="n">asyncio</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">main</span><span class="p">())</span>
+</code></pre></div>
+<p>Afterwards, check that <code>dataRecordings</code> has one entry for each athlete you sent. The mutation is an upsert: sending the same athlete and EDGE again updates the recording rather than adding a second one.</p>
+<p><code>upsertDataRecordings</code> can return <code>null</code> with no <code>errors</code>. That happens when none of the athletes you send are in the session, or none of their EDGEs were owned at the session's start time, so check for <code>None</code> before reading <code>errors</code>.</p>
+<h3 id="4-direct-graphql-equivalent">4. Direct GraphQL equivalent<a class="headerlink" href="#4-direct-graphql-equivalent" title="Permanent link">&para;</a></h3>
+<p>The same two calls with <code>gqlclient.Client</code> and raw query strings:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">asyncio</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="kn">import</span><span class="w"> </span><span class="nn">httpx</span>
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="kn">from</span><span class="w"> </span><span class="nn">playerdatapy.constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">GRAPHQL_URL</span>
+<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="kn">from</span><span class="w"> </span><span class="nn">playerdatapy.gqlauth</span><span class="w"> </span><span class="kn">import</span> <span class="n">AuthenticationType</span><span class="p">,</span> <span class="n">GraphqlAuth</span>
+<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="kn">from</span><span class="w"> </span><span class="nn">playerdatapy.gqlclient</span><span class="w"> </span><span class="kn">import</span> <span class="n">Client</span>
+<a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a>
+<a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a><span class="n">CREATE_SESSION</span> <span class="o">=</span> <span class="s2">&quot;&quot;&quot;</span>
+<a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a><span class="s2">mutation CreateSession($attributes: MutateSessionAttributes!) {</span>
+<a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a><span class="s2">  createSession(attributes: $attributes) {</span>
+<a id="__codelineno-5-12" name="__codelineno-5-12" href="#__codelineno-5-12"></a><span class="s2">    session { id startTime }</span>
+<a id="__codelineno-5-13" name="__codelineno-5-13" href="#__codelineno-5-13"></a><span class="s2">    errors { fullMessages }</span>
+<a id="__codelineno-5-14" name="__codelineno-5-14" href="#__codelineno-5-14"></a><span class="s2">  }</span>
+<a id="__codelineno-5-15" name="__codelineno-5-15" href="#__codelineno-5-15"></a><span class="s2">}</span>
+<a id="__codelineno-5-16" name="__codelineno-5-16" href="#__codelineno-5-16"></a><span class="s2">&quot;&quot;&quot;</span>
+<a id="__codelineno-5-17" name="__codelineno-5-17" href="#__codelineno-5-17"></a>
+<a id="__codelineno-5-18" name="__codelineno-5-18" href="#__codelineno-5-18"></a><span class="n">UPSERT_DATA_RECORDINGS</span> <span class="o">=</span> <span class="s2">&quot;&quot;&quot;</span>
+<a id="__codelineno-5-19" name="__codelineno-5-19" href="#__codelineno-5-19"></a><span class="s2">mutation UpsertDataRecordings(</span>
+<a id="__codelineno-5-20" name="__codelineno-5-20" href="#__codelineno-5-20"></a><span class="s2">  $sessionId: ID!</span>
+<a id="__codelineno-5-21" name="__codelineno-5-21" href="#__codelineno-5-21"></a><span class="s2">  $attributes: [UpsertDataRecordingsAttributes!]!</span>
+<a id="__codelineno-5-22" name="__codelineno-5-22" href="#__codelineno-5-22"></a><span class="s2">) {</span>
+<a id="__codelineno-5-23" name="__codelineno-5-23" href="#__codelineno-5-23"></a><span class="s2">  upsertDataRecordings(sessionId: $sessionId, attributes: $attributes) {</span>
+<a id="__codelineno-5-24" name="__codelineno-5-24" href="#__codelineno-5-24"></a><span class="s2">    dataRecordings { athlete { id } edge { id } }</span>
+<a id="__codelineno-5-25" name="__codelineno-5-25" href="#__codelineno-5-25"></a><span class="s2">    errors { fullMessages }</span>
+<a id="__codelineno-5-26" name="__codelineno-5-26" href="#__codelineno-5-26"></a><span class="s2">  }</span>
+<a id="__codelineno-5-27" name="__codelineno-5-27" href="#__codelineno-5-27"></a><span class="s2">}</span>
+<a id="__codelineno-5-28" name="__codelineno-5-28" href="#__codelineno-5-28"></a><span class="s2">&quot;&quot;&quot;</span>
+<a id="__codelineno-5-29" name="__codelineno-5-29" href="#__codelineno-5-29"></a>
+<a id="__codelineno-5-30" name="__codelineno-5-30" href="#__codelineno-5-30"></a><span class="n">auth</span> <span class="o">=</span> <span class="n">GraphqlAuth</span><span class="p">(</span>
+<a id="__codelineno-5-31" name="__codelineno-5-31" href="#__codelineno-5-31"></a>    <span class="n">client_id</span><span class="o">=</span><span class="s2">&quot;...&quot;</span><span class="p">,</span>
+<a id="__codelineno-5-32" name="__codelineno-5-32" href="#__codelineno-5-32"></a>    <span class="nb">type</span><span class="o">=</span><span class="n">AuthenticationType</span><span class="o">.</span><span class="n">AUTHORISATION_CODE_FLOW_PCKE</span><span class="p">,</span>
+<a id="__codelineno-5-33" name="__codelineno-5-33" href="#__codelineno-5-33"></a><span class="p">)</span>
+<a id="__codelineno-5-34" name="__codelineno-5-34" href="#__codelineno-5-34"></a>
+<a id="__codelineno-5-35" name="__codelineno-5-35" href="#__codelineno-5-35"></a>
+<a id="__codelineno-5-36" name="__codelineno-5-36" href="#__codelineno-5-36"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">():</span>
+<a id="__codelineno-5-37" name="__codelineno-5-37" href="#__codelineno-5-37"></a>    <span class="n">client</span> <span class="o">=</span> <span class="n">Client</span><span class="p">(</span>
+<a id="__codelineno-5-38" name="__codelineno-5-38" href="#__codelineno-5-38"></a>        <span class="n">url</span><span class="o">=</span><span class="n">GRAPHQL_URL</span><span class="p">,</span>
+<a id="__codelineno-5-39" name="__codelineno-5-39" href="#__codelineno-5-39"></a>        <span class="n">http_client</span><span class="o">=</span><span class="n">httpx</span><span class="o">.</span><span class="n">AsyncClient</span><span class="p">(</span><span class="n">auth</span><span class="o">=</span><span class="n">auth</span><span class="o">.</span><span class="n">httpx_auth</span><span class="p">),</span>
+<a id="__codelineno-5-40" name="__codelineno-5-40" href="#__codelineno-5-40"></a>    <span class="p">)</span>
+<a id="__codelineno-5-41" name="__codelineno-5-41" href="#__codelineno-5-41"></a>
+<a id="__codelineno-5-42" name="__codelineno-5-42" href="#__codelineno-5-42"></a>    <span class="n">response</span> <span class="o">=</span> <span class="k">await</span> <span class="n">client</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span>
+<a id="__codelineno-5-43" name="__codelineno-5-43" href="#__codelineno-5-43"></a>        <span class="n">query</span><span class="o">=</span><span class="n">CREATE_SESSION</span><span class="p">,</span>
+<a id="__codelineno-5-44" name="__codelineno-5-44" href="#__codelineno-5-44"></a>        <span class="n">variables</span><span class="o">=</span><span class="p">{</span>
+<a id="__codelineno-5-45" name="__codelineno-5-45" href="#__codelineno-5-45"></a>            <span class="s2">&quot;attributes&quot;</span><span class="p">:</span> <span class="p">{</span>
+<a id="__codelineno-5-46" name="__codelineno-5-46" href="#__codelineno-5-46"></a>                <span class="s2">&quot;clubId&quot;</span><span class="p">:</span> <span class="s2">&quot;CLUB_ID&quot;</span><span class="p">,</span>
+<a id="__codelineno-5-47" name="__codelineno-5-47" href="#__codelineno-5-47"></a>                <span class="s2">&quot;sessionType&quot;</span><span class="p">:</span> <span class="s2">&quot;TrainingSession&quot;</span><span class="p">,</span>
+<a id="__codelineno-5-48" name="__codelineno-5-48" href="#__codelineno-5-48"></a>                <span class="s2">&quot;startTime&quot;</span><span class="p">:</span> <span class="s2">&quot;2026-01-10T10:00:00Z&quot;</span><span class="p">,</span>
+<a id="__codelineno-5-49" name="__codelineno-5-49" href="#__codelineno-5-49"></a>                <span class="s2">&quot;endTime&quot;</span><span class="p">:</span> <span class="s2">&quot;2026-01-10T11:00:00Z&quot;</span><span class="p">,</span>
+<a id="__codelineno-5-50" name="__codelineno-5-50" href="#__codelineno-5-50"></a>                <span class="s2">&quot;athleteIds&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;ATHLETE_ID&quot;</span><span class="p">],</span>
+<a id="__codelineno-5-51" name="__codelineno-5-51" href="#__codelineno-5-51"></a>            <span class="p">}</span>
+<a id="__codelineno-5-52" name="__codelineno-5-52" href="#__codelineno-5-52"></a>        <span class="p">},</span>
+<a id="__codelineno-5-53" name="__codelineno-5-53" href="#__codelineno-5-53"></a>    <span class="p">)</span>
+<a id="__codelineno-5-54" name="__codelineno-5-54" href="#__codelineno-5-54"></a>    <span class="n">payload</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">get_data</span><span class="p">(</span><span class="n">response</span><span class="p">)[</span><span class="s2">&quot;createSession&quot;</span><span class="p">]</span>
+<a id="__codelineno-5-55" name="__codelineno-5-55" href="#__codelineno-5-55"></a>    <span class="k">if</span> <span class="n">payload</span><span class="p">[</span><span class="s2">&quot;errors&quot;</span><span class="p">]:</span>
+<a id="__codelineno-5-56" name="__codelineno-5-56" href="#__codelineno-5-56"></a>        <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="n">payload</span><span class="p">[</span><span class="s2">&quot;errors&quot;</span><span class="p">])</span>
+<a id="__codelineno-5-57" name="__codelineno-5-57" href="#__codelineno-5-57"></a>    <span class="n">session_id</span> <span class="o">=</span> <span class="n">payload</span><span class="p">[</span><span class="s2">&quot;session&quot;</span><span class="p">][</span><span class="s2">&quot;id&quot;</span><span class="p">]</span>
+<a id="__codelineno-5-58" name="__codelineno-5-58" href="#__codelineno-5-58"></a>
+<a id="__codelineno-5-59" name="__codelineno-5-59" href="#__codelineno-5-59"></a>    <span class="n">response</span> <span class="o">=</span> <span class="k">await</span> <span class="n">client</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span>
+<a id="__codelineno-5-60" name="__codelineno-5-60" href="#__codelineno-5-60"></a>        <span class="n">query</span><span class="o">=</span><span class="n">UPSERT_DATA_RECORDINGS</span><span class="p">,</span>
+<a id="__codelineno-5-61" name="__codelineno-5-61" href="#__codelineno-5-61"></a>        <span class="n">variables</span><span class="o">=</span><span class="p">{</span>
+<a id="__codelineno-5-62" name="__codelineno-5-62" href="#__codelineno-5-62"></a>            <span class="s2">&quot;sessionId&quot;</span><span class="p">:</span> <span class="n">session_id</span><span class="p">,</span>
+<a id="__codelineno-5-63" name="__codelineno-5-63" href="#__codelineno-5-63"></a>            <span class="s2">&quot;attributes&quot;</span><span class="p">:</span> <span class="p">[{</span><span class="s2">&quot;athleteId&quot;</span><span class="p">:</span> <span class="s2">&quot;ATHLETE_ID&quot;</span><span class="p">,</span> <span class="s2">&quot;edgeId&quot;</span><span class="p">:</span> <span class="s2">&quot;EDGE_ID&quot;</span><span class="p">}],</span>
+<a id="__codelineno-5-64" name="__codelineno-5-64" href="#__codelineno-5-64"></a>        <span class="p">},</span>
+<a id="__codelineno-5-65" name="__codelineno-5-65" href="#__codelineno-5-65"></a>    <span class="p">)</span>
+<a id="__codelineno-5-66" name="__codelineno-5-66" href="#__codelineno-5-66"></a>    <span class="nb">print</span><span class="p">(</span><span class="n">client</span><span class="o">.</span><span class="n">get_data</span><span class="p">(</span><span class="n">response</span><span class="p">)[</span><span class="s2">&quot;upsertDataRecordings&quot;</span><span class="p">])</span>
+<a id="__codelineno-5-67" name="__codelineno-5-67" href="#__codelineno-5-67"></a>
+<a id="__codelineno-5-68" name="__codelineno-5-68" href="#__codelineno-5-68"></a>
+<a id="__codelineno-5-69" name="__codelineno-5-69" href="#__codelineno-5-69"></a><span class="n">asyncio</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">main</span><span class="p">())</span>
+</code></pre></div>
+<h3 id="5-common-errors">5. Common errors<a class="headerlink" href="#5-common-errors" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Cause</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>errors[].extensions.permissionError: true</code> on <code>createSession</code></td>
+<td>The token came from the client credentials flow, which cannot write, or the signed-in user is not staff on the club</td>
+<td>Use an <a href="../auth/#choosing-a-grant-type">authorisation code flow</a> and see <a href="../auth/#permissions">Permissions</a></td>
+</tr>
+<tr>
+<td><code>200 OK</code> with <code>errors</code> naming a variable or input field</td>
+<td>The query or variables don't match the schema</td>
+<td>Check names against the <a href="../schema/">schema reference</a></td>
+</tr>
+<tr>
+<td><code>createSession</code> returns <code>session: null</code> with entries in <code>errors</code></td>
+<td>A validation failure, for example a missing club or time, or a match without <code>matchTypeId</code> and <code>periods</code></td>
+<td>Read <code>errors[].fullMessages</code>, fix the input and resend</td>
+</tr>
+<tr>
+<td><code>upsertDataRecordings</code> returns <code>null</code> with no <code>errors</code></td>
+<td>None of the athletes are in the session, or none have an EDGE owned at its start time</td>
+<td>Pass <code>athlete_ids</code> when you create the session, and check each <code>edgeId</code></td>
+</tr>
+<tr>
+<td>An athlete's recording disappears after <code>upsertDataRecordings</code></td>
+<td>The athlete was sent without an <code>edgeId</code></td>
+<td>Send <code>edgeId</code> every time</td>
+</tr>
+</tbody>
+</table>
+<p>A failed mutation can return <code>200 OK</code> with the details in the <code>errors</code> array, so check it every time. More in <a href="../errors/">Errors</a> and the <a href="../faq/#can-i-write-or-update-data-mutate-via-the-api">FAQ</a>.</p>
 
 
 

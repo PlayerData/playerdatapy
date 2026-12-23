@@ -3418,7 +3418,7 @@
 <p>For the exact response shapes, see <a href="#troubleshooting">Troubleshooting</a> below.</p>
 <h3 id="can-i-write-or-update-data-mutate-via-the-api">Can I write or update data (mutate) via the API?<a class="headerlink" href="#can-i-write-or-update-data-mutate-via-the-api" title="Permanent link">&para;</a></h3>
 <p>Yes, but only under the Authorisation Code Grant. Client credentials cannot write under any configuration.</p>
-<p>Note that <code>createSession</code> only creates the session record — attaching data needs a second call to <code>upsertDataRecordings</code>.</p>
+<p>Note that <code>createSession</code> only creates the session record — attaching data needs a second call to <code>upsertDataRecordings</code>. For a worked example of both calls, see <a href="../examples/#create-a-session-and-attach-data">Create a session and attach data</a>.</p>
 <h3 id="is-the-graphiql-playground-safe-to-use">Is the GraphiQL Playground safe to use?<a class="headerlink" href="#is-the-graphiql-playground-safe-to-use" title="Permanent link">&para;</a></h3>
 <p>Yes — but mutations run against <strong>real production data</strong>.</p>
 <h3 id="do-access-tokens-expire">Do access tokens expire?<a class="headerlink" href="#do-access-tokens-expire" title="Permanent link">&para;</a></h3>
@@ -3524,7 +3524,7 @@
 <td>This is the expected error shape, not a bug. See <a href="../auth/#permissions">Permissions</a> for which applies to your grant</td>
 </tr>
 <tr>
-<td>Empty <code>500</code> on a mutation, with a client-credentials token</td>
+<td><code>200</code> with <code>errors[].extensions.permissionError: true</code> on a mutation, with a client-credentials token</td>
 <td>Client credentials cannot write</td>
 <td>Use the <a href="../auth/#choosing-a-grant-type">authorisation code grant</a> for anything that mutates. Contact support if you need to change your credential type</td>
 </tr>
