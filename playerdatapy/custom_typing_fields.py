@@ -1113,6 +1113,12 @@ class DuplicateSurveyPayloadGraphQLField(GraphQLField):
         return self
 
 
+class DuplicateVideoClipPayloadGraphQLField(GraphQLField):
+    def alias(self, alias: str) -> "DuplicateVideoClipPayloadGraphQLField":
+        self._alias = alias
+        return self
+
+
 class EdgeGraphQLField(GraphQLField):
     def alias(self, alias: str) -> "EdgeGraphQLField":
         self._alias = alias
@@ -1163,6 +1169,12 @@ class EventGraphQLField(GraphQLField):
 
 class EventColourGraphQLField(GraphQLField):
     def alias(self, alias: str) -> "EventColourGraphQLField":
+        self._alias = alias
+        return self
+
+
+class EventDwellMsGraphQLField(GraphQLField):
+    def alias(self, alias: str) -> "EventDwellMsGraphQLField":
         self._alias = alias
         return self
 

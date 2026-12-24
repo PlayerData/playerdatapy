@@ -254,6 +254,10 @@ class BandedJumpZoneLowerBoundsInput(BaseModel):
 class BulkAthleteRowInput(BaseModel):
     """A single athlete row for bulk import"""
 
+    athlete_group_ids: Optional[list[str]] = Field(
+        alias="athleteGroupIds", default=None
+    )
+    "Groups that the athlete joins when this row creates it"
     date_of_birth: str = Field(alias="dateOfBirth")
     "The athlete's date of birth"
     email: str
@@ -630,6 +634,27 @@ class EdgeSessionFilter(BaseModel):
     "Filter by edge ID"
     synced_after: Optional[list[Any]] = Field(alias="syncedAfter", default=None)
     "Filter by edges synced after date"
+
+
+class EventDwellMsInput(BaseModel):
+    """Per-family event dwell times in ms. Omit a family to leave it untouched."""
+
+    acceleration_ms: Optional[int] = Field(alias="accelerationMs", default=None)
+    "Dwell above an acceleration zone before a GPS acceleration event is registered, in ms"
+    deceleration_ms: Optional[int] = Field(alias="decelerationMs", default=None)
+    "Dwell above a deceleration zone before a GPS deceleration event is registered, in ms"
+    imu_acceleration_ms: Optional[int] = Field(alias="imuAccelerationMs", default=None)
+    "Dwell above an IMU acceleration zone before an acceleration event is registered, in ms"
+    imu_deceleration_ms: Optional[int] = Field(alias="imuDecelerationMs", default=None)
+    "Dwell above an IMU deceleration zone before a deceleration event is registered, in ms"
+    max_speed_ms: Optional[int] = Field(alias="maxSpeedMs", default=None)
+    "Rolling window used for the max speed metric, in ms"
+    ninety_percent_max_speed_ms: Optional[int] = Field(
+        alias="ninetyPercentMaxSpeedMs", default=None
+    )
+    "Dwell above 90% of max speed before an event is registered, in ms"
+    speedzone_ms: Optional[int] = Field(alias="speedzoneMs", default=None)
+    "Dwell above a speed zone before a speedzone event is registered, in ms"
 
 
 class FlexibleReportAttributes(BaseModel):
@@ -1481,6 +1506,9 @@ class UpdateClubSettingsAttributes(BaseModel):
         alias="autoEdgeAssignment", default=None
     )
     coachmate_enabled: Optional[bool] = Field(alias="coachmateEnabled", default=None)
+    event_dwell_ms: Optional["EventDwellMsInput"] = Field(
+        alias="eventDwellMs", default=None
+    )
     labelled_accelzones_lower_bounds_ms_2: Optional["AccelzoneLowerBoundsInput"] = (
         Field(alias="labelledAccelzonesLowerBoundsMs2", default=None)
     )
@@ -1683,6 +1711,10 @@ class UpsertDataRecordingsAttributes(BaseModel):
     "An ID for an athlete"
     edge_id: Optional[str] = Field(alias="edgeId", default=None)
     "An Edge ID"
+
+
+class VideoCameraOwnershipAvailableCameraOwnershipsFilter(BaseModel):
+    name_cont: Optional[str] = Field(alias="nameCont", default=None)
 
 
 class VideoCameraOwnershipCamerasCurrentlyOwnedFilter(BaseModel):

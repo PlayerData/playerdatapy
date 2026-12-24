@@ -92,6 +92,7 @@ from .custom_fields import (
     DuplicateSegmentPayloadFields,
     DuplicateSessionPayloadFields,
     DuplicateSurveyPayloadFields,
+    DuplicateVideoClipPayloadFields,
     EndEdgeOwnershipPayloadFields,
     FindOrCreateTemplateTagPayloadFields,
     GrantOrgAdminRolePayloadFields,
@@ -1876,6 +1877,17 @@ class Mutation:
         }
         return DuplicateSurveyPayloadFields(
             field_name="duplicateSurvey", arguments=cleared_arguments
+        )
+
+    @classmethod
+    def duplicate_video_clip(cls, id: str) -> DuplicateVideoClipPayloadFields:
+        """Creates a copy of a video clip in the same session"""
+        arguments: dict[str, dict[str, Any]] = {"id": {"type": "ID!", "value": id}}
+        cleared_arguments = {
+            key: value for key, value in arguments.items() if value["value"] is not None
+        }
+        return DuplicateVideoClipPayloadFields(
+            field_name="duplicateVideoClip", arguments=cleared_arguments
         )
 
     @classmethod

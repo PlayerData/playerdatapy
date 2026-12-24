@@ -179,6 +179,7 @@ from .custom_typing_fields import (
     DuplicateSegmentPayloadGraphQLField,
     DuplicateSessionPayloadGraphQLField,
     DuplicateSurveyPayloadGraphQLField,
+    DuplicateVideoClipPayloadGraphQLField,
     EdgeDataFileGraphQLField,
     EdgeDiagnosticInformationGraphQLField,
     EdgeGraphQLField,
@@ -187,6 +188,7 @@ from .custom_typing_fields import (
     EndEdgeOwnershipPayloadGraphQLField,
     EndpointGraphQLField,
     EventColourGraphQLField,
+    EventDwellMsGraphQLField,
     EventGraphQLField,
     ExamplePromptGraphQLField,
     ExtraParamsUnion,
@@ -494,6 +496,7 @@ from .input_types import (
     SurveysSurveyAssignmentBaseFilter,
     SurveysSurveyDistributionBaseFilter,
     TimeSpanAttributes,
+    VideoCameraOwnershipAvailableCameraOwnershipsFilter,
     VideoCameraOwnershipCamerasCurrentlyOwnedFilter,
 )
 
@@ -1243,6 +1246,14 @@ class AggregatedSessionMetricSetFields(GraphQLField):
         AggregatedSessionMetricSetGraphQLField("avgClubZoneOneDecelerationEvents")
     )
     "Average number of club zone 1 deceleration events"
+    avg_club_zone_one_plus_acceleration_distance_m: "AggregatedSessionMetricSetGraphQLField" = AggregatedSessionMetricSetGraphQLField(
+        "avgClubZoneOnePlusAccelerationDistanceM"
+    )
+    "Average club zone 1+ acceleration distance in metres"
+    avg_club_zone_one_plus_deceleration_distance_m: "AggregatedSessionMetricSetGraphQLField" = AggregatedSessionMetricSetGraphQLField(
+        "avgClubZoneOnePlusDecelerationDistanceM"
+    )
+    "Average club zone 1+ deceleration distance in metres"
     avg_club_zone_sprint_distance_m: "AggregatedSessionMetricSetGraphQLField" = (
         AggregatedSessionMetricSetGraphQLField("avgClubZoneSprintDistanceM")
     )
@@ -1351,6 +1362,14 @@ class AggregatedSessionMetricSetFields(GraphQLField):
         "avgClubZoneTwoPlusDecelerationEvents"
     )
     "Average number of club zone 2+ deceleration events"
+    avg_coefficient_of_effort: "AggregatedSessionMetricSetGraphQLField" = (
+        AggregatedSessionMetricSetGraphQLField("avgCoefficientOfEffort")
+    )
+    "Average coefficient of effort"
+    avg_coefficient_of_effort_per_minute: "AggregatedSessionMetricSetGraphQLField" = (
+        AggregatedSessionMetricSetGraphQLField("avgCoefficientOfEffortPerMinute")
+    )
+    "Average coefficient of effort per minute"
     avg_deceleration_events: "AggregatedSessionMetricSetGraphQLField" = (
         AggregatedSessionMetricSetGraphQLField("avgDecelerationEvents")
     )
@@ -1370,6 +1389,10 @@ class AggregatedSessionMetricSetFields(GraphQLField):
         AggregatedSessionMetricSetGraphQLField("avgDiveEvents")
     )
     "Average number of dive events"
+    avg_eighty_five_percent_of_max_speed_distance_m: "AggregatedSessionMetricSetGraphQLField" = AggregatedSessionMetricSetGraphQLField(
+        "avgEightyFivePercentOfMaxSpeedDistanceM"
+    )
+    "Average distance above eighty five percent of max speed in metres"
     avg_explosive_distance_m: "AggregatedSessionMetricSetGraphQLField" = (
         AggregatedSessionMetricSetGraphQLField("avgExplosiveDistanceM")
     )
@@ -1419,6 +1442,10 @@ class AggregatedSessionMetricSetFields(GraphQLField):
         AggregatedSessionMetricSetGraphQLField("avgHighMetabolicLoadEvents")
     )
     "Average number of high metabolic load events"
+    avg_high_metabolic_power_twenty_distance_m: "AggregatedSessionMetricSetGraphQLField" = AggregatedSessionMetricSetGraphQLField(
+        "avgHighMetabolicPowerTwentyDistanceM"
+    )
+    "Average distance above 20 W/kg metabolic power in metres"
     avg_high_speed_run_distance_m: "AggregatedSessionMetricSetGraphQLField" = (
         AggregatedSessionMetricSetGraphQLField("avgHighSpeedRunDistanceM")
     )
@@ -1883,6 +1910,10 @@ class AggregatedSessionMetricSetFields(GraphQLField):
         AggregatedSessionMetricSetGraphQLField("avgRightLowDiveEvents")
     )
     "Average number of right low dive events"
+    avg_seventy_percent_of_max_speed_distance_m: "AggregatedSessionMetricSetGraphQLField" = AggregatedSessionMetricSetGraphQLField(
+        "avgSeventyPercentOfMaxSpeedDistanceM"
+    )
+    "Average distance above seventy percent of max speed in metres"
     avg_short_pass_events: "AggregatedSessionMetricSetGraphQLField" = (
         AggregatedSessionMetricSetGraphQLField("avgShortPassEvents")
     )
@@ -2214,6 +2245,14 @@ class AggregatedSessionMetricSetFields(GraphQLField):
         "totalClubZoneOneDecelerationEvents"
     )
     "Total number of club zone 1 deceleration events"
+    total_club_zone_one_plus_acceleration_distance_m: "AggregatedSessionMetricSetGraphQLField" = AggregatedSessionMetricSetGraphQLField(
+        "totalClubZoneOnePlusAccelerationDistanceM"
+    )
+    "Total club zone 1+ acceleration distance in metres"
+    total_club_zone_one_plus_deceleration_distance_m: "AggregatedSessionMetricSetGraphQLField" = AggregatedSessionMetricSetGraphQLField(
+        "totalClubZoneOnePlusDecelerationDistanceM"
+    )
+    "Total club zone 1+ deceleration distance in metres"
     total_club_zone_sprint_distance_m: "AggregatedSessionMetricSetGraphQLField" = (
         AggregatedSessionMetricSetGraphQLField("totalClubZoneSprintDistanceM")
     )
@@ -2322,6 +2361,10 @@ class AggregatedSessionMetricSetFields(GraphQLField):
         "totalClubZoneTwoPlusDecelerationEvents"
     )
     "Total number of club zone 2+ deceleration events"
+    total_coefficient_of_effort: "AggregatedSessionMetricSetGraphQLField" = (
+        AggregatedSessionMetricSetGraphQLField("totalCoefficientOfEffort")
+    )
+    "Total coefficient of effort"
     total_deceleration_events: "AggregatedSessionMetricSetGraphQLField" = (
         AggregatedSessionMetricSetGraphQLField("totalDecelerationEvents")
     )
@@ -2334,6 +2377,10 @@ class AggregatedSessionMetricSetFields(GraphQLField):
         AggregatedSessionMetricSetGraphQLField("totalDiveEvents")
     )
     "Total number of dive events"
+    total_eighty_five_percent_of_max_speed_distance_m: "AggregatedSessionMetricSetGraphQLField" = AggregatedSessionMetricSetGraphQLField(
+        "totalEightyFivePercentOfMaxSpeedDistanceM"
+    )
+    "Total distance above eighty five percent of max speed in metres"
     total_explosive_distance_m: "AggregatedSessionMetricSetGraphQLField" = (
         AggregatedSessionMetricSetGraphQLField("totalExplosiveDistanceM")
     )
@@ -2370,6 +2417,10 @@ class AggregatedSessionMetricSetFields(GraphQLField):
         AggregatedSessionMetricSetGraphQLField("totalHighMetabolicLoadEvents")
     )
     "Total number of high metabolic load events"
+    total_high_metabolic_power_twenty_distance_m: "AggregatedSessionMetricSetGraphQLField" = AggregatedSessionMetricSetGraphQLField(
+        "totalHighMetabolicPowerTwentyDistanceM"
+    )
+    "Total distance above 20 W/kg metabolic power in metres"
     total_high_speed_run_distance_m: "AggregatedSessionMetricSetGraphQLField" = (
         AggregatedSessionMetricSetGraphQLField("totalHighSpeedRunDistanceM")
     )
@@ -2802,6 +2853,10 @@ class AggregatedSessionMetricSetFields(GraphQLField):
         AggregatedSessionMetricSetGraphQLField("totalRightLowDiveEvents")
     )
     "Total number of right low dive events"
+    total_seventy_percent_of_max_speed_distance_m: "AggregatedSessionMetricSetGraphQLField" = AggregatedSessionMetricSetGraphQLField(
+        "totalSeventyPercentOfMaxSpeedDistanceM"
+    )
+    "Total distance above seventy percent of max speed in metres"
     total_short_pass_events: "AggregatedSessionMetricSetGraphQLField" = (
         AggregatedSessionMetricSetGraphQLField("totalShortPassEvents")
     )
@@ -3226,6 +3281,10 @@ class AthleteFields(GraphQLField):
         """The athlete's default playing position"""
         return PositionDefinitionFields("defaultPosition")
 
+    default_position_provenance: "AthleteGraphQLField" = AthleteGraphQLField(
+        "defaultPositionProvenance"
+    )
+    "Who set the default position held in defaultPosition"
     email: "AthleteGraphQLField" = AthleteGraphQLField("email")
     "The obfuscated email address"
     gender: "AthleteGraphQLField" = AthleteGraphQLField("gender")
@@ -6733,6 +6792,14 @@ class CommonAggregatedMetricsInterface(GraphQLField):
         CommonAggregatedMetricsGraphQLField("avgClubZoneOneDecelerationEvents")
     )
     "Average number of club zone 1 deceleration events"
+    avg_club_zone_one_plus_acceleration_distance_m: "CommonAggregatedMetricsGraphQLField" = CommonAggregatedMetricsGraphQLField(
+        "avgClubZoneOnePlusAccelerationDistanceM"
+    )
+    "Average club zone 1+ acceleration distance in metres"
+    avg_club_zone_one_plus_deceleration_distance_m: "CommonAggregatedMetricsGraphQLField" = CommonAggregatedMetricsGraphQLField(
+        "avgClubZoneOnePlusDecelerationDistanceM"
+    )
+    "Average club zone 1+ deceleration distance in metres"
     avg_club_zone_sprint_distance_m: "CommonAggregatedMetricsGraphQLField" = (
         CommonAggregatedMetricsGraphQLField("avgClubZoneSprintDistanceM")
     )
@@ -6841,6 +6908,14 @@ class CommonAggregatedMetricsInterface(GraphQLField):
         "avgClubZoneTwoPlusDecelerationEvents"
     )
     "Average number of club zone 2+ deceleration events"
+    avg_coefficient_of_effort: "CommonAggregatedMetricsGraphQLField" = (
+        CommonAggregatedMetricsGraphQLField("avgCoefficientOfEffort")
+    )
+    "Average coefficient of effort"
+    avg_coefficient_of_effort_per_minute: "CommonAggregatedMetricsGraphQLField" = (
+        CommonAggregatedMetricsGraphQLField("avgCoefficientOfEffortPerMinute")
+    )
+    "Average coefficient of effort per minute"
     avg_deceleration_events: "CommonAggregatedMetricsGraphQLField" = (
         CommonAggregatedMetricsGraphQLField("avgDecelerationEvents")
     )
@@ -6860,6 +6935,10 @@ class CommonAggregatedMetricsInterface(GraphQLField):
         CommonAggregatedMetricsGraphQLField("avgDiveEvents")
     )
     "Average number of dive events"
+    avg_eighty_five_percent_of_max_speed_distance_m: "CommonAggregatedMetricsGraphQLField" = CommonAggregatedMetricsGraphQLField(
+        "avgEightyFivePercentOfMaxSpeedDistanceM"
+    )
+    "Average distance above eighty five percent of max speed in metres"
     avg_explosive_distance_m: "CommonAggregatedMetricsGraphQLField" = (
         CommonAggregatedMetricsGraphQLField("avgExplosiveDistanceM")
     )
@@ -6909,6 +6988,10 @@ class CommonAggregatedMetricsInterface(GraphQLField):
         CommonAggregatedMetricsGraphQLField("avgHighMetabolicLoadEvents")
     )
     "Average number of high metabolic load events"
+    avg_high_metabolic_power_twenty_distance_m: "CommonAggregatedMetricsGraphQLField" = CommonAggregatedMetricsGraphQLField(
+        "avgHighMetabolicPowerTwentyDistanceM"
+    )
+    "Average distance above 20 W/kg metabolic power in metres"
     avg_high_speed_run_distance_m: "CommonAggregatedMetricsGraphQLField" = (
         CommonAggregatedMetricsGraphQLField("avgHighSpeedRunDistanceM")
     )
@@ -7373,6 +7456,10 @@ class CommonAggregatedMetricsInterface(GraphQLField):
         CommonAggregatedMetricsGraphQLField("avgRightLowDiveEvents")
     )
     "Average number of right low dive events"
+    avg_seventy_percent_of_max_speed_distance_m: "CommonAggregatedMetricsGraphQLField" = CommonAggregatedMetricsGraphQLField(
+        "avgSeventyPercentOfMaxSpeedDistanceM"
+    )
+    "Average distance above seventy percent of max speed in metres"
     avg_short_pass_events: "CommonAggregatedMetricsGraphQLField" = (
         CommonAggregatedMetricsGraphQLField("avgShortPassEvents")
     )
@@ -7704,6 +7791,14 @@ class CommonAggregatedMetricsInterface(GraphQLField):
         CommonAggregatedMetricsGraphQLField("totalClubZoneOneDecelerationEvents")
     )
     "Total number of club zone 1 deceleration events"
+    total_club_zone_one_plus_acceleration_distance_m: "CommonAggregatedMetricsGraphQLField" = CommonAggregatedMetricsGraphQLField(
+        "totalClubZoneOnePlusAccelerationDistanceM"
+    )
+    "Total club zone 1+ acceleration distance in metres"
+    total_club_zone_one_plus_deceleration_distance_m: "CommonAggregatedMetricsGraphQLField" = CommonAggregatedMetricsGraphQLField(
+        "totalClubZoneOnePlusDecelerationDistanceM"
+    )
+    "Total club zone 1+ deceleration distance in metres"
     total_club_zone_sprint_distance_m: "CommonAggregatedMetricsGraphQLField" = (
         CommonAggregatedMetricsGraphQLField("totalClubZoneSprintDistanceM")
     )
@@ -7812,6 +7907,10 @@ class CommonAggregatedMetricsInterface(GraphQLField):
         "totalClubZoneTwoPlusDecelerationEvents"
     )
     "Total number of club zone 2+ deceleration events"
+    total_coefficient_of_effort: "CommonAggregatedMetricsGraphQLField" = (
+        CommonAggregatedMetricsGraphQLField("totalCoefficientOfEffort")
+    )
+    "Total coefficient of effort"
     total_deceleration_events: "CommonAggregatedMetricsGraphQLField" = (
         CommonAggregatedMetricsGraphQLField("totalDecelerationEvents")
     )
@@ -7824,6 +7923,10 @@ class CommonAggregatedMetricsInterface(GraphQLField):
         CommonAggregatedMetricsGraphQLField("totalDiveEvents")
     )
     "Total number of dive events"
+    total_eighty_five_percent_of_max_speed_distance_m: "CommonAggregatedMetricsGraphQLField" = CommonAggregatedMetricsGraphQLField(
+        "totalEightyFivePercentOfMaxSpeedDistanceM"
+    )
+    "Total distance above eighty five percent of max speed in metres"
     total_explosive_distance_m: "CommonAggregatedMetricsGraphQLField" = (
         CommonAggregatedMetricsGraphQLField("totalExplosiveDistanceM")
     )
@@ -7860,6 +7963,10 @@ class CommonAggregatedMetricsInterface(GraphQLField):
         CommonAggregatedMetricsGraphQLField("totalHighMetabolicLoadEvents")
     )
     "Total number of high metabolic load events"
+    total_high_metabolic_power_twenty_distance_m: "CommonAggregatedMetricsGraphQLField" = CommonAggregatedMetricsGraphQLField(
+        "totalHighMetabolicPowerTwentyDistanceM"
+    )
+    "Total distance above 20 W/kg metabolic power in metres"
     total_high_speed_run_distance_m: "CommonAggregatedMetricsGraphQLField" = (
         CommonAggregatedMetricsGraphQLField("totalHighSpeedRunDistanceM")
     )
@@ -8292,6 +8399,10 @@ class CommonAggregatedMetricsInterface(GraphQLField):
         CommonAggregatedMetricsGraphQLField("totalRightLowDiveEvents")
     )
     "Total number of right low dive events"
+    total_seventy_percent_of_max_speed_distance_m: "CommonAggregatedMetricsGraphQLField" = CommonAggregatedMetricsGraphQLField(
+        "totalSeventyPercentOfMaxSpeedDistanceM"
+    )
+    "Total distance above seventy percent of max speed in metres"
     total_short_pass_events: "CommonAggregatedMetricsGraphQLField" = (
         CommonAggregatedMetricsGraphQLField("totalShortPassEvents")
     )
@@ -8631,6 +8742,14 @@ class CommonAthleteMetricsInterface(GraphQLField):
         CommonAthleteMetricsGraphQLField("clubZoneOneDecelerationEvents")
     )
     "Number of club zone 1 deceleration events"
+    club_zone_one_plus_acceleration_distance_m: "CommonAthleteMetricsGraphQLField" = (
+        CommonAthleteMetricsGraphQLField("clubZoneOnePlusAccelerationDistanceM")
+    )
+    "Club zone 1+ acceleration distance in metres"
+    club_zone_one_plus_deceleration_distance_m: "CommonAthleteMetricsGraphQLField" = (
+        CommonAthleteMetricsGraphQLField("clubZoneOnePlusDecelerationDistanceM")
+    )
+    "Club zone 1+ deceleration distance in metres"
     club_zone_sprint_distance_m: "CommonAthleteMetricsGraphQLField" = (
         CommonAthleteMetricsGraphQLField("clubZoneSprintDistanceM")
     )
@@ -8739,6 +8858,14 @@ class CommonAthleteMetricsInterface(GraphQLField):
         CommonAthleteMetricsGraphQLField("clubZoneTwoPlusDecelerationEvents")
     )
     "Number of club zone 2+ deceleration events"
+    coefficient_of_effort: "CommonAthleteMetricsGraphQLField" = (
+        CommonAthleteMetricsGraphQLField("coefficientOfEffort")
+    )
+    "Coefficient of effort"
+    coefficient_of_effort_per_minute: "CommonAthleteMetricsGraphQLField" = (
+        CommonAthleteMetricsGraphQLField("coefficientOfEffortPerMinute")
+    )
+    "Coefficient of effort per minute"
 
     @classmethod
     def contributing_data_times(cls) -> "TimeRangeDataFields":
@@ -8764,6 +8891,10 @@ class CommonAthleteMetricsInterface(GraphQLField):
         "diveEvents"
     )
     "Number of dive events"
+    eighty_five_percent_of_max_speed_distance_m: "CommonAthleteMetricsGraphQLField" = (
+        CommonAthleteMetricsGraphQLField("eightyFivePercentOfMaxSpeedDistanceM")
+    )
+    "Distance above eighty five percent of max speed in metres"
     explosive_distance_m: "CommonAthleteMetricsGraphQLField" = (
         CommonAthleteMetricsGraphQLField("explosiveDistanceM")
     )
@@ -8802,6 +8933,10 @@ class CommonAthleteMetricsInterface(GraphQLField):
         CommonAthleteMetricsGraphQLField("highMetabolicLoadEvents")
     )
     "Number of high metabolic load events"
+    high_metabolic_power_twenty_distance_m: "CommonAthleteMetricsGraphQLField" = (
+        CommonAthleteMetricsGraphQLField("highMetabolicPowerTwentyDistanceM")
+    )
+    "Distance above 20 W/kg metabolic power in metres"
     high_speed_run_distance_m: "CommonAthleteMetricsGraphQLField" = (
         CommonAthleteMetricsGraphQLField("highSpeedRunDistanceM")
     )
@@ -9304,6 +9439,10 @@ class CommonAthleteMetricsInterface(GraphQLField):
         CommonAthleteMetricsGraphQLField("sampledSpeedKphOverTime")
     )
     "Sampled speed in kilometres per hour over time"
+    seventy_percent_of_max_speed_distance_m: "CommonAthleteMetricsGraphQLField" = (
+        CommonAthleteMetricsGraphQLField("seventyPercentOfMaxSpeedDistanceM")
+    )
+    "Distance above seventy percent of max speed in metres"
     short_pass_events: "CommonAthleteMetricsGraphQLField" = (
         CommonAthleteMetricsGraphQLField("shortPassEvents")
     )
@@ -12175,6 +12314,36 @@ class DuplicateSurveyPayloadFields(GraphQLField):
         return self
 
 
+class DuplicateVideoClipPayloadFields(GraphQLField):
+    """Autogenerated return type of DuplicateVideoClip."""
+
+    @classmethod
+    def errors(cls) -> "ValidationErrorFields":
+        """Validation errors that occurred while performing the mutation"""
+        return ValidationErrorFields("errors")
+
+    @classmethod
+    def video_clip(cls) -> "VideoClipFields":
+        """The new copy of the video clip"""
+        return VideoClipFields("videoClip")
+
+    def fields(
+        self,
+        *subfields: Union[
+            DuplicateVideoClipPayloadGraphQLField,
+            "ValidationErrorFields",
+            "VideoClipFields",
+        ],
+    ) -> "DuplicateVideoClipPayloadFields":
+        """Subfields should come from the DuplicateVideoClipPayloadFields class"""
+        self._subfields.extend(subfields)
+        return self
+
+    def alias(self, alias: str) -> "DuplicateVideoClipPayloadFields":
+        self._alias = alias
+        return self
+
+
 class EdgeFields(GraphQLField):
     """An Edge device"""
 
@@ -12536,6 +12705,44 @@ class EventColourFields(GraphQLField):
         return self
 
     def alias(self, alias: str) -> "EventColourFields":
+        self._alias = alias
+        return self
+
+
+class EventDwellMsFields(GraphQLField):
+    """Minimum dwell times (in ms) before an event is registered, per metric family"""
+
+    acceleration_ms: "EventDwellMsGraphQLField" = EventDwellMsGraphQLField(
+        "accelerationMs"
+    )
+    "Dwell above an acceleration zone before a GPS acceleration event, in ms"
+    deceleration_ms: "EventDwellMsGraphQLField" = EventDwellMsGraphQLField(
+        "decelerationMs"
+    )
+    "Dwell above a deceleration zone before a GPS deceleration event, in ms"
+    imu_acceleration_ms: "EventDwellMsGraphQLField" = EventDwellMsGraphQLField(
+        "imuAccelerationMs"
+    )
+    "Dwell above an IMU acceleration zone before an acceleration event, in ms"
+    imu_deceleration_ms: "EventDwellMsGraphQLField" = EventDwellMsGraphQLField(
+        "imuDecelerationMs"
+    )
+    "Dwell above an IMU deceleration zone before a deceleration event, in ms"
+    max_speed_ms: "EventDwellMsGraphQLField" = EventDwellMsGraphQLField("maxSpeedMs")
+    "Rolling window used for the max speed metric, in ms"
+    ninety_percent_max_speed_ms: "EventDwellMsGraphQLField" = EventDwellMsGraphQLField(
+        "ninetyPercentMaxSpeedMs"
+    )
+    "Dwell above 90% of max speed before an event, in ms"
+    speedzone_ms: "EventDwellMsGraphQLField" = EventDwellMsGraphQLField("speedzoneMs")
+    "Dwell above a speed zone before a speedzone event, in ms"
+
+    def fields(self, *subfields: EventDwellMsGraphQLField) -> "EventDwellMsFields":
+        """Subfields should come from the EventDwellMsFields class"""
+        self._subfields.extend(subfields)
+        return self
+
+    def alias(self, alias: str) -> "EventDwellMsFields":
         self._alias = alias
         return self
 
@@ -13895,10 +14102,18 @@ class MatchSessionFields(GraphQLField):
 
     @classmethod
     def available_camera_ownerships(
-        cls, limit: int, offset: int
+        cls,
+        limit: int,
+        offset: int,
+        *,
+        filter_: Optional[VideoCameraOwnershipAvailableCameraOwnershipsFilter] = None,
     ) -> "CameraOwnershipFields":
         """The cameras available to record the session"""
         arguments: dict[str, dict[str, Any]] = {
+            "filter": {
+                "type": "VideoCameraOwnershipAvailableCameraOwnershipsFilter",
+                "value": filter_,
+            },
             "limit": {"type": "Int!", "value": limit},
             "offset": {"type": "Int!", "value": offset},
         }
@@ -14793,6 +15008,14 @@ class MatchSessionAthleteMetricSetFields(GraphQLField):
         MatchSessionAthleteMetricSetGraphQLField("clubZoneOneDecelerationEvents")
     )
     "Number of club zone 1 deceleration events"
+    club_zone_one_plus_acceleration_distance_m: "MatchSessionAthleteMetricSetGraphQLField" = MatchSessionAthleteMetricSetGraphQLField(
+        "clubZoneOnePlusAccelerationDistanceM"
+    )
+    "Club zone 1+ acceleration distance in metres"
+    club_zone_one_plus_deceleration_distance_m: "MatchSessionAthleteMetricSetGraphQLField" = MatchSessionAthleteMetricSetGraphQLField(
+        "clubZoneOnePlusDecelerationDistanceM"
+    )
+    "Club zone 1+ deceleration distance in metres"
     club_zone_sprint_distance_m: "MatchSessionAthleteMetricSetGraphQLField" = (
         MatchSessionAthleteMetricSetGraphQLField("clubZoneSprintDistanceM")
     )
@@ -14901,6 +15124,14 @@ class MatchSessionAthleteMetricSetFields(GraphQLField):
         "clubZoneTwoPlusDecelerationEvents"
     )
     "Number of club zone 2+ deceleration events"
+    coefficient_of_effort: "MatchSessionAthleteMetricSetGraphQLField" = (
+        MatchSessionAthleteMetricSetGraphQLField("coefficientOfEffort")
+    )
+    "Coefficient of effort"
+    coefficient_of_effort_per_minute: "MatchSessionAthleteMetricSetGraphQLField" = (
+        MatchSessionAthleteMetricSetGraphQLField("coefficientOfEffortPerMinute")
+    )
+    "Coefficient of effort per minute"
 
     @classmethod
     def contributing_data_times(cls) -> "TimeRangeDataFields":
@@ -14926,6 +15157,10 @@ class MatchSessionAthleteMetricSetFields(GraphQLField):
         MatchSessionAthleteMetricSetGraphQLField("diveEvents")
     )
     "Number of dive events"
+    eighty_five_percent_of_max_speed_distance_m: "MatchSessionAthleteMetricSetGraphQLField" = MatchSessionAthleteMetricSetGraphQLField(
+        "eightyFivePercentOfMaxSpeedDistanceM"
+    )
+    "Distance above eighty five percent of max speed in metres"
     explosive_distance_m: "MatchSessionAthleteMetricSetGraphQLField" = (
         MatchSessionAthleteMetricSetGraphQLField("explosiveDistanceM")
     )
@@ -14964,6 +15199,10 @@ class MatchSessionAthleteMetricSetFields(GraphQLField):
         MatchSessionAthleteMetricSetGraphQLField("highMetabolicLoadEvents")
     )
     "Number of high metabolic load events"
+    high_metabolic_power_twenty_distance_m: "MatchSessionAthleteMetricSetGraphQLField" = MatchSessionAthleteMetricSetGraphQLField(
+        "highMetabolicPowerTwentyDistanceM"
+    )
+    "Distance above 20 W/kg metabolic power in metres"
     high_speed_run_distance_m: "MatchSessionAthleteMetricSetGraphQLField" = (
         MatchSessionAthleteMetricSetGraphQLField("highSpeedRunDistanceM")
     )
@@ -15468,6 +15707,10 @@ class MatchSessionAthleteMetricSetFields(GraphQLField):
         MatchSessionAthleteMetricSetGraphQLField("sampledSpeedKphOverTime")
     )
     "Sampled speed in kilometres per hour over time"
+    seventy_percent_of_max_speed_distance_m: "MatchSessionAthleteMetricSetGraphQLField" = MatchSessionAthleteMetricSetGraphQLField(
+        "seventyPercentOfMaxSpeedDistanceM"
+    )
+    "Distance above seventy percent of max speed in metres"
     short_pass_events: "MatchSessionAthleteMetricSetGraphQLField" = (
         MatchSessionAthleteMetricSetGraphQLField("shortPassEvents")
     )
@@ -15864,6 +16107,14 @@ class MatchSessionAthletePeriodMetricSetFields(GraphQLField):
         "clubZoneOneDecelerationEvents"
     )
     "Number of club zone 1 deceleration events"
+    club_zone_one_plus_acceleration_distance_m: "MatchSessionAthletePeriodMetricSetGraphQLField" = MatchSessionAthletePeriodMetricSetGraphQLField(
+        "clubZoneOnePlusAccelerationDistanceM"
+    )
+    "Club zone 1+ acceleration distance in metres"
+    club_zone_one_plus_deceleration_distance_m: "MatchSessionAthletePeriodMetricSetGraphQLField" = MatchSessionAthletePeriodMetricSetGraphQLField(
+        "clubZoneOnePlusDecelerationDistanceM"
+    )
+    "Club zone 1+ deceleration distance in metres"
     club_zone_sprint_distance_m: "MatchSessionAthletePeriodMetricSetGraphQLField" = (
         MatchSessionAthletePeriodMetricSetGraphQLField("clubZoneSprintDistanceM")
     )
@@ -15972,6 +16223,14 @@ class MatchSessionAthletePeriodMetricSetFields(GraphQLField):
         "clubZoneTwoPlusDecelerationEvents"
     )
     "Number of club zone 2+ deceleration events"
+    coefficient_of_effort: "MatchSessionAthletePeriodMetricSetGraphQLField" = (
+        MatchSessionAthletePeriodMetricSetGraphQLField("coefficientOfEffort")
+    )
+    "Coefficient of effort"
+    coefficient_of_effort_per_minute: "MatchSessionAthletePeriodMetricSetGraphQLField" = MatchSessionAthletePeriodMetricSetGraphQLField(
+        "coefficientOfEffortPerMinute"
+    )
+    "Coefficient of effort per minute"
 
     @classmethod
     def configured_metrics(
@@ -16010,6 +16269,10 @@ class MatchSessionAthletePeriodMetricSetFields(GraphQLField):
         MatchSessionAthletePeriodMetricSetGraphQLField("diveEvents")
     )
     "Number of dive events"
+    eighty_five_percent_of_max_speed_distance_m: "MatchSessionAthletePeriodMetricSetGraphQLField" = MatchSessionAthletePeriodMetricSetGraphQLField(
+        "eightyFivePercentOfMaxSpeedDistanceM"
+    )
+    "Distance above eighty five percent of max speed in metres"
     explosive_distance_m: "MatchSessionAthletePeriodMetricSetGraphQLField" = (
         MatchSessionAthletePeriodMetricSetGraphQLField("explosiveDistanceM")
     )
@@ -16052,6 +16315,10 @@ class MatchSessionAthletePeriodMetricSetFields(GraphQLField):
         MatchSessionAthletePeriodMetricSetGraphQLField("highMetabolicLoadEvents")
     )
     "Number of high metabolic load events"
+    high_metabolic_power_twenty_distance_m: "MatchSessionAthletePeriodMetricSetGraphQLField" = MatchSessionAthletePeriodMetricSetGraphQLField(
+        "highMetabolicPowerTwentyDistanceM"
+    )
+    "Distance above 20 W/kg metabolic power in metres"
     high_speed_run_distance_m: "MatchSessionAthletePeriodMetricSetGraphQLField" = (
         MatchSessionAthletePeriodMetricSetGraphQLField("highSpeedRunDistanceM")
     )
@@ -16572,6 +16839,10 @@ class MatchSessionAthletePeriodMetricSetFields(GraphQLField):
         MatchSessionAthletePeriodMetricSetGraphQLField("sampledSpeedKphOverTime")
     )
     "Deprecated: sampled speed in kilometres per hour over time"
+    seventy_percent_of_max_speed_distance_m: "MatchSessionAthletePeriodMetricSetGraphQLField" = MatchSessionAthletePeriodMetricSetGraphQLField(
+        "seventyPercentOfMaxSpeedDistanceM"
+    )
+    "Distance above seventy percent of max speed in metres"
     short_pass_events: "MatchSessionAthletePeriodMetricSetGraphQLField" = (
         MatchSessionAthletePeriodMetricSetGraphQLField("shortPassEvents")
     )
@@ -16967,6 +17238,14 @@ class MatchSessionMetricSetFields(GraphQLField):
         MatchSessionMetricSetGraphQLField("avgClubZoneOneDecelerationEvents")
     )
     "Average number of club zone 1 deceleration events"
+    avg_club_zone_one_plus_acceleration_distance_m: "MatchSessionMetricSetGraphQLField" = MatchSessionMetricSetGraphQLField(
+        "avgClubZoneOnePlusAccelerationDistanceM"
+    )
+    "Average club zone 1+ acceleration distance in metres"
+    avg_club_zone_one_plus_deceleration_distance_m: "MatchSessionMetricSetGraphQLField" = MatchSessionMetricSetGraphQLField(
+        "avgClubZoneOnePlusDecelerationDistanceM"
+    )
+    "Average club zone 1+ deceleration distance in metres"
     avg_club_zone_sprint_distance_m: "MatchSessionMetricSetGraphQLField" = (
         MatchSessionMetricSetGraphQLField("avgClubZoneSprintDistanceM")
     )
@@ -17075,6 +17354,14 @@ class MatchSessionMetricSetFields(GraphQLField):
         MatchSessionMetricSetGraphQLField("avgClubZoneTwoPlusDecelerationEvents")
     )
     "Average number of club zone 2+ deceleration events"
+    avg_coefficient_of_effort: "MatchSessionMetricSetGraphQLField" = (
+        MatchSessionMetricSetGraphQLField("avgCoefficientOfEffort")
+    )
+    "Average coefficient of effort"
+    avg_coefficient_of_effort_per_minute: "MatchSessionMetricSetGraphQLField" = (
+        MatchSessionMetricSetGraphQLField("avgCoefficientOfEffortPerMinute")
+    )
+    "Average coefficient of effort per minute"
     avg_deceleration_events: "MatchSessionMetricSetGraphQLField" = (
         MatchSessionMetricSetGraphQLField("avgDecelerationEvents")
     )
@@ -17094,6 +17381,10 @@ class MatchSessionMetricSetFields(GraphQLField):
         MatchSessionMetricSetGraphQLField("avgDiveEvents")
     )
     "Average number of dive events"
+    avg_eighty_five_percent_of_max_speed_distance_m: "MatchSessionMetricSetGraphQLField" = MatchSessionMetricSetGraphQLField(
+        "avgEightyFivePercentOfMaxSpeedDistanceM"
+    )
+    "Average distance above eighty five percent of max speed in metres"
     avg_explosive_distance_m: "MatchSessionMetricSetGraphQLField" = (
         MatchSessionMetricSetGraphQLField("avgExplosiveDistanceM")
     )
@@ -17143,6 +17434,10 @@ class MatchSessionMetricSetFields(GraphQLField):
         MatchSessionMetricSetGraphQLField("avgHighMetabolicLoadEvents")
     )
     "Average number of high metabolic load events"
+    avg_high_metabolic_power_twenty_distance_m: "MatchSessionMetricSetGraphQLField" = (
+        MatchSessionMetricSetGraphQLField("avgHighMetabolicPowerTwentyDistanceM")
+    )
+    "Average distance above 20 W/kg metabolic power in metres"
     avg_high_speed_run_distance_m: "MatchSessionMetricSetGraphQLField" = (
         MatchSessionMetricSetGraphQLField("avgHighSpeedRunDistanceM")
     )
@@ -17607,6 +17902,10 @@ class MatchSessionMetricSetFields(GraphQLField):
         MatchSessionMetricSetGraphQLField("avgRightLowDiveEvents")
     )
     "Average number of right low dive events"
+    avg_seventy_percent_of_max_speed_distance_m: "MatchSessionMetricSetGraphQLField" = (
+        MatchSessionMetricSetGraphQLField("avgSeventyPercentOfMaxSpeedDistanceM")
+    )
+    "Average distance above seventy percent of max speed in metres"
     avg_short_pass_events: "MatchSessionMetricSetGraphQLField" = (
         MatchSessionMetricSetGraphQLField("avgShortPassEvents")
     )
@@ -17940,6 +18239,14 @@ class MatchSessionMetricSetFields(GraphQLField):
         MatchSessionMetricSetGraphQLField("totalClubZoneOneDecelerationEvents")
     )
     "Total number of club zone 1 deceleration events"
+    total_club_zone_one_plus_acceleration_distance_m: "MatchSessionMetricSetGraphQLField" = MatchSessionMetricSetGraphQLField(
+        "totalClubZoneOnePlusAccelerationDistanceM"
+    )
+    "Total club zone 1+ acceleration distance in metres"
+    total_club_zone_one_plus_deceleration_distance_m: "MatchSessionMetricSetGraphQLField" = MatchSessionMetricSetGraphQLField(
+        "totalClubZoneOnePlusDecelerationDistanceM"
+    )
+    "Total club zone 1+ deceleration distance in metres"
     total_club_zone_sprint_distance_m: "MatchSessionMetricSetGraphQLField" = (
         MatchSessionMetricSetGraphQLField("totalClubZoneSprintDistanceM")
     )
@@ -18048,6 +18355,10 @@ class MatchSessionMetricSetFields(GraphQLField):
         "totalClubZoneTwoPlusDecelerationEvents"
     )
     "Total number of club zone 2+ deceleration events"
+    total_coefficient_of_effort: "MatchSessionMetricSetGraphQLField" = (
+        MatchSessionMetricSetGraphQLField("totalCoefficientOfEffort")
+    )
+    "Total coefficient of effort"
     total_deceleration_events: "MatchSessionMetricSetGraphQLField" = (
         MatchSessionMetricSetGraphQLField("totalDecelerationEvents")
     )
@@ -18060,6 +18371,10 @@ class MatchSessionMetricSetFields(GraphQLField):
         MatchSessionMetricSetGraphQLField("totalDiveEvents")
     )
     "Total number of dive events"
+    total_eighty_five_percent_of_max_speed_distance_m: "MatchSessionMetricSetGraphQLField" = MatchSessionMetricSetGraphQLField(
+        "totalEightyFivePercentOfMaxSpeedDistanceM"
+    )
+    "Total distance above eighty five percent of max speed in metres"
     total_explosive_distance_m: "MatchSessionMetricSetGraphQLField" = (
         MatchSessionMetricSetGraphQLField("totalExplosiveDistanceM")
     )
@@ -18096,6 +18411,10 @@ class MatchSessionMetricSetFields(GraphQLField):
         MatchSessionMetricSetGraphQLField("totalHighMetabolicLoadEvents")
     )
     "Total number of high metabolic load events"
+    total_high_metabolic_power_twenty_distance_m: "MatchSessionMetricSetGraphQLField" = MatchSessionMetricSetGraphQLField(
+        "totalHighMetabolicPowerTwentyDistanceM"
+    )
+    "Total distance above 20 W/kg metabolic power in metres"
     total_high_speed_run_distance_m: "MatchSessionMetricSetGraphQLField" = (
         MatchSessionMetricSetGraphQLField("totalHighSpeedRunDistanceM")
     )
@@ -18528,6 +18847,10 @@ class MatchSessionMetricSetFields(GraphQLField):
         MatchSessionMetricSetGraphQLField("totalRightLowDiveEvents")
     )
     "Total number of right low dive events"
+    total_seventy_percent_of_max_speed_distance_m: "MatchSessionMetricSetGraphQLField" = MatchSessionMetricSetGraphQLField(
+        "totalSeventyPercentOfMaxSpeedDistanceM"
+    )
+    "Total distance above seventy percent of max speed in metres"
     total_short_pass_events: "MatchSessionMetricSetGraphQLField" = (
         MatchSessionMetricSetGraphQLField("totalShortPassEvents")
     )
@@ -18749,6 +19072,11 @@ class MatchSessionParticipationFields(GraphQLField):
     def position(cls) -> "PositionDefinitionFields":
         """The position the athlete played in the session"""
         return PositionDefinitionFields("position")
+
+    position_provenance: "MatchSessionParticipationGraphQLField" = (
+        MatchSessionParticipationGraphQLField("positionProvenance")
+    )
+    "Who set the position held in position"
 
     @classmethod
     def previous_participation(cls) -> "SessionParticipationInterface":
@@ -19172,6 +19500,14 @@ class MatchSessionParticipationPartMetricSetFields(GraphQLField):
         "clubZoneOneDecelerationEvents"
     )
     "Number of club zone 1 deceleration events"
+    club_zone_one_plus_acceleration_distance_m: "MatchSessionParticipationPartMetricSetGraphQLField" = MatchSessionParticipationPartMetricSetGraphQLField(
+        "clubZoneOnePlusAccelerationDistanceM"
+    )
+    "Club zone 1+ acceleration distance in metres"
+    club_zone_one_plus_deceleration_distance_m: "MatchSessionParticipationPartMetricSetGraphQLField" = MatchSessionParticipationPartMetricSetGraphQLField(
+        "clubZoneOnePlusDecelerationDistanceM"
+    )
+    "Club zone 1+ deceleration distance in metres"
     club_zone_sprint_distance_m: "MatchSessionParticipationPartMetricSetGraphQLField" = MatchSessionParticipationPartMetricSetGraphQLField(
         "clubZoneSprintDistanceM"
     )
@@ -19280,6 +19616,14 @@ class MatchSessionParticipationPartMetricSetFields(GraphQLField):
         "clubZoneTwoPlusDecelerationEvents"
     )
     "Number of club zone 2+ deceleration events"
+    coefficient_of_effort: "MatchSessionParticipationPartMetricSetGraphQLField" = (
+        MatchSessionParticipationPartMetricSetGraphQLField("coefficientOfEffort")
+    )
+    "Coefficient of effort"
+    coefficient_of_effort_per_minute: "MatchSessionParticipationPartMetricSetGraphQLField" = MatchSessionParticipationPartMetricSetGraphQLField(
+        "coefficientOfEffortPerMinute"
+    )
+    "Coefficient of effort per minute"
 
     @classmethod
     def contributing_data_times(cls) -> "TimeRangeDataFields":
@@ -19305,6 +19649,10 @@ class MatchSessionParticipationPartMetricSetFields(GraphQLField):
         MatchSessionParticipationPartMetricSetGraphQLField("diveEvents")
     )
     "Number of dive events"
+    eighty_five_percent_of_max_speed_distance_m: "MatchSessionParticipationPartMetricSetGraphQLField" = MatchSessionParticipationPartMetricSetGraphQLField(
+        "eightyFivePercentOfMaxSpeedDistanceM"
+    )
+    "Distance above eighty five percent of max speed in metres"
     explosive_distance_m: "MatchSessionParticipationPartMetricSetGraphQLField" = (
         MatchSessionParticipationPartMetricSetGraphQLField("explosiveDistanceM")
     )
@@ -19343,6 +19691,10 @@ class MatchSessionParticipationPartMetricSetFields(GraphQLField):
         MatchSessionParticipationPartMetricSetGraphQLField("highMetabolicLoadEvents")
     )
     "Number of high metabolic load events"
+    high_metabolic_power_twenty_distance_m: "MatchSessionParticipationPartMetricSetGraphQLField" = MatchSessionParticipationPartMetricSetGraphQLField(
+        "highMetabolicPowerTwentyDistanceM"
+    )
+    "Distance above 20 W/kg metabolic power in metres"
     high_speed_run_distance_m: "MatchSessionParticipationPartMetricSetGraphQLField" = (
         MatchSessionParticipationPartMetricSetGraphQLField("highSpeedRunDistanceM")
     )
@@ -19847,6 +20199,10 @@ class MatchSessionParticipationPartMetricSetFields(GraphQLField):
         "sampledSpeedKphOverTime"
     )
     "Sampled speed in kilometres per hour over time"
+    seventy_percent_of_max_speed_distance_m: "MatchSessionParticipationPartMetricSetGraphQLField" = MatchSessionParticipationPartMetricSetGraphQLField(
+        "seventyPercentOfMaxSpeedDistanceM"
+    )
+    "Distance above seventy percent of max speed in metres"
     short_pass_events: "MatchSessionParticipationPartMetricSetGraphQLField" = (
         MatchSessionParticipationPartMetricSetGraphQLField("shortPassEvents")
     )
@@ -20307,6 +20663,14 @@ class MatchSessionPeriodMetricSetFields(GraphQLField):
         MatchSessionPeriodMetricSetGraphQLField("avgClubZoneOneDecelerationEvents")
     )
     "Average number of club zone 1 deceleration events"
+    avg_club_zone_one_plus_acceleration_distance_m: "MatchSessionPeriodMetricSetGraphQLField" = MatchSessionPeriodMetricSetGraphQLField(
+        "avgClubZoneOnePlusAccelerationDistanceM"
+    )
+    "Average club zone 1+ acceleration distance in metres"
+    avg_club_zone_one_plus_deceleration_distance_m: "MatchSessionPeriodMetricSetGraphQLField" = MatchSessionPeriodMetricSetGraphQLField(
+        "avgClubZoneOnePlusDecelerationDistanceM"
+    )
+    "Average club zone 1+ deceleration distance in metres"
     avg_club_zone_sprint_distance_m: "MatchSessionPeriodMetricSetGraphQLField" = (
         MatchSessionPeriodMetricSetGraphQLField("avgClubZoneSprintDistanceM")
     )
@@ -20415,6 +20779,14 @@ class MatchSessionPeriodMetricSetFields(GraphQLField):
         "avgClubZoneTwoPlusDecelerationEvents"
     )
     "Average number of club zone 2+ deceleration events"
+    avg_coefficient_of_effort: "MatchSessionPeriodMetricSetGraphQLField" = (
+        MatchSessionPeriodMetricSetGraphQLField("avgCoefficientOfEffort")
+    )
+    "Average coefficient of effort"
+    avg_coefficient_of_effort_per_minute: "MatchSessionPeriodMetricSetGraphQLField" = (
+        MatchSessionPeriodMetricSetGraphQLField("avgCoefficientOfEffortPerMinute")
+    )
+    "Average coefficient of effort per minute"
     avg_deceleration_events: "MatchSessionPeriodMetricSetGraphQLField" = (
         MatchSessionPeriodMetricSetGraphQLField("avgDecelerationEvents")
     )
@@ -20434,6 +20806,10 @@ class MatchSessionPeriodMetricSetFields(GraphQLField):
         MatchSessionPeriodMetricSetGraphQLField("avgDiveEvents")
     )
     "Average number of dive events"
+    avg_eighty_five_percent_of_max_speed_distance_m: "MatchSessionPeriodMetricSetGraphQLField" = MatchSessionPeriodMetricSetGraphQLField(
+        "avgEightyFivePercentOfMaxSpeedDistanceM"
+    )
+    "Average distance above eighty five percent of max speed in metres"
     avg_explosive_distance_m: "MatchSessionPeriodMetricSetGraphQLField" = (
         MatchSessionPeriodMetricSetGraphQLField("avgExplosiveDistanceM")
     )
@@ -20483,6 +20859,10 @@ class MatchSessionPeriodMetricSetFields(GraphQLField):
         MatchSessionPeriodMetricSetGraphQLField("avgHighMetabolicLoadEvents")
     )
     "Average number of high metabolic load events"
+    avg_high_metabolic_power_twenty_distance_m: "MatchSessionPeriodMetricSetGraphQLField" = MatchSessionPeriodMetricSetGraphQLField(
+        "avgHighMetabolicPowerTwentyDistanceM"
+    )
+    "Average distance above 20 W/kg metabolic power in metres"
     avg_high_speed_run_distance_m: "MatchSessionPeriodMetricSetGraphQLField" = (
         MatchSessionPeriodMetricSetGraphQLField("avgHighSpeedRunDistanceM")
     )
@@ -20947,6 +21327,10 @@ class MatchSessionPeriodMetricSetFields(GraphQLField):
         MatchSessionPeriodMetricSetGraphQLField("avgRightLowDiveEvents")
     )
     "Average number of right low dive events"
+    avg_seventy_percent_of_max_speed_distance_m: "MatchSessionPeriodMetricSetGraphQLField" = MatchSessionPeriodMetricSetGraphQLField(
+        "avgSeventyPercentOfMaxSpeedDistanceM"
+    )
+    "Average distance above seventy percent of max speed in metres"
     avg_short_pass_events: "MatchSessionPeriodMetricSetGraphQLField" = (
         MatchSessionPeriodMetricSetGraphQLField("avgShortPassEvents")
     )
@@ -21282,6 +21666,14 @@ class MatchSessionPeriodMetricSetFields(GraphQLField):
         "totalClubZoneOneDecelerationEvents"
     )
     "Total number of club zone 1 deceleration events"
+    total_club_zone_one_plus_acceleration_distance_m: "MatchSessionPeriodMetricSetGraphQLField" = MatchSessionPeriodMetricSetGraphQLField(
+        "totalClubZoneOnePlusAccelerationDistanceM"
+    )
+    "Total club zone 1+ acceleration distance in metres"
+    total_club_zone_one_plus_deceleration_distance_m: "MatchSessionPeriodMetricSetGraphQLField" = MatchSessionPeriodMetricSetGraphQLField(
+        "totalClubZoneOnePlusDecelerationDistanceM"
+    )
+    "Total club zone 1+ deceleration distance in metres"
     total_club_zone_sprint_distance_m: "MatchSessionPeriodMetricSetGraphQLField" = (
         MatchSessionPeriodMetricSetGraphQLField("totalClubZoneSprintDistanceM")
     )
@@ -21390,6 +21782,10 @@ class MatchSessionPeriodMetricSetFields(GraphQLField):
         "totalClubZoneTwoPlusDecelerationEvents"
     )
     "Total number of club zone 2+ deceleration events"
+    total_coefficient_of_effort: "MatchSessionPeriodMetricSetGraphQLField" = (
+        MatchSessionPeriodMetricSetGraphQLField("totalCoefficientOfEffort")
+    )
+    "Total coefficient of effort"
     total_deceleration_events: "MatchSessionPeriodMetricSetGraphQLField" = (
         MatchSessionPeriodMetricSetGraphQLField("totalDecelerationEvents")
     )
@@ -21402,6 +21798,10 @@ class MatchSessionPeriodMetricSetFields(GraphQLField):
         MatchSessionPeriodMetricSetGraphQLField("totalDiveEvents")
     )
     "Total number of dive events"
+    total_eighty_five_percent_of_max_speed_distance_m: "MatchSessionPeriodMetricSetGraphQLField" = MatchSessionPeriodMetricSetGraphQLField(
+        "totalEightyFivePercentOfMaxSpeedDistanceM"
+    )
+    "Total distance above eighty five percent of max speed in metres"
     total_explosive_distance_m: "MatchSessionPeriodMetricSetGraphQLField" = (
         MatchSessionPeriodMetricSetGraphQLField("totalExplosiveDistanceM")
     )
@@ -21438,6 +21838,10 @@ class MatchSessionPeriodMetricSetFields(GraphQLField):
         MatchSessionPeriodMetricSetGraphQLField("totalHighMetabolicLoadEvents")
     )
     "Total number of high metabolic load events"
+    total_high_metabolic_power_twenty_distance_m: "MatchSessionPeriodMetricSetGraphQLField" = MatchSessionPeriodMetricSetGraphQLField(
+        "totalHighMetabolicPowerTwentyDistanceM"
+    )
+    "Total distance above 20 W/kg metabolic power in metres"
     total_high_speed_run_distance_m: "MatchSessionPeriodMetricSetGraphQLField" = (
         MatchSessionPeriodMetricSetGraphQLField("totalHighSpeedRunDistanceM")
     )
@@ -21870,6 +22274,10 @@ class MatchSessionPeriodMetricSetFields(GraphQLField):
         MatchSessionPeriodMetricSetGraphQLField("totalRightLowDiveEvents")
     )
     "Total number of right low dive events"
+    total_seventy_percent_of_max_speed_distance_m: "MatchSessionPeriodMetricSetGraphQLField" = MatchSessionPeriodMetricSetGraphQLField(
+        "totalSeventyPercentOfMaxSpeedDistanceM"
+    )
+    "Total distance above seventy percent of max speed in metres"
     total_short_pass_events: "MatchSessionPeriodMetricSetGraphQLField" = (
         MatchSessionPeriodMetricSetGraphQLField("totalShortPassEvents")
     )
@@ -23160,7 +23568,7 @@ class PersonFields(GraphQLField):
         return MemberFields("orgMemberships", arguments=cleared_arguments)
 
     pending_email: "PersonGraphQLField" = PersonGraphQLField("pendingEmail")
-    "A new email address waiting to be confirmed before it replaces the person's\nemail; null when none is waiting or you do not have permission to view the email"
+    "A new email address waiting to be confirmed before it replaces the person's\nemail; null when none is waiting or you may neither view nor change the email"
     player_data_staff: "PersonGraphQLField" = PersonGraphQLField("playerDataStaff")
     "Whether the person is a PlayerData staff member"
 
@@ -25410,6 +25818,8 @@ class SegmentFields(GraphQLField):
     "The time the segment ends"
     id: "SegmentGraphQLField" = SegmentGraphQLField("id")
     "Unique identifier for the segment"
+    is_match_period: "SegmentGraphQLField" = SegmentGraphQLField("isMatchPeriod")
+    "Whether the segment is one of a match's periods"
 
     @classmethod
     def segment_participation(cls, athlete_id: str) -> "SegmentParticipationFields":
@@ -25694,10 +26104,18 @@ class SessionInterface(GraphQLField):
 
     @classmethod
     def available_camera_ownerships(
-        cls, limit: int, offset: int
+        cls,
+        limit: int,
+        offset: int,
+        *,
+        filter_: Optional[VideoCameraOwnershipAvailableCameraOwnershipsFilter] = None,
     ) -> "CameraOwnershipFields":
         """The cameras available to record the session"""
         arguments: dict[str, dict[str, Any]] = {
+            "filter": {
+                "type": "VideoCameraOwnershipAvailableCameraOwnershipsFilter",
+                "value": filter_,
+            },
             "limit": {"type": "Int!", "value": limit},
             "offset": {"type": "Int!", "value": offset},
         }
@@ -26736,6 +27154,11 @@ class SessionParticipationInterface(GraphQLField):
         """The position the athlete played in the session"""
         return PositionDefinitionFields("position")
 
+    position_provenance: "SessionParticipationGraphQLField" = (
+        SessionParticipationGraphQLField("positionProvenance")
+    )
+    "Who set the position held in position"
+
     @classmethod
     def previous_participation(cls) -> "SessionParticipationInterface":
         """The same athlete's participation in their most recent earlier session of the same type that has metrics"""
@@ -27026,6 +27449,12 @@ class SettingsFields(GraphQLField):
     "Whether EDGEs are automatically assigned to athletes"
     coachmate_enabled: "SettingsGraphQLField" = SettingsGraphQLField("coachmateEnabled")
     "Whether Coachmate AI features are enabled"
+
+    @classmethod
+    def event_dwell_ms(cls) -> "EventDwellMsFields":
+        """Minimum event dwell times, per metric family, in ms"""
+        return EventDwellMsFields("eventDwellMs")
+
     heart_rate_bounds_percentages: "SettingsGraphQLField" = SettingsGraphQLField(
         "heartRateBoundsPercentages"
     )
@@ -27148,6 +27577,7 @@ class SettingsFields(GraphQLField):
             "AccelzoneLowerBoundsFields",
             "BandedJumpZoneLowerBoundsFields",
             "DecelzoneLowerBoundsFields",
+            "EventDwellMsFields",
             "HeartRateLowerBoundsFields",
             "IMUAccelzoneLowerBoundsFields",
             "IMUDecelzoneLowerBoundsFields",
@@ -28577,10 +29007,18 @@ class TrainingSessionFields(GraphQLField):
 
     @classmethod
     def available_camera_ownerships(
-        cls, limit: int, offset: int
+        cls,
+        limit: int,
+        offset: int,
+        *,
+        filter_: Optional[VideoCameraOwnershipAvailableCameraOwnershipsFilter] = None,
     ) -> "CameraOwnershipFields":
         """The cameras available to record the session"""
         arguments: dict[str, dict[str, Any]] = {
+            "filter": {
+                "type": "VideoCameraOwnershipAvailableCameraOwnershipsFilter",
+                "value": filter_,
+            },
             "limit": {"type": "Int!", "value": limit},
             "offset": {"type": "Int!", "value": offset},
         }
@@ -29429,6 +29867,14 @@ class TrainingSessionAthleteMetricSetFields(GraphQLField):
         TrainingSessionAthleteMetricSetGraphQLField("clubZoneOneDecelerationEvents")
     )
     "Number of club zone 1 deceleration events"
+    club_zone_one_plus_acceleration_distance_m: "TrainingSessionAthleteMetricSetGraphQLField" = TrainingSessionAthleteMetricSetGraphQLField(
+        "clubZoneOnePlusAccelerationDistanceM"
+    )
+    "Club zone 1+ acceleration distance in metres"
+    club_zone_one_plus_deceleration_distance_m: "TrainingSessionAthleteMetricSetGraphQLField" = TrainingSessionAthleteMetricSetGraphQLField(
+        "clubZoneOnePlusDecelerationDistanceM"
+    )
+    "Club zone 1+ deceleration distance in metres"
     club_zone_sprint_distance_m: "TrainingSessionAthleteMetricSetGraphQLField" = (
         TrainingSessionAthleteMetricSetGraphQLField("clubZoneSprintDistanceM")
     )
@@ -29537,6 +29983,14 @@ class TrainingSessionAthleteMetricSetFields(GraphQLField):
         "clubZoneTwoPlusDecelerationEvents"
     )
     "Number of club zone 2+ deceleration events"
+    coefficient_of_effort: "TrainingSessionAthleteMetricSetGraphQLField" = (
+        TrainingSessionAthleteMetricSetGraphQLField("coefficientOfEffort")
+    )
+    "Coefficient of effort"
+    coefficient_of_effort_per_minute: "TrainingSessionAthleteMetricSetGraphQLField" = (
+        TrainingSessionAthleteMetricSetGraphQLField("coefficientOfEffortPerMinute")
+    )
+    "Coefficient of effort per minute"
 
     @classmethod
     def contributing_data_times(cls) -> "TimeRangeDataFields":
@@ -29566,6 +30020,10 @@ class TrainingSessionAthleteMetricSetFields(GraphQLField):
         TrainingSessionAthleteMetricSetGraphQLField("diveEvents")
     )
     "Number of dive events"
+    eighty_five_percent_of_max_speed_distance_m: "TrainingSessionAthleteMetricSetGraphQLField" = TrainingSessionAthleteMetricSetGraphQLField(
+        "eightyFivePercentOfMaxSpeedDistanceM"
+    )
+    "Distance above eighty five percent of max speed in metres"
     explosive_distance_m: "TrainingSessionAthleteMetricSetGraphQLField" = (
         TrainingSessionAthleteMetricSetGraphQLField("explosiveDistanceM")
     )
@@ -29608,6 +30066,10 @@ class TrainingSessionAthleteMetricSetFields(GraphQLField):
         TrainingSessionAthleteMetricSetGraphQLField("highMetabolicLoadEvents")
     )
     "Number of high metabolic load events"
+    high_metabolic_power_twenty_distance_m: "TrainingSessionAthleteMetricSetGraphQLField" = TrainingSessionAthleteMetricSetGraphQLField(
+        "highMetabolicPowerTwentyDistanceM"
+    )
+    "Distance above 20 W/kg metabolic power in metres"
     high_speed_run_distance_m: "TrainingSessionAthleteMetricSetGraphQLField" = (
         TrainingSessionAthleteMetricSetGraphQLField("highSpeedRunDistanceM")
     )
@@ -30112,6 +30574,10 @@ class TrainingSessionAthleteMetricSetFields(GraphQLField):
         TrainingSessionAthleteMetricSetGraphQLField("sampledSpeedKphOverTime")
     )
     "Sampled speed in kilometres per hour over time"
+    seventy_percent_of_max_speed_distance_m: "TrainingSessionAthleteMetricSetGraphQLField" = TrainingSessionAthleteMetricSetGraphQLField(
+        "seventyPercentOfMaxSpeedDistanceM"
+    )
+    "Distance above seventy percent of max speed in metres"
     short_pass_events: "TrainingSessionAthleteMetricSetGraphQLField" = (
         TrainingSessionAthleteMetricSetGraphQLField("shortPassEvents")
     )
@@ -30514,6 +30980,14 @@ class TrainingSessionMetricSetFields(GraphQLField):
         TrainingSessionMetricSetGraphQLField("avgClubZoneOneDecelerationEvents")
     )
     "Average number of club zone 1 deceleration events"
+    avg_club_zone_one_plus_acceleration_distance_m: "TrainingSessionMetricSetGraphQLField" = TrainingSessionMetricSetGraphQLField(
+        "avgClubZoneOnePlusAccelerationDistanceM"
+    )
+    "Average club zone 1+ acceleration distance in metres"
+    avg_club_zone_one_plus_deceleration_distance_m: "TrainingSessionMetricSetGraphQLField" = TrainingSessionMetricSetGraphQLField(
+        "avgClubZoneOnePlusDecelerationDistanceM"
+    )
+    "Average club zone 1+ deceleration distance in metres"
     avg_club_zone_sprint_distance_m: "TrainingSessionMetricSetGraphQLField" = (
         TrainingSessionMetricSetGraphQLField("avgClubZoneSprintDistanceM")
     )
@@ -30622,6 +31096,14 @@ class TrainingSessionMetricSetFields(GraphQLField):
         "avgClubZoneTwoPlusDecelerationEvents"
     )
     "Average number of club zone 2+ deceleration events"
+    avg_coefficient_of_effort: "TrainingSessionMetricSetGraphQLField" = (
+        TrainingSessionMetricSetGraphQLField("avgCoefficientOfEffort")
+    )
+    "Average coefficient of effort"
+    avg_coefficient_of_effort_per_minute: "TrainingSessionMetricSetGraphQLField" = (
+        TrainingSessionMetricSetGraphQLField("avgCoefficientOfEffortPerMinute")
+    )
+    "Average coefficient of effort per minute"
     avg_deceleration_events: "TrainingSessionMetricSetGraphQLField" = (
         TrainingSessionMetricSetGraphQLField("avgDecelerationEvents")
     )
@@ -30649,6 +31131,10 @@ class TrainingSessionMetricSetFields(GraphQLField):
         TrainingSessionMetricSetGraphQLField("avgDiveEvents")
     )
     "Average number of dive events"
+    avg_eighty_five_percent_of_max_speed_distance_m: "TrainingSessionMetricSetGraphQLField" = TrainingSessionMetricSetGraphQLField(
+        "avgEightyFivePercentOfMaxSpeedDistanceM"
+    )
+    "Average distance above eighty five percent of max speed in metres"
     avg_explosive_distance_m: "TrainingSessionMetricSetGraphQLField" = (
         TrainingSessionMetricSetGraphQLField("avgExplosiveDistanceM")
     )
@@ -30702,6 +31188,10 @@ class TrainingSessionMetricSetFields(GraphQLField):
         TrainingSessionMetricSetGraphQLField("avgHighMetabolicLoadEvents")
     )
     "Average number of high metabolic load events"
+    avg_high_metabolic_power_twenty_distance_m: "TrainingSessionMetricSetGraphQLField" = TrainingSessionMetricSetGraphQLField(
+        "avgHighMetabolicPowerTwentyDistanceM"
+    )
+    "Average distance above 20 W/kg metabolic power in metres"
     avg_high_speed_run_distance_m: "TrainingSessionMetricSetGraphQLField" = (
         TrainingSessionMetricSetGraphQLField("avgHighSpeedRunDistanceM")
     )
@@ -31166,6 +31656,10 @@ class TrainingSessionMetricSetFields(GraphQLField):
         TrainingSessionMetricSetGraphQLField("avgRightLowDiveEvents")
     )
     "Average number of right low dive events"
+    avg_seventy_percent_of_max_speed_distance_m: "TrainingSessionMetricSetGraphQLField" = TrainingSessionMetricSetGraphQLField(
+        "avgSeventyPercentOfMaxSpeedDistanceM"
+    )
+    "Average distance above seventy percent of max speed in metres"
     avg_short_pass_events: "TrainingSessionMetricSetGraphQLField" = (
         TrainingSessionMetricSetGraphQLField("avgShortPassEvents")
     )
@@ -31521,6 +32015,14 @@ class TrainingSessionMetricSetFields(GraphQLField):
         TrainingSessionMetricSetGraphQLField("totalClubZoneOneDecelerationEvents")
     )
     "Total number of club zone 1 deceleration events"
+    total_club_zone_one_plus_acceleration_distance_m: "TrainingSessionMetricSetGraphQLField" = TrainingSessionMetricSetGraphQLField(
+        "totalClubZoneOnePlusAccelerationDistanceM"
+    )
+    "Total club zone 1+ acceleration distance in metres"
+    total_club_zone_one_plus_deceleration_distance_m: "TrainingSessionMetricSetGraphQLField" = TrainingSessionMetricSetGraphQLField(
+        "totalClubZoneOnePlusDecelerationDistanceM"
+    )
+    "Total club zone 1+ deceleration distance in metres"
     total_club_zone_sprint_distance_m: "TrainingSessionMetricSetGraphQLField" = (
         TrainingSessionMetricSetGraphQLField("totalClubZoneSprintDistanceM")
     )
@@ -31629,6 +32131,10 @@ class TrainingSessionMetricSetFields(GraphQLField):
         "totalClubZoneTwoPlusDecelerationEvents"
     )
     "Total number of club zone 2+ deceleration events"
+    total_coefficient_of_effort: "TrainingSessionMetricSetGraphQLField" = (
+        TrainingSessionMetricSetGraphQLField("totalCoefficientOfEffort")
+    )
+    "Total coefficient of effort"
     total_deceleration_events: "TrainingSessionMetricSetGraphQLField" = (
         TrainingSessionMetricSetGraphQLField("totalDecelerationEvents")
     )
@@ -31641,6 +32147,10 @@ class TrainingSessionMetricSetFields(GraphQLField):
         TrainingSessionMetricSetGraphQLField("totalDiveEvents")
     )
     "Total number of dive events"
+    total_eighty_five_percent_of_max_speed_distance_m: "TrainingSessionMetricSetGraphQLField" = TrainingSessionMetricSetGraphQLField(
+        "totalEightyFivePercentOfMaxSpeedDistanceM"
+    )
+    "Total distance above eighty five percent of max speed in metres"
     total_explosive_distance_m: "TrainingSessionMetricSetGraphQLField" = (
         TrainingSessionMetricSetGraphQLField("totalExplosiveDistanceM")
     )
@@ -31677,6 +32187,10 @@ class TrainingSessionMetricSetFields(GraphQLField):
         TrainingSessionMetricSetGraphQLField("totalHighMetabolicLoadEvents")
     )
     "Total number of high metabolic load events"
+    total_high_metabolic_power_twenty_distance_m: "TrainingSessionMetricSetGraphQLField" = TrainingSessionMetricSetGraphQLField(
+        "totalHighMetabolicPowerTwentyDistanceM"
+    )
+    "Total distance above 20 W/kg metabolic power in metres"
     total_high_speed_run_distance_m: "TrainingSessionMetricSetGraphQLField" = (
         TrainingSessionMetricSetGraphQLField("totalHighSpeedRunDistanceM")
     )
@@ -32109,6 +32623,10 @@ class TrainingSessionMetricSetFields(GraphQLField):
         TrainingSessionMetricSetGraphQLField("totalRightLowDiveEvents")
     )
     "Total number of right low dive events"
+    total_seventy_percent_of_max_speed_distance_m: "TrainingSessionMetricSetGraphQLField" = TrainingSessionMetricSetGraphQLField(
+        "totalSeventyPercentOfMaxSpeedDistanceM"
+    )
+    "Total distance above seventy percent of max speed in metres"
     total_short_pass_events: "TrainingSessionMetricSetGraphQLField" = (
         TrainingSessionMetricSetGraphQLField("totalShortPassEvents")
     )
@@ -32272,6 +32790,11 @@ class TrainingSessionParticipationFields(GraphQLField):
     def position(cls) -> "PositionDefinitionFields":
         """The position the athlete played in the session"""
         return PositionDefinitionFields("position")
+
+    position_provenance: "TrainingSessionParticipationGraphQLField" = (
+        TrainingSessionParticipationGraphQLField("positionProvenance")
+    )
+    "Who set the position held in position"
 
     @classmethod
     def previous_participation(cls) -> "SessionParticipationInterface":
@@ -32621,6 +33144,14 @@ class TrainingSessionSegmentAthleteMetricSetFields(GraphQLField):
         "clubZoneOneDecelerationEvents"
     )
     "Number of club zone 1 deceleration events"
+    club_zone_one_plus_acceleration_distance_m: "TrainingSessionSegmentAthleteMetricSetGraphQLField" = TrainingSessionSegmentAthleteMetricSetGraphQLField(
+        "clubZoneOnePlusAccelerationDistanceM"
+    )
+    "Club zone 1+ acceleration distance in metres"
+    club_zone_one_plus_deceleration_distance_m: "TrainingSessionSegmentAthleteMetricSetGraphQLField" = TrainingSessionSegmentAthleteMetricSetGraphQLField(
+        "clubZoneOnePlusDecelerationDistanceM"
+    )
+    "Club zone 1+ deceleration distance in metres"
     club_zone_sprint_distance_m: "TrainingSessionSegmentAthleteMetricSetGraphQLField" = TrainingSessionSegmentAthleteMetricSetGraphQLField(
         "clubZoneSprintDistanceM"
     )
@@ -32729,6 +33260,14 @@ class TrainingSessionSegmentAthleteMetricSetFields(GraphQLField):
         "clubZoneTwoPlusDecelerationEvents"
     )
     "Number of club zone 2+ deceleration events"
+    coefficient_of_effort: "TrainingSessionSegmentAthleteMetricSetGraphQLField" = (
+        TrainingSessionSegmentAthleteMetricSetGraphQLField("coefficientOfEffort")
+    )
+    "Coefficient of effort"
+    coefficient_of_effort_per_minute: "TrainingSessionSegmentAthleteMetricSetGraphQLField" = TrainingSessionSegmentAthleteMetricSetGraphQLField(
+        "coefficientOfEffortPerMinute"
+    )
+    "Coefficient of effort per minute"
 
     @classmethod
     def contributing_data_times(cls) -> "TimeRangeDataFields":
@@ -32754,6 +33293,10 @@ class TrainingSessionSegmentAthleteMetricSetFields(GraphQLField):
         TrainingSessionSegmentAthleteMetricSetGraphQLField("diveEvents")
     )
     "Number of dive events"
+    eighty_five_percent_of_max_speed_distance_m: "TrainingSessionSegmentAthleteMetricSetGraphQLField" = TrainingSessionSegmentAthleteMetricSetGraphQLField(
+        "eightyFivePercentOfMaxSpeedDistanceM"
+    )
+    "Distance above eighty five percent of max speed in metres"
     explosive_distance_m: "TrainingSessionSegmentAthleteMetricSetGraphQLField" = (
         TrainingSessionSegmentAthleteMetricSetGraphQLField("explosiveDistanceM")
     )
@@ -32796,6 +33339,10 @@ class TrainingSessionSegmentAthleteMetricSetFields(GraphQLField):
         TrainingSessionSegmentAthleteMetricSetGraphQLField("highMetabolicLoadEvents")
     )
     "Number of high metabolic load events"
+    high_metabolic_power_twenty_distance_m: "TrainingSessionSegmentAthleteMetricSetGraphQLField" = TrainingSessionSegmentAthleteMetricSetGraphQLField(
+        "highMetabolicPowerTwentyDistanceM"
+    )
+    "Distance above 20 W/kg metabolic power in metres"
     high_speed_run_distance_m: "TrainingSessionSegmentAthleteMetricSetGraphQLField" = (
         TrainingSessionSegmentAthleteMetricSetGraphQLField("highSpeedRunDistanceM")
     )
@@ -33300,6 +33847,10 @@ class TrainingSessionSegmentAthleteMetricSetFields(GraphQLField):
         "sampledSpeedKphOverTime"
     )
     "Deprecated: sampled speed in kilometres per hour over time"
+    seventy_percent_of_max_speed_distance_m: "TrainingSessionSegmentAthleteMetricSetGraphQLField" = TrainingSessionSegmentAthleteMetricSetGraphQLField(
+        "seventyPercentOfMaxSpeedDistanceM"
+    )
+    "Distance above seventy percent of max speed in metres"
     short_pass_events: "TrainingSessionSegmentAthleteMetricSetGraphQLField" = (
         TrainingSessionSegmentAthleteMetricSetGraphQLField("shortPassEvents")
     )
@@ -33656,6 +34207,14 @@ class TrainingSessionSegmentMetricSetFields(GraphQLField):
         "avgClubZoneOneDecelerationEvents"
     )
     "Average number of club zone 1 deceleration events"
+    avg_club_zone_one_plus_acceleration_distance_m: "TrainingSessionSegmentMetricSetGraphQLField" = TrainingSessionSegmentMetricSetGraphQLField(
+        "avgClubZoneOnePlusAccelerationDistanceM"
+    )
+    "Average club zone 1+ acceleration distance in metres"
+    avg_club_zone_one_plus_deceleration_distance_m: "TrainingSessionSegmentMetricSetGraphQLField" = TrainingSessionSegmentMetricSetGraphQLField(
+        "avgClubZoneOnePlusDecelerationDistanceM"
+    )
+    "Average club zone 1+ deceleration distance in metres"
     avg_club_zone_sprint_distance_m: "TrainingSessionSegmentMetricSetGraphQLField" = (
         TrainingSessionSegmentMetricSetGraphQLField("avgClubZoneSprintDistanceM")
     )
@@ -33764,6 +34323,14 @@ class TrainingSessionSegmentMetricSetFields(GraphQLField):
         "avgClubZoneTwoPlusDecelerationEvents"
     )
     "Average number of club zone 2+ deceleration events"
+    avg_coefficient_of_effort: "TrainingSessionSegmentMetricSetGraphQLField" = (
+        TrainingSessionSegmentMetricSetGraphQLField("avgCoefficientOfEffort")
+    )
+    "Average coefficient of effort"
+    avg_coefficient_of_effort_per_minute: "TrainingSessionSegmentMetricSetGraphQLField" = TrainingSessionSegmentMetricSetGraphQLField(
+        "avgCoefficientOfEffortPerMinute"
+    )
+    "Average coefficient of effort per minute"
     avg_deceleration_events: "TrainingSessionSegmentMetricSetGraphQLField" = (
         TrainingSessionSegmentMetricSetGraphQLField("avgDecelerationEvents")
     )
@@ -33783,6 +34350,10 @@ class TrainingSessionSegmentMetricSetFields(GraphQLField):
         TrainingSessionSegmentMetricSetGraphQLField("avgDiveEvents")
     )
     "Average number of dive events"
+    avg_eighty_five_percent_of_max_speed_distance_m: "TrainingSessionSegmentMetricSetGraphQLField" = TrainingSessionSegmentMetricSetGraphQLField(
+        "avgEightyFivePercentOfMaxSpeedDistanceM"
+    )
+    "Average distance above eighty five percent of max speed in metres"
     avg_explosive_distance_m: "TrainingSessionSegmentMetricSetGraphQLField" = (
         TrainingSessionSegmentMetricSetGraphQLField("avgExplosiveDistanceM")
     )
@@ -33836,6 +34407,10 @@ class TrainingSessionSegmentMetricSetFields(GraphQLField):
         TrainingSessionSegmentMetricSetGraphQLField("avgHighMetabolicLoadEvents")
     )
     "Average number of high metabolic load events"
+    avg_high_metabolic_power_twenty_distance_m: "TrainingSessionSegmentMetricSetGraphQLField" = TrainingSessionSegmentMetricSetGraphQLField(
+        "avgHighMetabolicPowerTwentyDistanceM"
+    )
+    "Average distance above 20 W/kg metabolic power in metres"
     avg_high_speed_run_distance_m: "TrainingSessionSegmentMetricSetGraphQLField" = (
         TrainingSessionSegmentMetricSetGraphQLField("avgHighSpeedRunDistanceM")
     )
@@ -34300,6 +34875,10 @@ class TrainingSessionSegmentMetricSetFields(GraphQLField):
         TrainingSessionSegmentMetricSetGraphQLField("avgRightLowDiveEvents")
     )
     "Average number of right low dive events"
+    avg_seventy_percent_of_max_speed_distance_m: "TrainingSessionSegmentMetricSetGraphQLField" = TrainingSessionSegmentMetricSetGraphQLField(
+        "avgSeventyPercentOfMaxSpeedDistanceM"
+    )
+    "Average distance above seventy percent of max speed in metres"
     avg_short_pass_events: "TrainingSessionSegmentMetricSetGraphQLField" = (
         TrainingSessionSegmentMetricSetGraphQLField("avgShortPassEvents")
     )
@@ -34635,6 +35214,14 @@ class TrainingSessionSegmentMetricSetFields(GraphQLField):
         "totalClubZoneOneDecelerationEvents"
     )
     "Total number of club zone 1 deceleration events"
+    total_club_zone_one_plus_acceleration_distance_m: "TrainingSessionSegmentMetricSetGraphQLField" = TrainingSessionSegmentMetricSetGraphQLField(
+        "totalClubZoneOnePlusAccelerationDistanceM"
+    )
+    "Total club zone 1+ acceleration distance in metres"
+    total_club_zone_one_plus_deceleration_distance_m: "TrainingSessionSegmentMetricSetGraphQLField" = TrainingSessionSegmentMetricSetGraphQLField(
+        "totalClubZoneOnePlusDecelerationDistanceM"
+    )
+    "Total club zone 1+ deceleration distance in metres"
     total_club_zone_sprint_distance_m: "TrainingSessionSegmentMetricSetGraphQLField" = (
         TrainingSessionSegmentMetricSetGraphQLField("totalClubZoneSprintDistanceM")
     )
@@ -34743,6 +35330,10 @@ class TrainingSessionSegmentMetricSetFields(GraphQLField):
         "totalClubZoneTwoPlusDecelerationEvents"
     )
     "Total number of club zone 2+ deceleration events"
+    total_coefficient_of_effort: "TrainingSessionSegmentMetricSetGraphQLField" = (
+        TrainingSessionSegmentMetricSetGraphQLField("totalCoefficientOfEffort")
+    )
+    "Total coefficient of effort"
     total_deceleration_events: "TrainingSessionSegmentMetricSetGraphQLField" = (
         TrainingSessionSegmentMetricSetGraphQLField("totalDecelerationEvents")
     )
@@ -34755,6 +35346,10 @@ class TrainingSessionSegmentMetricSetFields(GraphQLField):
         TrainingSessionSegmentMetricSetGraphQLField("totalDiveEvents")
     )
     "Total number of dive events"
+    total_eighty_five_percent_of_max_speed_distance_m: "TrainingSessionSegmentMetricSetGraphQLField" = TrainingSessionSegmentMetricSetGraphQLField(
+        "totalEightyFivePercentOfMaxSpeedDistanceM"
+    )
+    "Total distance above eighty five percent of max speed in metres"
     total_explosive_distance_m: "TrainingSessionSegmentMetricSetGraphQLField" = (
         TrainingSessionSegmentMetricSetGraphQLField("totalExplosiveDistanceM")
     )
@@ -34791,6 +35386,10 @@ class TrainingSessionSegmentMetricSetFields(GraphQLField):
         TrainingSessionSegmentMetricSetGraphQLField("totalHighMetabolicLoadEvents")
     )
     "Total number of high metabolic load events"
+    total_high_metabolic_power_twenty_distance_m: "TrainingSessionSegmentMetricSetGraphQLField" = TrainingSessionSegmentMetricSetGraphQLField(
+        "totalHighMetabolicPowerTwentyDistanceM"
+    )
+    "Total distance above 20 W/kg metabolic power in metres"
     total_high_speed_run_distance_m: "TrainingSessionSegmentMetricSetGraphQLField" = (
         TrainingSessionSegmentMetricSetGraphQLField("totalHighSpeedRunDistanceM")
     )
@@ -35223,6 +35822,10 @@ class TrainingSessionSegmentMetricSetFields(GraphQLField):
         TrainingSessionSegmentMetricSetGraphQLField("totalRightLowDiveEvents")
     )
     "Total number of right low dive events"
+    total_seventy_percent_of_max_speed_distance_m: "TrainingSessionSegmentMetricSetGraphQLField" = TrainingSessionSegmentMetricSetGraphQLField(
+        "totalSeventyPercentOfMaxSpeedDistanceM"
+    )
+    "Total distance above seventy percent of max speed in metres"
     total_short_pass_events: "TrainingSessionSegmentMetricSetGraphQLField" = (
         TrainingSessionSegmentMetricSetGraphQLField("totalShortPassEvents")
     )
